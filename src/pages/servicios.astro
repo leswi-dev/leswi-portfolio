@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const services = [
+  {title:'Desarrollo frontend', desc:'Implementación de interfaces personalizadas y responsivas.'},
+  {title:'WordPress avanzado', desc:'Soluciones a medida, contenido dinámico y personalización de componentes.'},
+  {title:'Interfaces interactivas', desc:'Experiencias con JavaScript, SVG y microinteracciones.'},
+  {title:'Optimización y resolución de problemas', desc:'Diagnóstico de interfaces, rendimiento y compatibilidad.'},
+];
+---
+<SiteLayout title="Servicios — Leswi Aponte">
+  <section class="container page-hero"><p class="kicker">SERVICES</p><h1>Cómo puedo ayudarte</h1><p>Soluciones web enfocadas en claridad visual, funcionalidad y mantenimiento.</p></section>
+  <section class="container section expertise-grid">{services.map((service,i)=><article class="expertise"><span class="expertise-number">0{i+1}</span><h2>{service.title}</h2><p>{service.desc}</p></article>)}</section>
+  <section class="container section"><div class="cta"><h2>Conversemos sobre tu proyecto</h2><p>Cuéntame qué necesitas construir o mejorar.</p><a class="button primary" href="/contacto/">Contactar ↗</a></div></section>
+</SiteLayout>

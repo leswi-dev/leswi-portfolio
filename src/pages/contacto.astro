@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { profile } from '../data/profile';
+---
+<SiteLayout title="Contacto — Leswi Aponte">
+  <section class="container page-hero"><p class="kicker">GET IN TOUCH</p><h1>Hablemos.</h1><p>¿Buscas un desarrollador para tu proyecto o quieres conversar sobre una oportunidad profesional?</p></section>
+  <section class="container prose-section"><h2>Contacto profesional</h2>{profile.email ? <a class="button primary" href={`mailto:${profile.email}?subject=Contacto%20desde%20tu%20portafolio`}>{profile.email} ↗</a> : <p class="note">Aún no has agregado un correo. Edita <code>src/data/profile.ts</code> para habilitar este botón.</p>}<div class="tags contact-links">{profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}{profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}</div></section>
+</SiteLayout>

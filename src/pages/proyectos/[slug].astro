@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { projects, type Project } from '../../data/projects';
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<SiteLayout title={`${project.title} — Leswi Aponte`} description={project.summary}>
+  <section class="container page-hero"><a href="/proyectos/" class="text-link">← Todos los proyectos</a><p class="kicker">{project.category.toUpperCase()}</p><h1>{project.title}</h1><p>{project.summary}</p><div class="tags">{project.stack.map(tech => <span>{tech}</span>)}</div></section>
+  <section class="container case-content"><div class="case-cover">IMAGEN O DEMO DEL PROYECTO</div><article><h2>El desafío</h2><p>{project.challenge}</p><h2>Mi contribución</h2><p>{project.contribution}</p><h2>Resultado</h2><p>{project.outcome}</p><p class="note">Este caso contiene contenido de ejemplo. Revísalo y complétalo antes de publicar la web.</p></article></section>
+</SiteLayout>

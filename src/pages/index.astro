@@ -1,0 +1,41 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+const featuredProjects = projects.slice(0, 3);
+---
+<SiteLayout>
+  <section class="hero container">
+    <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{profile.role}</div>
+    <h1>Hola, soy <span>Leswi Aponte.</span><br />Transformo ideas en experiencias digitales.</h1>
+    <p class="hero-copy">{profile.description} Creo experiencias que combinan precisión visual, funcionalidad y soluciones mantenibles.</p>
+    <div class="actions">
+      <a class="button primary" href="/proyectos/">Explorar proyectos ↗</a>
+      <a class="button secondary" href="/contacto/">Hablemos de tu proyecto</a>
+    </div>
+    <div class="hero-meta"><span>DESIGN × DEVELOPMENT</span><span>PORTFOLIO / 2026</span></div>
+  </section>
+
+  <section class="section container" aria-labelledby="trabajos">
+    <div class="section-heading"><div><p class="kicker">01 / SELECTED WORK</p><h2 id="trabajos">Proyectos destacados</h2></div><a class="text-link" href="/proyectos/">Ver todos ↗</a></div>
+    <div class="project-grid">
+      {featuredProjects.map((project, index) => (
+        <a class="project-card" href={`/proyectos/${project.slug}/`}>
+          <div class="project-visual"><span class="visual-index">0{index + 1}</span><span class="visual-label">{project.category}</span></div>
+          <div class="project-content"><span class="project-category">{project.category}</span><h3>{project.title} <span aria-hidden="true">↗</span></h3><p>{project.summary}</p><div class="tags">{project.stack.map((tech) => <span>{tech}</span>)}</div></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="especialidades">
+    <div class="section-heading"><div><p class="kicker">02 / WHAT I DO</p><h2 id="especialidades">En qué me especializo</h2></div></div>
+    <div class="expertise-grid">
+      <article class="expertise"><span class="expertise-number">01</span><h3>Frontend Development</h3><p>Interfaces web responsivas, accesibles y cuidadas en cada detalle.</p></article>
+      <article class="expertise"><span class="expertise-number">02</span><h3>WordPress Engineering</h3><p>Contenido dinámico, componentes personalizados y soluciones administrables.</p></article>
+      <article class="expertise"><span class="expertise-number">03</span><h3>Interactive Experiences</h3><p>Experiencias interactivas usando JavaScript, SVG y animación con criterio.</p></article>
+    </div>
+  </section>
+
+  <section class="section container"><div class="cta"><p class="kicker">03 / LET'S CONNECT</p><h2>¿Tienes una idea o una oportunidad profesional?</h2><p>Estoy abierto a conversar sobre proyectos, colaboraciones y oportunidades de desarrollo frontend.</p><a class="button primary" href="/contacto/">Contactar a Leswi ↗</a></div></section>
+</SiteLayout>

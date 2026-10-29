@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { projects } from '../../data/projects';
+---
+<SiteLayout title="Proyectos — Leswi Aponte" description="Proyectos de frontend, interfaces y WordPress de Leswi Aponte.">
+  <section class="container page-hero"><p class="kicker">PROFESSIONAL WORK</p><h1>Proyectos</h1><p>Una selección de proyectos de desarrollo frontend, WordPress e interactividad. Los casos están preparados para completarse con información y evidencias verificables.</p></section>
+  <section class="container section"><div class="project-grid">{projects.map((project, index) => <a class="project-card" href={`/proyectos/${project.slug}/`}><div class="project-visual"><span class="visual-index">{String(index + 1).padStart(2, '0')}</span><span class="visual-label">{project.category}</span></div><div class="project-content"><span class="project-category">{project.category}</span><h2>{project.title} ↗</h2><p>{project.summary}</p><div class="tags">{project.stack.map(tech => <span>{tech}</span>)}</div></div></a>)}</div></section>
+</SiteLayout>
