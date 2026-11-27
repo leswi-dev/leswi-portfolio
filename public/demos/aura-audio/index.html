@@ -728,8 +728,18 @@
       max-width: 1280px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
       gap: clamp(32px, 5vw, 72px);
+    }
+
+    .specs-inner > div:first-child {
+      min-width: 0;
+    }
+
+    .specs-inner h2 {
+      font-size: clamp(1.75rem, 2.4vw, 2.3rem);
+      line-height: 1.1;
+      overflow-wrap: break-word;
     }
 
     .specs-table {
@@ -1564,7 +1574,7 @@
           alpha: true,
           powerPreference: 'high-performance'
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.18;
 
@@ -1959,10 +1969,17 @@
           hoverY = 0;
         });
 
-        // Animation loop
+        // Animation loop (paused automatically when off-screen or tab hidden for silky 60fps scroll)
         const clock = new THREE.Clock();
+        let heroVisible = true;
+        let heroRafId = 0;
+
         function animate() {
-          requestAnimationFrame(animate);
+          if (!heroVisible || document.hidden) {
+            heroRafId = 0;
+            return;
+          }
+          heroRafId = requestAnimationFrame(animate);
           const t = clock.getElapsedTime();
 
           // Smooth material interpolation
@@ -1989,7 +2006,21 @@
 
           renderer.render(scene, camera);
         }
-        animate();
+
+        function startHeroLoop() {
+          if (!heroRafId && heroVisible && !document.hidden) animate();
+        }
+
+        if (typeof IntersectionObserver === 'function') {
+          new IntersectionObserver((entries) => {
+            heroVisible = Boolean(entries[0] && entries[0].isIntersecting);
+            if (heroVisible) startHeroLoop();
+          }, { rootMargin: '120px 0px' }).observe(stage);
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) startHeroLoop();
+        });
+        startHeroLoop();
       } catch (err) {
         canvas.style.display = 'none';
         fallback.classList.add('is-visible');
@@ -2081,22 +2112,27 @@
     const BAR_COUNT = 56;
     const barHeights = new Float32Array(BAR_COUNT).fill(0.2);
 
+    let specW = 600, specH = 190;
     function resizeSpectrum() {
       const rect = specCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      specCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      specCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      specW = Math.max(1, rect.width);
+      specH = Math.max(1, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      specCanvas.width = Math.max(1, Math.floor(specW * dpr));
+      specCanvas.height = Math.max(1, Math.floor(specH * dpr));
       specCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizeSpectrum();
     window.addEventListener('resize', resizeSpectrum);
 
     let specTick = 0;
+    let specVisible = false;
+    let specRafId = 0;
+
     function drawSpectrum() {
-      const rect = specCanvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height - 22;
-      specCtx.clearRect(0, 0, rect.width, rect.height);
+      const w = specW;
+      const h = specH - 22;
+      specCtx.clearRect(0, 0, specW, specH);
 
       const env = ENVIRONMENTS[currentEnv];
       const isAnc = currentMode === 'anc';
@@ -2137,11 +2173,22 @@
         specCtx.fillRect(x, h - perH, barW, perH);
       }
 
-      if (!prefersReducedMotion) {
-        requestAnimationFrame(drawSpectrum);
+      if (!prefersReducedMotion && specVisible && !document.hidden) {
+        specRafId = requestAnimationFrame(drawSpectrum);
+      } else {
+        specRafId = 0;
       }
     }
-    drawSpectrum();
+
+    if (typeof IntersectionObserver === 'function') {
+      new IntersectionObserver((entries) => {
+        specVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        if (specVisible && !specRafId) drawSpectrum();
+      }, { rootMargin: '100px 0px' }).observe(specCanvas);
+    } else {
+      specVisible = true;
+      drawSpectrum();
+    }
 
     // Redraw once on click if reduced motion is enabled
     if (prefersReducedMotion) {
