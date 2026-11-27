@@ -47,10 +47,16 @@ const { project } = Astro.props;
   </section>
 
   <section class="container case-content">
-    <div class="case-cover">
-      <span class="visual-label">{project.category}</span>
-      <span class="case-cover-placeholder">Imagen o demo del proyecto</span>
-      <span class="project-category">{project.stack.join(' · ')}</span>
+    <div class:list={['case-cover', { 'has-image': Boolean(project.coverImage) }]}>
+      {project.coverImage ? (
+        <img src={project.coverImage} alt={project.title} />
+      ) : (
+        <>
+          <span class="visual-label">{project.category}</span>
+          <span class="case-cover-placeholder">Imagen o demo del proyecto</span>
+          <span class="project-category">{project.stack.join(' · ')}</span>
+        </>
+      )}
     </div>
     <article class="case-details">
       <h2>El desafío</h2>
@@ -59,9 +65,46 @@ const { project } = Astro.props;
       <p>{project.contribution}</p>
       <h2>Resultado</h2>
       <p>{project.outcome}</p>
-      <p class="note">
-        Este caso contiene contenido de ejemplo. Revísalo y complétalo antes de publicar la web.
-      </p>
+      {project.highlights && project.highlights.length > 0 && (
+        <>
+          <h2>Lo más destacado</h2>
+          <ul class="case-highlights">
+            {project.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {project.isDraft !== false && (
+        <p class="note">
+          Este caso contiene contenido de ejemplo. Revísalo y complétalo antes de publicar la web.
+        </p>
+      )}
     </article>
   </section>
+
+  {project.gallery && project.gallery.length > 0 && (
+    <section class="container case-gallery-section">
+      <div class="section-head">
+        <div>
+          <span class="project-category">Vistas e interacciones</span>
+          <h2>Explora el proyecto en acción</h2>
+        </div>
+      </div>
+      <div class="case-gallery">
+        {project.gallery.map((media) => (
+          <figure class="gallery-card">
+            <div class="gallery-media">
+              <img src={media.src} alt={media.alt} loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="visual-label">{media.tag}</span>
+              <h3>{media.title}</h3>
+              <p>{media.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
 </SiteLayout>

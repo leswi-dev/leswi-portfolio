@@ -14,9 +14,18 @@ const formattedIndex = String(index + 1).padStart(2, '0');
 ---
 
 <a class="project-card" href={`/proyectos/${project.slug}/`}>
-  <div class="project-visual">
-    <span class="visual-index" aria-hidden="true">{formattedIndex}</span>
-    <span class="visual-label">{project.category}</span>
+  <div class:list={['project-visual', { 'has-image': Boolean(project.coverImage) }]}>
+    {project.coverImage ? (
+      <>
+        <img src={project.coverImage} alt={project.title} loading="lazy" />
+        <span class="visual-badge">{project.category}</span>
+      </>
+    ) : (
+      <>
+        <span class="visual-index" aria-hidden="true">{formattedIndex}</span>
+        <span class="visual-label">{project.category}</span>
+      </>
+    )}
   </div>
   <div class="project-content">
     <span class="project-category">{project.category}</span>
