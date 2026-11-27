@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloce Sneakers — Zapatillas Urbanas &amp; Running de Precisión</title>
+  <meta name="description" content="Tienda oficial Veloce Sneakers. Siluetas técnicas de running, trail y streetwear urbano con envío gratis y cambio de talla sin costo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Announcement Strip -->
+  <div class="promo-bar">
+    <span>Envío estándar gratis desde $140 · 15% OFF con el código</span>
+    <span class="promo-code">VELOCE15</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Veloce Sneakers Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17L13.5 6H20L12.5 15H19L16.5 18H4V17Z" fill="currentColor"/>
+          </svg>
+        </span>
+        VELOCE
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link active">Inicio</a>
+        <a href="tienda.html" class="nav-link">Tienda</a>
+        <a href="#lanzamientos" class="nav-link">Lanzamientos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" data-open-cart aria-label="Abrir bolsa de compra">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">Bolsa</span>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil">
+    <a href="index.html">Inicio <span>→</span></a>
+    <a href="tienda.html">Tienda <span>→</span></a>
+    <a href="#lanzamientos">Lanzamientos <span>→</span></a>
+    <a href="checkout.html">Finalizar compra <span>→</span></a>
+  </nav>
+
+  <main>
+    <!-- Editorial Drop Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Colección Primavera / Drop 01</span>
+          <h1 class="display-xl">Ingeniería de asfalto. Siluetas sin ruido.</h1>
+          <p class="hero-desc">
+            Zapatillas diseñadas en laboratorio para correr más rápido y caminar la ciudad con presencia impecable. Espuma reactiva AeroPulse™ y acabados de galería.
+          </p>
+          <div class="hero-cta-row">
+            <a href="tienda.html" class="btn btn-primary">Explorar tienda</a>
+            <a href="producto.html?id=veloce-strider-01" class="btn btn-outline">Ver Strider 01 →</a>
+          </div>
+          <div class="hero-specs">
+            <div>
+              <div class="hero-spec-val">248 g</div>
+              <div class="hero-spec-label">Peso pluma US 9</div>
+            </div>
+            <div>
+              <div class="hero-spec-val">78%</div>
+              <div class="hero-spec-label">Retorno energético</div>
+            </div>
+            <div>
+              <div class="hero-spec-val">30 días</div>
+              <div class="hero-spec-label">Prueba y cambio gratis</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Drop Stage -->
+        <div class="hero-stage">
+          <div class="hero-stage-top">
+            <span class="drop-pill">
+              <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);"></span>
+              Drop 01 · Disponible hoy
+            </span>
+            <span class="text-muted" style="font-size:12px;font-weight:600;" id="hero-cw-name">Chalk / Volt</span>
+          </div>
+
+          <a href="producto.html?id=veloce-strider-01" class="hero-stage-canvas" id="hero-sneaker-canvas" aria-label="Ver detalles de Veloce Strider 01">
+            <!-- Rendered by JS -->
+          </a>
+
+          <div class="hero-stage-footer">
+            <div>
+              <div class="hero-stage-title">Veloce Strider 01</div>
+              <div class="text-muted" style="font-size:13px;">Running · Tallas US 7 – US 12</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div class="hero-swatches" id="hero-swatches" aria-label="Seleccionar color de Veloce Strider 01"></div>
+              <span class="hero-stage-price">$168</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Size-Guarantee & Free Returns Strip -->
+    <section class="trust-strip" aria-label="Garantías Veloce">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="trust-title">Garantía de talla exacta</h3>
+            <p class="trust-desc">Si tu talla US no ajusta perfecto, la cambiamos en 48 h sin preguntas.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="trust-title">Devoluciones gratis 30 días</h3>
+            <p class="trust-desc">Pruébalas en casa o pista. Etiqueta prepagada incluida en cada caja.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3 class="trust-title">Envío gratis desde $140</h3>
+            <p class="trust-desc">Despacho con seguimiento en tiempo real y opción Express 24 h.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="trust-title">Pago 100% cifrado</h3>
+            <p class="trust-desc">Visa, Mastercard, PayPal y Apple Pay con confirmación inmediata.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Silhouettes -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Selección Curada</span>
+            <h2 class="display-lg" style="margin-top:8px;">Siluetas destacadas</h2>
+          </div>
+          <a href="tienda.html" class="btn btn-outline btn-sm">Ver catálogo completo (6) →</a>
+        </div>
+
+        <div class="product-grid" id="featured-grid">
+          <!-- Populated dynamically from store.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Lanzamientos / Drops Panel -->
+    <section class="section" id="lanzamientos" style="padding-top:12px;">
+      <div class="container">
+        <div class="drops-panel">
+          <div>
+            <span class="eyebrow" style="color:#4ade80;">Calendario de Lanzamientos</span>
+            <h2 class="display-lg" style="color:#ffffff;margin-top:10px;">Ediciones Pro Lab &amp; Drops limitados</h2>
+            <p style="color:rgba(255,255,255,0.72);margin:16px 0 26px;max-width:440px;">
+              Tiradas numeradas desarrolladas junto a corredores de asfalto y trail. Usa el código <strong style="color:#4ade80;">VELOCE15</strong> en tu bolsa para obtener 15% de descuento en la colección activa.
+            </p>
+            <a href="tienda.html" class="btn btn-accent">Explorar lanzamientos</a>
+          </div>
+
+          <div class="drops-list">
+            <a href="producto.html?id=veloce-tempo-carbon" class="drop-row">
+              <div>
+                <div class="drop-date">Disponible · Pro Lab</div>
+                <div class="drop-name">Veloce Tempo Carbon</div>
+                <div class="drop-sub">Placa 100% fibra de carbono · 196 g · Esmeralda / Blanco</div>
+              </div>
+              <span style="font-weight:700;white-space:nowrap;">$215 →</span>
+            </a>
+
+            <a href="producto.html?id=veloce-terra-ridge" class="drop-row">
+              <div>
+                <div class="drop-date">Disponible · All-Terrain</div>
+                <div class="drop-name">Veloce Terra Ridge</div>
+                <div class="drop-sub">Tacos TerraGrip™ 4.5 mm · Ripstop hidrofóbico</div>
+              </div>
+              <span style="font-weight:700;white-space:nowrap;">$185 →</span>
+            </a>
+
+            <a href="producto.html?id=veloce-drift-lo" class="drop-row">
+              <div>
+                <div class="drop-date">Nuevo · Street Capsule</div>
+                <div class="drop-name">Veloce Drift Lo</div>
+                <div class="drop-sub">Volumen CloudForm esculpido · Concreto / Esmeralda</div>
+              </div>
+              <span style="font-weight:700;white-space:nowrap;">$149 →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17L13.5 6H20L12.5 15H19L16.5 18H4V17Z" fill="currentColor"/>
+              </svg>
+            </span>
+            VELOCE
+          </a>
+          <p class="text-muted" style="font-size:14px;margin-top:14px;max-width:300px;">
+            Laboratorio independiente de zapatillas urbanas, running y trail. Precisión técnica con estética limpia de galería.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tienda</h4>
+          <ul>
+            <li><a href="tienda.html">Todos los modelos</a></li>
+            <li><a href="tienda.html?cat=Running">Running</a></li>
+            <li><a href="tienda.html?cat=Urbano">Urbano</a></li>
+            <li><a href="tienda.html?cat=Trail">Trail</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Soporte</h4>
+          <ul>
+            <li><a href="producto.html?id=veloce-strider-01">Guía de tallas US</a></li>
+            <li><a href="checkout.html">Envíos y devoluciones</a></li>
+            <li><a href="#lanzamientos">Lanzamientos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Beneficio</h4>
+          <p class="text-muted" style="font-size:13px;margin:0;">
+            Aplica <strong>VELOCE15</strong> en tu bolsa o checkout para recibir <strong>15% OFF</strong> inmediato en tu pedido.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Veloce Sneakers. Todos los derechos reservados.</span>
+        <span>Demo de portafolio por Leswi Aponte</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Portfolio Pill -->
+  <a href="/proyectos/" class="portfolio-pill">← Volver al portafolio</a>
+
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const Store = window.VeloceStore;
+
+      // 1. Hero interactive Drop 01 showcase
+      const heroProduct = Store.getProductById('veloce-strider-01');
+      const heroCanvas = document.getElementById('hero-sneaker-canvas');
+      const heroSwatches = document.getElementById('hero-swatches');
+      const heroCwName = document.getElementById('hero-cw-name');
+
+      function renderHeroColor(cwIndex) {
+        const cw = heroProduct.colorways[cwIndex] || heroProduct.colorways[0];
+        heroCanvas.innerHTML = Store.renderSneakerSVG(heroProduct.silhouette, cw, 'side');
+        heroCwName.textContent = cw.name;
+        heroCanvas.href = `producto.html?id=${heroProduct.id}&color=${cw.id}`;
+        heroSwatches.querySelectorAll('.swatch-dot').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === cwIndex);
+        });
+      }
+
+      heroSwatches.innerHTML = heroProduct.colorways
+        .map(
+          (cw, idx) => `
+          <button type="button" class="swatch-dot ${idx === 0 ? 'active' : ''}" data-hero-cw="${idx}" aria-label="Color ${cw.name}" title="${cw.name}">
+            <span style="background:${cw.swatch};"></span>
+          </button>
+        `
+        )
+        .join('');
+
+      heroSwatches.querySelectorAll('[data-hero-cw]').forEach((btn) => {
+        btn.addEventListener('click', () => renderHeroColor(Number(btn.dataset.heroCw)));
+      });
+      renderHeroColor(0);
+
+      // 2. Featured Silhouettes Grid (all 6 models with interactive colorway preview)
+      const grid = document.getElementById('featured-grid');
+      grid.innerHTML = Store.products
+        .map((p) => {
+          const cw = p.colorways[0];
+          const tagHtml = p.tag
+            ? `<span class="product-tag ${p.tagType || ''}">${p.tag}</span>`
+            : '';
+          const dotsHtml = p.colorways
+            .map(
+              (c, idx) => `
+              <button type="button" class="swatch-dot ${idx === 0 ? 'active' : ''}" data-card-id="${p.id}" data-cw-id="${c.id}" aria-label="${c.name}" title="${c.name}">
+                <span style="background:${c.swatch};"></span>
+              </button>
+            `
+            )
+            .join('');
+
+          return `
+            <article class="product-card" data-product-card="${p.id}">
+              <a href="producto.html?id=${p.id}" class="product-media" data-card-link>
+                ${tagHtml}
+                <div data-card-svg style="width:100%;display:flex;justify-content:center;">
+                  ${Store.renderSneakerSVG(p.silhouette, cw)}
+                </div>
+              </a>
+              <div class="product-body">
+                <div class="product-meta">
+                  <span>${p.category}</span>
+                  <span>★ ${p.rating.toFixed(1)} (${p.reviewCount})</span>
+                </div>
+                <div class="product-title-row">
+                  <h3 class="product-name">
+                    <a href="producto.html?id=${p.id}" data-card-link>${p.name}</a>
+                  </h3>
+                  <span class="product-price">${Store.formatMoney(p.price)}</span>
+                </div>
+                <p class="product-subtitle">${p.tagline}</p>
+                <div class="product-card-footer">
+                  <div class="swatch-dots">${dotsHtml}</div>
+                  <a href="producto.html?id=${p.id}" class="card-link-cta" data-card-link>Ver modelo →</a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('[data-cw-id]').forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          e.preventDefault();
+          const pid = dot.dataset.cardId;
+          const cwId = dot.dataset.cwId;
+          const product = Store.getProductById(pid);
+          const cw = Store.getColorway(product, cwId);
+          const card = grid.querySelector(`[data-product-card="${pid}"]`);
+          if (!card) return;
+          card.querySelector('[data-card-svg]').innerHTML = Store.renderSneakerSVG(product.silhouette, cw);
+          card.querySelectorAll('[data-card-link]').forEach((a) => {
+            a.href = `producto.html?id=${pid}&color=${cwId}`;
+          });
+          card.querySelectorAll('.swatch-dot').forEach((d) => {
+            d.classList.toggle('active', d.dataset.cwId === cwId);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

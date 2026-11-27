@@ -3,21 +3,22 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { profile } from '../data/profile';
 
 const skills = [
-  'HTML',
-  'CSS',
-  'JavaScript',
-  'WordPress',
-  'Elementor',
-  'Crocoblock',
-  'JetEngine',
-  'SVG & Interactividad',
-  'Diseño Responsivo',
+  'Desarrollo Web Full-Stack',
+  'JavaScript / TypeScript',
+  'Astro & Frontend Moderno',
+  'Integraciones & APIs REST',
+  'Automatizaciones (n8n / Make)',
+  'Soluciones & Agentes con IA',
+  'WordPress & Plugins a Medida',
+  'E-commerce & Conversión',
+  'UI/UX & Diseño Responsivo',
+  'Webhooks & CRMs',
 ];
 ---
 
 <SiteLayout
   title="Sobre mí — Leswi Aponte"
-  description="Conoce el enfoque de trabajo, experiencia y habilidades técnicas de Leswi Aponte en desarrollo frontend y WordPress."
+  description="Conoce el enfoque de trabajo, experiencia y habilidades de Leswi Aponte en desarrollo web, integraciones, automatizaciones e inteligencia artificial."
 >
   <section class="container page-hero">
     <h1>Hola, soy {profile.name}.</h1>
@@ -27,19 +28,15 @@ const skills = [
   <section class="container prose-section">
     <h2>Mi enfoque</h2>
     <p>
-      Me interesa construir soluciones web que no solo se vean bien, sino que también respondan a necesidades reales, funcionen correctamente y puedan mantenerse en el tiempo.
+      Construyo productos y sitios web que combinan una presentación visual impecable con tecnología útil detrás: integraciones limpias, procesos automatizados y herramientas con IA que reducen fricción y generan resultados medibles.
     </p>
 
-    <h2>Experiencia y habilidades</h2>
+    <h2>Qué construyo</h2>
     <p>
-      Trabajo principalmente en personalización de interfaces, arquitectura de contenido dinámico y desarrollo de componentes interactivos para web y WordPress.
+      Trabajo en todo el ciclo digital: desde landing pages, webs corporativas y tiendas e-commerce hasta plugins WordPress propios, conexiones API con CRMs/pasarelas y flujos inteligentes que automatizan la operación diaria.
     </p>
     <div class="tags skills-list">
       {skills.map((skill) => <span>{skill}</span>)}
     </div>
-
-    <p class="note">
-      Agrega aquí tu experiencia laboral, educación, fechas y un CV en PDF cuando estén listos.
-    </p>
   </section>
 </SiteLayout>

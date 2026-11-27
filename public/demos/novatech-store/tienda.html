@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda — NovaTech Store</title>
+  <meta name="description" content="Explora el catálogo completo de NovaTech Store: cámaras mirrorless, lentes prime, auriculares ANC y accesorios CNC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    Envío estándar gratis desde $500 · Usa el código <strong>LESWI10</strong> y obtén 10% de descuento en tu pedido
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="NovaTech Store Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M5 7h2l2-3h6l2 3h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+          </svg>
+        </span>
+        <span>NovaTech</span>
+        <span class="brand-tag">Store</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="tienda.html" class="nav-link" id="nav-tienda">Tienda</a>
+        <a href="tienda.html?ofertas=1" class="nav-link" id="nav-ofertas">Ofertas</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" data-open-cart aria-label="Abrir carrito de compras">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span>Carrito</span>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="nt-mobile-toggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="nt-mobile-nav" aria-label="Navegación móvil">
+    <a href="index.html" class="nav-link">Inicio</a>
+    <a href="tienda.html" class="nav-link">Tienda</a>
+    <a href="tienda.html?ofertas=1" class="nav-link">Ofertas</a>
+    <a href="checkout.html" class="nav-link">Finalizar compra</a>
+  </nav>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="section-kicker">Catálogo 2026</div>
+        <h1 id="catalog-heading">Catálogo de Hardware Creativo</h1>
+        <p>Filtra por categoría, busca por modelo o SKU y añade equipos directamente a tu carrito.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 36px;">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="search-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="catalog-search" class="input-field" placeholder="Buscar cámara, lente, ANC, SKU..." aria-label="Buscar productos">
+          </div>
+
+          <div class="sort-wrap">
+            <label for="catalog-sort">Ordenar por</label>
+            <select id="catalog-sort" class="select-field">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar" style="margin-bottom: 26px;">
+          <div class="filter-pills" id="category-pills" role="group" aria-label="Filtrar por categoría">
+            <button type="button" class="filter-pill active" data-cat="Todos">Todos</button>
+            <button type="button" class="filter-pill" data-cat="Cámaras">Cámaras</button>
+            <button type="button" class="filter-pill" data-cat="Óptica">Óptica</button>
+            <button type="button" class="filter-pill" data-cat="Audio">Audio</button>
+            <button type="button" class="filter-pill" data-cat="Accesorios">Accesorios</button>
+            <button type="button" class="filter-pill sale-toggle" id="sale-toggle-btn" aria-pressed="false">Solo ofertas</button>
+          </div>
+
+          <div class="results-meta" style="margin-bottom: 0;">
+            <span id="results-count" class="mono">6 productos</span>
+          </div>
+        </div>
+
+        <div class="product-grid product-grid-3" id="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 NovaTech Store. Envío 24h y garantía oficial de 2 años.</span>
+        <span>Demo de portafolio por <strong>Leswi Aponte</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">← Volver al portafolio</a>
+
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      const store = window.NovaTechStore;
+      const params = new URLSearchParams(window.location.search);
+
+      let activeCategory = params.get('cat') || 'Todos';
+      let onlySales = params.get('ofertas') === '1';
+      let searchQuery = '';
+      let sortBy = 'featured';
+
+      const grid = document.getElementById('catalog-grid');
+      const countEl = document.getElementById('results-count');
+      const searchInput = document.getElementById('catalog-search');
+      const sortSelect = document.getElementById('catalog-sort');
+      const saleBtn = document.getElementById('sale-toggle-btn');
+      const heading = document.getElementById('catalog-heading');
+      const navTienda = document.getElementById('nav-tienda');
+      const navOfertas = document.getElementById('nav-ofertas');
+
+      function updateNavHighlight() {
+        if (onlySales) {
+          navOfertas.classList.add('active');
+          navTienda.classList.remove('active');
+          heading.textContent = 'Ofertas de Estudio';
+        } else {
+          navTienda.classList.add('active');
+          navOfertas.classList.remove('active');
+          heading.textContent = activeCategory === 'Todos'
+            ? 'Catálogo de Hardware Creativo'
+            : 'Categoría: ' + activeCategory;
+        }
+      }
+
+      function syncPills() {
+        document.querySelectorAll('#category-pills [data-cat]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-cat') === activeCategory);
+        });
+        saleBtn.classList.toggle('active', onlySales);
+        saleBtn.setAttribute('aria-pressed', String(onlySales));
+        updateNavHighlight();
+      }
+
+      function renderCatalog() {
+        const q = searchQuery.trim().toLowerCase();
+        let list = store.PRODUCTS.filter(function (p) {
+          if (activeCategory !== 'Todos' && p.category !== activeCategory) return false;
+          if (onlySales && !p.onSale) return false;
+          if (q) {
+            const hay = (p.name + ' ' + p.tagline + ' ' + p.category + ' ' + p.sku).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (sortBy === 'price-asc') {
+          list = list.slice().sort(function (a, b) { return a.price - b.price; });
+        } else if (sortBy === 'price-desc') {
+          list = list.slice().sort(function (a, b) { return b.price - a.price; });
+        }
+
+        countEl.textContent = list.length + (list.length === 1 ? ' producto' : ' productos');
+
+        if (list.length === 0) {
+          grid.innerHTML =
+            '<div class="empty-state" style="grid-column:1/-1;">' +
+              '<h3 style="margin:0 0 8px;">No encontramos productos con esos filtros</h3>' +
+              '<p style="margin:0 0 18px;color:var(--ink-secondary);">Prueba con otra búsqueda o restablece las categorías.</p>' +
+              '<button type="button" class="btn btn-primary btn-sm" id="reset-filters-btn">Ver todos los productos</button>' +
+            '</div>';
+          document.getElementById('reset-filters-btn').addEventListener('click', function () {
+            activeCategory = 'Todos';
+            onlySales = false;
+            searchQuery = '';
+            sortBy = 'featured';
+            searchInput.value = '';
+            sortSelect.value = 'featured';
+            syncPills();
+            renderCatalog();
+          });
+          return;
+        }
+
+        grid.innerHTML = list.map(store.renderProductCard).join('');
+      }
+
+      document.querySelectorAll('#category-pills [data-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCategory = btn.getAttribute('data-cat');
+          syncPills();
+          renderCatalog();
+        });
+      });
+
+      saleBtn.addEventListener('click', function () {
+        onlySales = !onlySales;
+        syncPills();
+        renderCatalog();
+      });
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        renderCatalog();
+      });
+
+      sortSelect.addEventListener('change', function () {
+        sortBy = sortSelect.value;
+        renderCatalog();
+      });
+
+      syncPills();
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>

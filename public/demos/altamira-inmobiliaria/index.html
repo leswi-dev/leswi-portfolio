@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altamira Real Estate — Residencias y Patrimonio Inmobiliario</title>
+  <meta name="description" content="Firma independiente de intermediación y asesoría inmobiliaria de alto nivel en Madrid, Marbella y Palma de Mallorca.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Altamira Real Estate — Inicio">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" stroke="#14191f" stroke-width="1.2"/>
+          <path d="M9 27L18 9L27 27" stroke="#14191f" stroke-width="1.35"/>
+          <path d="M13 21.5H23" stroke="#8f6f46" stroke-width="1.35"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ALTAMIRA</span>
+          <span class="brand-sub">Real Estate</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link is-active" href="./index.html" aria-current="page">Inicio</a>
+        <a class="nav-link" href="./propiedades.html">Propiedades</a>
+        <a class="nav-link" href="./nosotros.html">Nosotros</a>
+        <a class="nav-link" href="./contacto.html">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary header-cta" href="./contacto.html">Agendar consulta</a>
+        <button class="nav-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+            <path d="M0 1H18M0 7H18M0 13H18" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav-list" aria-label="Navegación móvil">
+      <a class="is-active" href="./index.html" aria-current="page"><span>Inicio</span><span>01</span></a>
+      <a href="./propiedades.html"><span>Propiedades</span><span>02</span></a>
+      <a href="./nosotros.html"><span>Nosotros</span><span>03</span></a>
+      <a href="./contacto.html"><span>Contacto</span><span>04</span></a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <strong>Oficina Central · Madrid</strong>
+      <span>Calle de Claudio Coello, 78 · +34 910 482 190</span>
+      <a class="btn btn-primary" href="./contacto.html" style="margin-top:0.75rem;">Concertar reunión privada</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Full-Bleed Framed Architectural Hero -->
+    <section class="hero-wrap" aria-label="Presentación principal">
+      <div class="hero-frame">
+        <img
+          class="hero-media"
+          src="./images/hero-villa.jpg"
+          alt="Villa arquitectónica contemporánea en travertino y madera al atardecer con piscina desbordante"
+          width="1600"
+          height="900"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div>
+            <span class="eyebrow hero-eyebrow">Madrid · Marbella · Palma de Mallorca</span>
+            <h1 class="display-xl hero-title">Arquitectura residencial y <em>patrimonio</em> con criterio.</h1>
+            <p class="hero-copy">
+              Acompañamos a propietarios, familias e inversores en la compraventa y gestión de residencias singulares, áticos históricos y suelo exclusivo bajo estricta confidencialidad.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-bronze" href="./propiedades.html">Explorar cartera</a>
+              <a class="btn btn-outline-light" href="./contacto.html">Solicitar valoración</a>
+            </div>
+          </div>
+          <div class="hero-caption">
+            <strong>Villa Mirador del Sur</strong>
+            <span>Sierra Blanca · Marbella · 680 m²</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Firm Figures -->
+    <section class="figures-band" aria-label="Cifras clave de la firma">
+      <div class="container">
+        <div class="figures-grid">
+          <div class="figure-cell">
+            <span class="figure-value">18 años</span>
+            <span class="figure-label">Trayectoria continua</span>
+            <p class="figure-desc">Asesoramiento independiente en activos residenciales prime desde nuestra fundación en Madrid en 2008.</p>
+          </div>
+          <div class="figure-cell">
+            <span class="figure-value">+420</span>
+            <span class="figure-label">Operaciones cerradas</span>
+            <p class="figure-desc">Transacciones ejecutadas con auditoría técnica, valoración verificada y acompañamiento notarial integral.</p>
+          </div>
+          <div class="figure-cell">
+            <span class="figure-value">3 sedes</span>
+            <span class="figure-label">Presencia directa</span>
+            <p class="figure-desc">Equipos propios en Madrid, Marbella y Palma de Mallorca para atender cartera nacional e internacional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Properties Preview -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">Selección editorial</span>
+            <h2 id="featured-heading" class="display-lg">Propiedades destacadas</h2>
+          </div>
+          <a class="text-link" href="./propiedades.html">Ver toda la cartera (6) <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="featured-grid">
+          <!-- Lead Property -->
+          <article class="featured-item is-lead">
+            <a href="./propiedades.html?id=villa-mirador" aria-label="Ver detalles de Villa Mirador del Sur">
+              <div class="prop-visual">
+                <img src="./images/hero-villa.jpg" alt="Exterior de Villa Mirador del Sur en Sierra Blanca, Marbella">
+                <span class="prop-tag">Venta · Residencia</span>
+              </div>
+              <div class="prop-meta">
+                <div class="prop-meta-top">
+                  <span class="prop-zone">Sierra Blanca, Marbella</span>
+                  <span class="prop-price">4.850.000 €</span>
+                </div>
+                <h3 class="prop-title">Villa Mirador del Sur</h3>
+                <div class="prop-specs">
+                  <span>680 m² construidos</span>
+                  <span>5 dormitorios</span>
+                  <span>6 baños</span>
+                  <span>Parcela 1.950 m²</span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Side Property -->
+          <article class="featured-item is-side">
+            <a href="./propiedades.html?id=atico-velazquez" aria-label="Ver detalles de Ático Velázquez 94">
+              <div class="prop-visual">
+                <svg viewBox="0 0 640 480" fill="none" role="img" aria-label="Ilustración arquitectónica de Ático Velázquez 94 en Madrid">
+                  <rect width="640" height="480" fill="#ebe5db"/>
+                  <rect x="0" y="0" width="640" height="210" fill="#dfe3e6"/>
+                  <rect x="70" y="88" width="500" height="392" fill="#f5f1ea" stroke="#14191f" stroke-width="1.4"/>
+                  <rect x="70" y="88" width="500" height="44" fill="#d8cfc1" stroke="#14191f" stroke-width="1.2"/>
+                  <line x1="70" y1="184" x2="570" y2="184" stroke="#8f6f46" stroke-width="1.5"/>
+                  <rect x="110" y="212" width="120" height="175" fill="#232b34"/>
+                  <rect x="260" y="212" width="120" height="175" fill="#232b34"/>
+                  <rect x="410" y="212" width="120" height="175" fill="#232b34"/>
+                  <rect x="118" y="220" width="104" height="159" fill="#d5bfa0" opacity="0.28"/>
+                  <rect x="268" y="220" width="104" height="159" fill="#d5bfa0" opacity="0.38"/>
+                  <rect x="418" y="220" width="104" height="159" fill="#d5bfa0" opacity="0.24"/>
+                  <line x1="170" y1="212" x2="170" y2="387" stroke="#f5f1ea" stroke-width="1.2"/>
+                  <line x1="320" y1="212" x2="320" y2="387" stroke="#f5f1ea" stroke-width="1.2"/>
+                  <line x1="470" y1="212" x2="470" y2="387" stroke="#f5f1ea" stroke-width="1.2"/>
+                  <rect x="92" y="387" width="456" height="12" fill="#8f6f46"/>
+                  <line x1="92" y1="350" x2="548" y2="350" stroke="#14191f" stroke-width="1.2"/>
+                  <path d="M110 350V387M140 350V387M170 350V387M200 350V387M230 350V387M260 350V387M290 350V387M320 350V387M350 350V387M380 350V387M410 350V387M440 350V387M470 350V387M500 350V387M530 350V387" stroke="#14191f" stroke-width="0.9" opacity="0.55"/>
+                  <text x="92" y="444" fill="#586069" font-family="Plus Jakarta Sans, sans-serif" font-size="11" letter-spacing="2.4">ALZADO FACHADA · SALAMANCA, MADRID</text>
+                </svg>
+                <span class="prop-tag">Venta · Penthouse</span>
+              </div>
+              <div class="prop-meta">
+                <div class="prop-meta-top">
+                  <span class="prop-zone">Barrio de Salamanca, Madrid</span>
+                  <span class="prop-price">3.450.000 €</span>
+                </div>
+                <h3 class="prop-title">Ático Velázquez 94</h3>
+                <div class="prop-specs">
+                  <span>315 m²</span>
+                  <span>3 dormitorios</span>
+                  <span>4 baños</span>
+                  <span>Terraza 95 m²</span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Wide Bottom Property -->
+          <article class="featured-item is-wide">
+            <a href="./propiedades.html?id=casa-cala-llamp" aria-label="Ver detalles de Casa Cala Llamp" style="display:contents;">
+              <div class="prop-visual">
+                <svg viewBox="0 0 800 500" fill="none" role="img" aria-label="Ilustración arquitectónica de Casa Cala Llamp en Port d'Andratx, Mallorca">
+                  <rect width="800" height="500" fill="#e6e1d7"/>
+                  <rect x="0" y="0" width="800" height="230" fill="#d9e0e5"/>
+                  <path d="M0 245Q220 218 460 238T800 226V500H0V245Z" fill="#c7d3d8"/>
+                  <rect x="130" y="135" width="540" height="170" fill="#f6f3ed" stroke="#14191f" stroke-width="1.3"/>
+                  <rect x="98" y="122" width="604" height="18" fill="#8f6f46"/>
+                  <rect x="170" y="168" width="215" height="118" fill="#1b232b"/>
+                  <rect x="415" y="168" width="215" height="118" fill="#1b232b"/>
+                  <rect x="178" y="176" width="199" height="102" fill="#e6c89d" opacity="0.28"/>
+                  <rect x="423" y="176" width="199" height="102" fill="#e6c89d" opacity="0.34"/>
+                  <rect x="85" y="305" width="630" height="24" fill="#d9d1c5" stroke="#14191f" stroke-width="1.1"/>
+                  <rect x="120" y="329" width="560" height="62" fill="#6f939b" opacity="0.58"/>
+                  <line x1="120" y1="358" x2="680" y2="358" stroke="#ffffff" stroke-width="0.9" opacity="0.45"/>
+                  <text x="120" y="448" fill="#4a535c" font-family="Plus Jakarta Sans, sans-serif" font-size="11" letter-spacing="2.6">PERSPECTIVA MEDITERRÁNEA · PORT D'ANDRATX, MALLORCA</text>
+                </svg>
+                <span class="prop-tag">Venta · Residencia</span>
+              </div>
+              <div class="prop-meta">
+                <div class="prop-meta-top">
+                  <span class="prop-zone">Port d'Andratx, Mallorca</span>
+                  <span class="prop-price">3.900.000 €</span>
+                </div>
+                <h3 class="prop-title">Casa Cala Llamp</h3>
+                <p class="lead" style="font-size:0.95rem; margin:0.25rem 0 0.5rem;">
+                  Residencia de piedra marés y grandes paños acristalados suspendida sobre la bahía, con orientación suroeste, acceso privado al mar y apartamento independiente para invitados.
+                </p>
+                <div class="prop-specs">
+                  <span>520 m² construidos</span>
+                  <span>4 dormitorios</span>
+                  <span>5 baños</span>
+                  <span>Orientación Suroeste</span>
+                </div>
+                <div style="margin-top:0.85rem;">
+                  <span class="text-link">Consultar dossier completo <span aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advisory Approach Band -->
+    <section class="section section-slate" aria-labelledby="advisory-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow" style="color:#cfa97c;">Enfoque de firma</span>
+            <h2 id="advisory-heading" class="display-lg" style="color:#ffffff;">Asesoría inmobiliaria pensada para decisiones patrimoniales</h2>
+          </div>
+          <a class="text-link" href="./nosotros.html" style="color:#f8f6f2;">Conocer la firma <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="advisory-grid">
+          <article class="advisory-pillar">
+            <span class="pillar-num">01</span>
+            <h3>Valoración con rigor técnico</h3>
+            <p>Analizamos comparables reales de registro, potencial edificable, estado constructivo y liquidez por microzona antes de fijar cualquier estrategia de precio.</p>
+          </article>
+          <article class="advisory-pillar">
+            <span class="pillar-num">02</span>
+            <h3>Cartera curada y off-market</h3>
+            <p>Más de un tercio de nuestras operaciones se realizan de forma privada entre propietarios verificados y compradores con mandato activo, preservando la discreción.</p>
+          </article>
+          <article class="advisory-pillar">
+            <span class="pillar-num">03</span>
+            <h3>Acompañamiento jurídico integral</h3>
+            <p>Coordinamos auditoría registral, urbanística y fiscal junto a despachos especializados hasta el otorgamiento de escritura y la entrega de llaves.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private Consultation Strip -->
+    <section class="section" aria-label="Solicitar reunión privada">
+      <div class="container">
+        <div class="cta-strip">
+          <div>
+            <span class="eyebrow">Atención personalizada</span>
+            <h2 class="display-md" style="margin-top:0.65rem;">¿Desea valorar una propiedad o iniciar una búsqueda privada?</h2>
+            <p class="lead" style="margin:0.75rem 0 0;">Nuestro equipo senior atiende con cita previa en Madrid, Marbella y Palma de Mallorca, así como mediante sesión privada por videoconferencia.</p>
+          </div>
+          <a class="btn btn-primary" href="./contacto.html">Agendar reunión</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./index.html">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="34" height="34" stroke="#f8f6f2" stroke-width="1.2"/>
+              <path d="M9 27L18 9L27 27" stroke="#f8f6f2" stroke-width="1.35"/>
+              <path d="M13 21.5H23" stroke="#cfa97c" stroke-width="1.35"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">ALTAMIRA</span>
+              <span class="brand-sub" style="color:#cfa97c;">Real Estate</span>
+            </span>
+          </a>
+          <p>Intermediación residencial, asesoría patrimonial y comercialización de activos singulares en España desde 2008.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="./index.html">Inicio</a></li>
+            <li><a href="./propiedades.html">Propiedades</a></li>
+            <li><a href="./nosotros.html">Nosotros</a></li>
+            <li><a href="./contacto.html">Contacto y Valoraciones</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sedes</h4>
+          <ul class="footer-links">
+            <li>Madrid · Claudio Coello, 78</li>
+            <li>Marbella · Milla de Oro, 42</li>
+            <li>Palma · Passeig del Born, 19</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto directo</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+34910482190">+34 910 482 190</a></li>
+            <li><a href="mailto:privado@altamirarealestate.es">privado@altamirarealestate.es</a></li>
+            <li>Lunes a Viernes · 09:30 – 19:30</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Altamira Real Estate S.L. Todos los derechos reservados.</span>
+        <span class="footer-credit">Demo de portafolio por Leswi Aponte</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="portfolio-pill" href="/proyectos/" aria-label="Volver al portafolio de Leswi Aponte">← Volver al portafolio</a>
+
+  <script>
+    (function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      if (!toggle || !drawer) return;
+
+      toggle.addEventListener('click', function () {
+        const isOpen = drawer.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        drawer.setAttribute('aria-hidden', String(!isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      drawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          drawer.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          drawer.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

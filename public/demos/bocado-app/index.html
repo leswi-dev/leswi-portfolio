@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bocado — Comida real a domicilio en Madrid y Ciudad de México</title>
+  <meta name="description" content="Comida real lista en 3 minutos. Cocinada cada domingo, entregada el lunes en Madrid y Ciudad de México." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf7f2;
+      --cream-deep: #f2ece1;
+      --white: #ffffff;
+      --olive: #233d30;
+      --olive-light: #2e4f3e;
+      --olive-soft: rgba(35, 61, 48, 0.08);
+      --terracotta: #c65d3b;
+      --terracotta-soft: rgba(198, 93, 59, 0.1);
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --ink-subtle: #78716c;
+      --line: #e5ded2;
+      --line-strong: #d5cbb9;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-w: 1220px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 40px;
+      }
+    }
+
+    /* Floating Portfolio Return Pill */
+    .portfolio-pill {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+      transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .portfolio-pill:hover {
+      background: var(--white);
+      border-color: var(--olive);
+      transform: translateY(-2px);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--olive);
+      line-height: 1;
+    }
+
+    .brand-dot {
+      color: var(--terracotta);
+    }
+
+    .brand-cities {
+      display: none;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding-left: 10px;
+      border-left: 1px solid var(--line-strong);
+    }
+
+    @media (min-width: 900px) {
+      .brand-cities {
+        display: inline-block;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    @media (min-width: 820px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--olive);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--olive);
+      color: var(--cream);
+    }
+
+    .btn-primary:hover {
+      background: var(--olive-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
+    .btn-terracotta:hover {
+      background: #b14f30;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--olive);
+      color: var(--olive);
+      background: var(--white);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 13px;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    @media (min-width: 820px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 20px 24px 28px;
+      border-top: 1px solid var(--line);
+      background: var(--cream);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 72px;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 64px 0 96px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 64px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--terracotta);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5.2vw, 4.35rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--olive);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      margin-bottom: 34px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-fact strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--olive);
+      margin-bottom: 2px;
+    }
+
+    .hero-fact span {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-subtle);
+      line-height: 1.4;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--cream-deep);
+      aspect-ratio: 4 / 4.4;
+      box-shadow: 0 24px 60px rgba(35, 61, 48, 0.1);
+    }
+
+    @media (min-width: 960px) {
+      .hero-media {
+        aspect-ratio: 4 / 4.6;
+      }
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Section Spacing & Editorial Headers */
+    .section {
+      padding: 84px 0;
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding: 112px 0;
+      }
+    }
+
+    .section-white {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 48px;
+      max-width: 680px;
+    }
+
+    .section-head-split {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      justify-content: space-between;
+      margin-bottom: 44px;
+    }
+
+    @media (min-width: 900px) {
+      .section-head-split {
+        flex-direction: row;
+        align-items: flex-end;
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    /* Interactive Weekly Menu & Macros Planner */
+    .planner-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: var(--cream);
+      border: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 960px) {
+      .planner-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 26px;
+      }
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--white);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .seg-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--olive);
+      color: var(--cream);
+    }
+
+    .city-toggle {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--white);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .city-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .city-btn[aria-pressed="true"] {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
+    /* Live Macros & Pricing Summary Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding: 26px 28px;
+      background: var(--olive);
+      color: var(--cream);
+      border-radius: var(--radius-md);
+      margin-bottom: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .summary-strip {
+        grid-template-columns: repeat(4, 1fr) auto;
+        gap: 28px;
+      }
+    }
+
+    .summary-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-metric span {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: rgba(250, 247, 242, 0.72);
+    }
+
+    .summary-metric strong {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+
+    .summary-metric small {
+      font-size: 12px;
+      color: rgba(250, 247, 242, 0.74);
+    }
+
+    .summary-action {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 900px) {
+      .summary-action {
+        grid-column: auto;
+      }
+    }
+
+    /* Dishes Editorial List/Grid */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .dishes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .dishes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .dish-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.25s var(--ease);
+    }
+
+    .dish-card:hover {
+      border-color: var(--olive);
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .dish-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dish-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--terracotta);
+    }
+
+    .dish-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--olive);
+      background: var(--olive-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .dish-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .dish-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .dish-macros {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .macro-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .macro-item strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .macro-item span {
+      font-size: 11px;
+      color: var(--ink-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    .dish-qty-badge {
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    /* How It Works — Pure Editorial Numbered Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media (min-width: 820px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 48px;
+      }
+    }
+
+    .step-item {
+      padding-top: 24px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .step-text {
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* Botanical Manifesto Band */
+    .manifesto {
+      background: var(--olive);
+      color: var(--cream);
+      padding: 88px 0;
+    }
+
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: end;
+    }
+
+    @media (min-width: 900px) {
+      .manifesto-grid {
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 64px;
+      }
+    }
+
+    .manifesto-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+
+    .manifesto-quote em {
+      font-style: italic;
+      color: #e8c3a8;
+    }
+
+    .manifesto-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(250, 247, 242, 0.2);
+    }
+
+    .manifesto-stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--cream);
+    }
+
+    .manifesto-stat span {
+      font-size: 12.5px;
+      color: rgba(250, 247, 242, 0.72);
+      line-height: 1.4;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Customer Stories */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media (min-width: 820px) {
+      .stories-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+    }
+
+    .story-card {
+      padding-top: 24px;
+      border-top: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .story-quote {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .story-author strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .story-author span {
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+
+    /* Postal Code Checker */
+    .coverage-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding: 36px 28px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    @media (min-width: 900px) {
+      .coverage-box {
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        padding: 52px;
+        align-items: center;
+      }
+    }
+
+    .postal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .postal-input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .postal-input {
+      flex: 1 1 200px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--cream);
+      font-size: 15px;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .postal-input:focus {
+      outline: none;
+      border-color: var(--olive);
+      background: var(--white);
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+
+    .chip-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--olive);
+      color: var(--olive);
+    }
+
+    .coverage-result {
+      margin-top: 8px;
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .coverage-result.is-visible {
+      display: block;
+    }
+
+    .coverage-result.is-success {
+      background: rgba(35, 61, 48, 0.08);
+      border: 1px solid rgba(35, 61, 48, 0.22);
+      color: var(--olive);
+    }
+
+    .coverage-result.is-waitlist {
+      background: var(--terracotta-soft);
+      border: 1px solid rgba(198, 93, 59, 0.25);
+      color: #8f3d23;
+    }
+
+    .coverage-result strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 56px 0 92px;
+      background: var(--cream);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+
+    .footer-credit {
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+
+    /* Reservation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(28, 25, 23, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 520px;
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-strong);
+      padding: 32px;
+      box-shadow: 0 28px 70px rgba(28, 25, 23, 0.22);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .modal-summary-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+      margin: 18px 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .modal-summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .modal-field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .modal-field input {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      font-size: 15px;
+    }
+
+    .modal-confirm {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(35, 61, 48, 0.08);
+      border: 1px solid rgba(35, 61, 48, 0.2);
+      color: var(--olive);
+      font-size: 14.5px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
+    <span aria-hidden="true">←</span>
+    <span>Volver al portafolio</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">bocado<span class="brand-dot">.</span></span>
+        <span class="brand-cities">Madrid · Ciudad de México</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#menu">Menú semanal</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#clientes">Historias</a></li>
+          <li><a href="#cobertura">Cobertura</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#menu" class="btn btn-primary btn-sm">Armar mi semana</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2.5 5.5H15.5M2.5 12.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="#menu">Menú semanal</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#clientes">Historias</a></li>
+        <li><a href="#cobertura">Cobertura</a></li>
+      </ul>
+      <a href="#menu" class="btn btn-primary" style="width: 100%;">Armar mi semana</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Cocina de mercado · Sin suscripción forzada</span>
+          <h1 class="hero-title">Comida real lista en <em>3 minutos.</em></h1>
+          <p class="hero-lead">
+            Cocinada cada domingo, entregada el lunes. Platos equilibrados de temporada preparados con aceite de oliva virgen extra, proteína limpia y vegetales frescos de proximidad.
+          </p>
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary">Ver menú de esta semana</a>
+            <a href="#cobertura" class="btn btn-outline">Comprobar mi código postal</a>
+          </div>
+          <div class="hero-facts">
+            <div class="hero-fact">
+              <strong>0%</strong>
+              <span>Conservantes ni azúcares añadidos</span>
+            </div>
+            <div class="hero-fact">
+              <strong>6 días</strong>
+              <span>Frescura en nevera con sellado atmosférico</span>
+            </div>
+            <div class="hero-fact">
+              <strong>Flexible</strong>
+              <span>Pausa o salta semanas con un clic</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="./images/hero-bowls.jpg"
+            alt="Selección semanal de bowls gourmet de Bocado con salmón, pollo asado, quinoa, vegetales rostizados y aderezos frescos"
+            width="1200"
+            height="1320"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Weekly Menu & Macros Planner -->
+    <section class="section section-white" id="menu">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="eyebrow">Menú de la semana · Entrega lunes</span>
+            <h2 class="section-title">Diseña tu semana en segundos</h2>
+          </div>
+          <p class="section-subtitle">
+            Cambia de objetivo nutricional y cantidad de platos para ver el menú exacto, el promedio de macronutrientes y el precio final sin sorpresas.
+          </p>
+        </div>
+
+        <div class="planner-controls" role="region" aria-label="Configurador de menú semanal">
+          <div class="control-group">
+            <span class="control-label">Preferencia nutricional</span>
+            <div class="segmented" role="group" aria-label="Seleccionar preferencia">
+              <button type="button" class="seg-btn" data-plan="equilibrio" aria-pressed="true">Equilibrio</button>
+              <button type="button" class="seg-btn" data-plan="proteina" aria-pressed="false">Alto en Proteína</button>
+              <button type="button" class="seg-btn" data-plan="vegetariano" aria-pressed="false">Vegetariano</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Platos por semana</span>
+            <div class="segmented" role="group" aria-label="Seleccionar cantidad de platos">
+              <button type="button" class="seg-btn" data-qty="5" aria-pressed="true">5 platos</button>
+              <button type="button" class="seg-btn" data-qty="10" aria-pressed="false">10 platos (-12%)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Ciudad</span>
+            <div class="city-toggle" role="group" aria-label="Seleccionar ciudad">
+              <button type="button" class="city-btn" data-city="madrid" aria-pressed="true">Madrid (€)</button>
+              <button type="button" class="city-btn" data-city="cdmx" aria-pressed="false">CDMX ($)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-strip" aria-live="polite">
+          <div class="summary-metric">
+            <span>Promedio energético</span>
+            <strong id="avgKcal">518 kcal</strong>
+            <small>por plato completo</small>
+          </div>
+          <div class="summary-metric">
+            <span>Proteína media</span>
+            <strong id="avgProtein">38 g</strong>
+            <small>alto valor biológico</small>
+          </div>
+          <div class="summary-metric">
+            <span>Precio por plato</span>
+            <strong id="perMealPrice">8,90 €</strong>
+            <small id="savingsNote">Envío refrigerado incluido</small>
+          </div>
+          <div class="summary-metric">
+            <span>Total semanal</span>
+            <strong id="totalPrice">44,50 €</strong>
+            <small id="planLabel">5 platos · Equilibrio</small>
+          </div>
+          <div class="summary-action">
+            <button type="button" class="btn btn-terracotta" id="openReserveBtn" style="width: 100%;">
+              Reservar esta semana
+            </button>
+          </div>
+        </div>
+
+        <div class="dishes-grid" id="dishesGrid" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">El ritual semanal</span>
+          <h2 class="section-title">De la cocina de mercado a tu mesa, sin pasar por el supermercado</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-item">
+            <div class="step-num">01</div>
+            <h3 class="step-title">Eliges tus platos antes del jueves a medianoche</h3>
+            <p class="step-text">
+              Cada martes publicamos 15 recetas nuevas de temporada. Puedes quedarte con nuestra curaduría equilibrada o ajustar tus preferencias según tus entrenamientos y agenda.
+            </p>
+          </article>
+
+          <article class="step-item">
+            <div class="step-num">02</div>
+            <h3 class="step-title">Cocinamos en pequeños lotes el domingo</h3>
+            <p class="step-text">
+              Horneamos verduras de huerta local, sellamos proteínas a baja temperatura y abatimos el calor en minutos para conservar textura, sabor y nutrientes sin recurrir a conservantes.
+            </p>
+          </article>
+
+          <article class="step-item">
+            <div class="step-num">03</div>
+            <h3 class="step-title">Recibes el lunes y disfrutas en 3 minutos</h3>
+            <p class="step-text">
+              Entregamos en transporte refrigerado en Madrid y Ciudad de México. Solo perforas el film compostable, calientas en microondas o sartén y comes como en casa.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botanical Manifesto -->
+    <section class="manifesto" aria-label="Filosofía de ingredientes">
+      <div class="container manifesto-grid">
+        <p class="manifesto-quote">
+          No hacemos comida de dieta. Cocinamos con <em>aceite de oliva virgen extra</em>, fondos hechos desde cero y verduras cosechadas a menos de 120 km de nuestras cocinas.
+        </p>
+        <div class="manifesto-stats">
+          <div class="manifesto-stat">
+            <strong>42</strong>
+            <span>Productores y huertas locales</span>
+          </div>
+          <div class="manifesto-stat">
+            <strong>4 °C</strong>
+            <span>Cadena de frío garantizada</span>
+          </div>
+          <div class="manifesto-stat">
+            <strong>100%</strong>
+            <span>Bandejas de fibra vegetal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Stories -->
+    <section class="section" id="clientes">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Quienes ya comen con Bocado</span>
+          <h2 class="section-title">Semanas más ligeras para gente con agenda llena</h2>
+        </div>
+
+        <div class="stories-grid">
+          <article class="story-card">
+            <p class="story-quote">
+              “Dejé de improvisar cenas a las diez de la noche. El salmón al miso y las lentejas con calabaza saben exactamente a comida hecha en casa, sin sensación pesada.”
+            </p>
+            <div class="story-author">
+              <strong>Sofía Morales</strong>
+              <span>Arquitecta · Chamberí, Madrid · Plan Equilibrio (10 platos)</span>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <p class="story-quote">
+              “Entreno antes de ir al estudio y llegar a 140 g de proteína sin cocinar dos horas diarias era imposible. Con Bocado resuelvo comidas y cenas de lunes a viernes.”
+            </p>
+            <div class="story-author">
+              <strong>Diego Castellanos</strong>
+              <span>Director creativo · Roma Norte, CDMX · Alto en Proteína</span>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <p class="story-quote">
+              “Como residente de hospital valoro muchísimo saber exactamente qué lleva cada plato. Las porciones son honestas y el envío del lunes temprano nunca falla.”
+            </p>
+            <div class="story-author">
+              <strong>Dra. Laura Benítez</strong>
+              <span>Médica internista · Salamanca, Madrid · Plan Vegetariano</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Postal Code Delivery Checker -->
+    <section class="section section-white" id="cobertura">
+      <div class="container">
+        <div class="coverage-box">
+          <div>
+            <span class="eyebrow">Entregas cada lunes</span>
+            <h2 class="section-title" style="margin-bottom: 14px;">Comprueba si llegamos a tu puerta</h2>
+            <p class="section-subtitle">
+              Repartimos con flota refrigerada propia en Madrid capital, Pozuelo, Majadahonda, Alcobendas y en zonas centrales de Ciudad de México (Roma, Condesa, Polanco, Juárez, Del Valle y Santa Fe).
+            </p>
+          </div>
+
+          <form class="postal-form" id="postalForm" novalidate>
+            <label for="postalInput" class="control-label">Introduce tu código postal (5 dígitos)</label>
+            <div class="postal-input-row">
+              <input
+                type="text"
+                id="postalInput"
+                class="postal-input"
+                inputmode="numeric"
+                maxlength="5"
+                placeholder="Ej. 28010 o 06700"
+                aria-describedby="coverageResult"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Verificar</button>
+            </div>
+
+            <div class="sample-chips">
+              <span>Prueba rápido:</span>
+              <button type="button" class="chip-btn" data-cp="28010">28010 Madrid</button>
+              <button type="button" class="chip-btn" data-cp="06700">06700 CDMX</button>
+              <button type="button" class="chip-btn" data-cp="11560">11560 Polanco</button>
+              <button type="button" class="chip-btn" data-cp="08008">08008 Barcelona</button>
+            </div>
+
+            <div id="coverageResult" class="coverage-result" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-mark" style="font-size: 24px;">bocado<span class="brand-dot">.</span></span>
+        <p class="footer-credit" style="margin-top: 6px;">Cocina real semanal en Madrid y Ciudad de México.</p>
+      </div>
+      <div class="footer-meta">
+        <a href="#menu">Menú semanal</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#cobertura">Zonas de entrega</a>
+      </div>
+      <p class="footer-credit">Demo de portafolio por Leswi Aponte</p>
+    </div>
+  </footer>
+
+  <!-- Reservation Summary Modal -->
+  <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 8px;">Resumen de tu caja</span>
+          <h3 id="modalTitle" class="section-title" style="font-size: 28px;">Reserva tu lunes</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar ventana">×</button>
+      </div>
+
+      <div id="modalBody">
+        <p style="font-size: 14.5px; color: var(--ink-muted);">
+          Cocina programada para este domingo. Sin permanencia: podrás editar o pausar antes del jueves.
+        </p>
+
+        <ul class="modal-summary-list" id="modalSummaryList"></ul>
+
+        <form id="reserveForm">
+          <div class="modal-field">
+            <label for="customerName">Tu nombre</label>
+            <input type="text" id="customerName" placeholder="Ej. Mariana López" required />
+          </div>
+          <div class="modal-field">
+            <label for="customerEmail">Correo electrónico</label>
+            <input type="email" id="customerEmail" placeholder="mariana@correo.com" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+            Confirmar reserva semanal
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MENU_DATA = {
+        equilibrio: {
+          label: 'Equilibrio',
+          priceEur: 8.9,
+          priceMxn: 165,
+          dishes: [
+            {
+              name: 'Salmón al miso blanco con quinoa tricolor',
+              tag: 'Omega-3 · Sin gluten',
+              desc: 'Lomo de salmón noruego glaseado en miso suave, quinoa esponjosa, brócoli bimi salteado y sésamo tostado.',
+              kcal: 540,
+              protein: 39,
+              carbs: 42,
+              fat: 22,
+              allergens: 'Pescado, soja, sésamo'
+            },
+            {
+              name: 'Pollo de corral asado con camote y romero',
+              tag: 'Favorito de la casa',
+              desc: 'Contramuslo deshuesado marinado en limón y hierbas, cubos de boniato horneado y judías verdes al dente.',
+              kcal: 510,
+              protein: 41,
+              carbs: 44,
+              fat: 17,
+              allergens: 'Sin alérgenos mayores'
+            },
+            {
+              name: 'Bowl mediterráneo de albóndigas de pavo',
+              tag: 'Cocina de mercado',
+              desc: 'Albóndigas caseras en salsa de tomate asado, cuscús integral con hierbabuena, calabacín y aceituna kalamata.',
+              kcal: 495,
+              protein: 36,
+              carbs: 48,
+              fat: 16,
+              allergens: 'Gluten'
+            },
+            {
+              name: 'Merluza en salsa verde con patata nueva',
+              tag: 'Ligero · Tradicional',
+              desc: 'Lomo de merluza al vapor en caldo corto de perejil y ajo suave, patata baby y guisantes tiernos.',
+              kcal: 465,
+              protein: 37,
+              carbs: 40,
+              fat: 15,
+              allergens: 'Pescado'
+            },
+            {
+              name: 'Tazón tibio de ternera magra y arroz jazmín',
+              tag: 'Hierro natural',
+              desc: 'Tiras de ternera salteadas con jengibre fresco, pimiento rojo, edamame y arroz jazmín al vapor.',
+              kcal: 550,
+              protein: 40,
+              carbs: 52,
+              fat: 18,
+              allergens: 'Soja'
+            }
+          ]
+        },
+        proteina: {
+          label: 'Alto en Proteína',
+          priceEur: 9.6,
+          priceMxn: 179,
+          dishes: [
+            {
+              name: 'Doble pechuga al carbón con arroz salvaje',
+              tag: '54g proteína',
+              desc: 'Pechuga de pollo de pastoreo sellada a la plancha, mezcla de arroz salvaje, espárragos y salsa chimichurri ligera.',
+              kcal: 590,
+              protein: 54,
+              carbs: 46,
+              fat: 18,
+              allergens: 'Sin alérgenos mayores'
+            },
+            {
+              name: 'Salmón a las finas hierbas y puré de coliflor',
+              tag: '48g proteína · Bajo IG',
+              desc: 'Porción generosa de salmón horneado, puré cremoso de coliflor con AOVE y espinacas baby salteadas.',
+              kcal: 575,
+              protein: 48,
+              carbs: 22,
+              fat: 31,
+              allergens: 'Pescado'
+            },
+            {
+              name: 'Ternera asada en su jugo con boniato especiado',
+              tag: '51g proteína',
+              desc: 'Aguja de ternera cocinada 8 horas a baja temperatura, boniato al pimentón de la Vera y col rizada.',
+              kcal: 610,
+              protein: 51,
+              carbs: 48,
+              fat: 21,
+              allergens: 'Sin alérgenos mayores'
+            },
+            {
+              name: 'Pavo al curry suave con lenteja roja',
+              tag: '49g proteína · Fibra',
+              desc: 'Dados de solomillo de pavo en curry casero de leche de coco ligera, lenteja coral y calabaza asada.',
+              kcal: 565,
+              protein: 49,
+              carbs: 45,
+              fat: 19,
+              allergens: 'Sin alérgenos mayores'
+            },
+            {
+              name: 'Atún rojo sellado con quinoa y aguacate',
+              tag: '52g proteína',
+              desc: 'Lomo de atún marcado con costra de sésamo, quinoa blanca, pepino crujiente y vinagreta cítrica.',
+              kcal: 580,
+              protein: 52,
+              carbs: 39,
+              fat: 22,
+              allergens: 'Pescado, sésamo'
+            }
+          ]
+        },
+        vegetariano: {
+          label: 'Vegetariano',
+          priceEur: 8.4,
+          priceMxn: 155,
+          dishes: [
+            {
+              name: 'Bowl mediterráneo de falafel horneado y tahini',
+              tag: '100% vegetal',
+              desc: 'Falafel de garbanzo y hierbas al horno, tabulé de quinoa, tomate cherry confitado y crema de tahini al limón.',
+              kcal: 495,
+              protein: 23,
+              carbs: 54,
+              fat: 20,
+              allergens: 'Sésamo'
+            },
+            {
+              name: 'Curry de garbanzos, espinaca y batata dulce',
+              tag: 'Reconfortante · Sin gluten',
+              desc: 'Guiso aromático de garbanzo castellano, batata asada, cúrcuma fresca y arroz basmati integral.',
+              kcal: 480,
+              protein: 21,
+              carbs: 62,
+              fat: 15,
+              allergens: 'Sin alérgenos mayores'
+            },
+            {
+              name: 'Tofu ahumado al sésamo con fideos soba',
+              tag: 'Alto en proteína vegetal',
+              desc: 'Tofu ecológico glaseado en tamari, fideos de trigo sarraceno, pak choi y zanahoria en juliana.',
+              kcal: 505,
+              protein: 29,
+              carbs: 50,
+              fat: 19,
+              allergens: 'Soja, sésamo'
+            },
+            {
+              name: 'Lentejas beluga con calabaza asada y feta',
+              tag: 'Hierro + Calcio',
+              desc: 'Lenteja caviar cocida en caldo de verduras, calabaza violín caramelizada, queso feta griego y nueces.',
+              kcal: 515,
+              protein: 26,
+              carbs: 48,
+              fat: 23,
+              allergens: 'Lácteos, frutos secos'
+            },
+            {
+              name: 'Berenjena asada al miso con arroz integral',
+              tag: 'Temporada',
+              desc: 'Media berenjena glaseada a fuego lento, edamame salteado, rabanitos encurtidos y arroz integral.',
+              kcal: 460,
+              protein: 22,
+              carbs: 55,
+              fat: 16,
+              allergens: 'Soja'
+            }
+          ]
+        }
+      };
+
+      const state = {
+        plan: 'equilibrio',
+        qty: 5,
+        city: 'madrid'
+      };
+
+      const avgKcalEl = document.getElementById('avgKcal');
+      const avgProteinEl = document.getElementById('avgProtein');
+      const perMealPriceEl = document.getElementById('perMealPrice');
+      const totalPriceEl = document.getElementById('totalPrice');
+      const savingsNoteEl = document.getElementById('savingsNote');
+      const planLabelEl = document.getElementById('planLabel');
+      const dishesGridEl = document.getElementById('dishesGrid');
+
+      function formatCurrency(amount, city) {
+        if (city === 'madrid') {
+          return amount.toFixed(2).replace('.', ',') + ' €';
+        }
+        return '$' + Math.round(amount).toLocaleString('es-MX') + ' MXN';
+      }
+
+      function renderPlanner() {
+        const planObj = MENU_DATA[state.plan];
+        const dishes = planObj.dishes;
+        const avgKcal = Math.round(dishes.reduce((sum, d) => sum + d.kcal, 0) / dishes.length);
+        const avgProtein = Math.round(dishes.reduce((sum, d) => sum + d.protein, 0) / dishes.length);
+
+        const basePrice = state.city === 'madrid' ? planObj.priceEur : planObj.priceMxn;
+        const discount = state.qty === 10 ? 0.88 : 1;
+        const unitPrice = basePrice * discount;
+        const total = unitPrice * state.qty;
+
+        avgKcalEl.textContent = avgKcal + ' kcal';
+        avgProteinEl.textContent = avgProtein + ' g';
+        perMealPriceEl.textContent = formatCurrency(unitPrice, state.city);
+        totalPriceEl.textContent = formatCurrency(total, state.city);
+        savingsNoteEl.textContent = state.qty === 10 ? '12% de ahorro aplicado · Envío gratis' : 'Envío refrigerado incluido';
+        planLabelEl.textContent = `${state.qty} platos · ${planObj.label}`;
+
+        const portionNote = state.qty === 10 ? '× 2 raciones en tu caja' : '× 1 ración en tu caja';
+
+        dishesGridEl.innerHTML = dishes.map((dish, idx) => `
+          <article class="dish-card">
+            <div>
+              <div class="dish-top">
+                <span class="dish-num">0${idx + 1}</span>
+                <span class="dish-tag">${dish.tag}</span>
+              </div>
+              <h3 class="dish-name" style="margin-top: 14px;">${dish.name}</h3>
+              <p class="dish-desc">${dish.desc}</p>
+            </div>
+            <div>
+              <div class="dish-macros">
+                <div class="macro-item">
+                  <strong>${dish.kcal}</strong>
+                  <span>kcal</span>
+                </div>
+                <div class="macro-item">
+                  <strong>${dish.protein}g</strong>
+                  <span>prot</span>
+                </div>
+                <div class="macro-item">
+                  <strong>${dish.carbs}g</strong>
+                  <span>carb</span>
+                </div>
+                <div class="macro-item">
+                  <strong>${dish.fat}g</strong>
+                  <span>grasa</span>
+                </div>
+              </div>
+              <div class="dish-footer" style="margin-top: 12px;">
+                <span>${dish.allergens}</span>
+                <span class="dish-qty-badge">${portionNote}</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('[data-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.plan = btn.dataset.plan;
+          document.querySelectorAll('[data-plan]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderPlanner();
+        });
+      });
+
+      document.querySelectorAll('[data-qty]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.qty = Number(btn.dataset.qty);
+          document.querySelectorAll('[data-qty]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderPlanner();
+        });
+      });
+
+      document.querySelectorAll('[data-city]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.city = btn.dataset.city;
+          document.querySelectorAll('[data-city]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderPlanner();
+        });
+      });
+
+      renderPlanner();
+
+      // Mobile drawer
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Postal Code Checker
+      const postalForm = document.getElementById('postalForm');
+      const postalInput = document.getElementById('postalInput');
+      const coverageResult = document.getElementById('coverageResult');
+
+      function checkPostalCode(raw) {
+        const cp = raw.replace(/\D/g, '').trim();
+        coverageResult.className = 'coverage-result is-visible';
+
+        if (cp.length !== 5) {
+          coverageResult.classList.add('is-waitlist');
+          coverageResult.innerHTML = '<strong>Introduce un código postal válido de 5 dígitos</strong>Por ejemplo: 28010 para Madrid o 06700 para Ciudad de México.';
+          return;
+        }
+
+        const isMadrid = cp.startsWith('280') || cp.startsWith('281') || cp.startsWith('282');
+        const isCdmx = cp.startsWith('06') || cp.startsWith('11') || cp.startsWith('03') || cp.startsWith('01') || cp.startsWith('04');
+
+        if (isMadrid) {
+          coverageResult.classList.add('is-success');
+          coverageResult.innerHTML = `<strong>¡Llegamos a ${cp} (Madrid)!</strong>Cocina Central Chamberí · Entrega refrigerada el lunes de 07:30 a 10:30 h o de 18:00 a 21:00 h. Envío gratuito incluido.`;
+        } else if (isCdmx) {
+          coverageResult.classList.add('is-success');
+          coverageResult.innerHTML = `<strong>¡Llegamos a ${cp} (Ciudad de México)!</strong>Cocina Central Roma Norte · Entrega refrigerada el lunes de 08:00 a 11:30 h o de 17:30 a 20:30 h. Envío gratuito incluido.`;
+        } else {
+          coverageResult.classList.add('is-waitlist');
+          coverageResult.innerHTML = `<strong>Aún no cubrimos el código ${cp}</strong>Actualmente entregamos en Madrid y Ciudad de México. Próxima apertura: Barcelona y Monterrey en otoño.`;
+        }
+      }
+
+      postalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        checkPostalCode(postalInput.value);
+      });
+
+      document.querySelectorAll('.chip-btn').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          postalInput.value = chip.dataset.cp;
+          checkPostalCode(chip.dataset.cp);
+        });
+      });
+
+      // Reservation Modal
+      const reserveModal = document.getElementById('reserveModal');
+      const openReserveBtn = document.getElementById('openReserveBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalBody = document.getElementById('modalBody');
+      const modalSummaryList = document.getElementById('modalSummaryList');
+      const reserveForm = document.getElementById('reserveForm');
+      const initialModalHTML = modalBody.innerHTML;
+
+      function bindModalForm() {
+        const form = document.getElementById('reserveForm');
+        if (!form) return;
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('customerName').value.trim() || 'Cliente';
+          const email = document.getElementById('customerEmail').value.trim();
+          const planObj = MENU_DATA[state.plan];
+          const cityText = state.city === 'madrid' ? 'Madrid' : 'Ciudad de México';
+          const ref = 'BOC-' + Math.floor(1000 + Math.random() * 9000);
+
+          modalBody.innerHTML = `
+            <div class="modal-confirm">
+              <strong style="display:block; font-size:17px; margin-bottom:6px;">¡Semana reservada, ${name}!</strong>
+              <p style="margin-bottom:10px;">Hemos enviado el resumen de tu plan <strong>${planObj.label} (${state.qty} platos)</strong> para entrega el próximo lunes en <strong>${cityText}</strong> a <strong>${email}</strong>.</p>
+              <span style="font-size:12.5px; opacity:0.85;">Referencia de pedido: ${ref}</span>
+            </div>
+            <button type="button" class="btn btn-outline" id="doneModalBtn" style="width:100%; margin-top:16px;">Seguir explorando</button>
+          `;
+          document.getElementById('doneModalBtn').addEventListener('click', closeModal);
+        });
+      }
+
+      function openModal() {
+        modalBody.innerHTML = initialModalHTML;
+        const listEl = document.getElementById('modalSummaryList');
+        const planObj = MENU_DATA[state.plan];
+        const basePrice = state.city === 'madrid' ? planObj.priceEur : planObj.priceMxn;
+        const unitPrice = basePrice * (state.qty === 10 ? 0.88 : 1);
+        const total = unitPrice * state.qty;
+
+        listEl.innerHTML = `
+          <li><span>Plan seleccionado</span><strong>${planObj.label}</strong></li>
+          <li><span>Cantidad semanal</span><strong>${state.qty} platos</strong></li>
+          <li><span>Ciudad de entrega</span><strong>${state.city === 'madrid' ? 'Madrid' : 'Ciudad de México'}</strong></li>
+          <li><span>Total semanal</span><strong>${formatCurrency(total, state.city)}</strong></li>
+        `;
+
+        bindModalForm();
+        reserveModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        reserveModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      openReserveBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      reserveModal.addEventListener('click', (e) => {
+        if (e.target === reserveModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && reserveModal.classList.contains('is-open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>

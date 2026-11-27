@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex AI — Asistente de WhatsApp, Agenda y CRM con IA</title>
+  <meta name="description" content="Vortex AI responde tus conversaciones de WhatsApp en segundos, agenda citas en tu calendario y actualiza tu CRM automáticamente." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06080d;
+      --bg-surface: #0b0e16;
+      --bg-elevated: #101521;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #e6ecf5;
+      --text-bright: #ffffff;
+      --text-muted: #8a94a6;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.38);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 48px);
+      background: rgba(6, 8, 13, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+      color: var(--text-bright);
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.02));
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-bright);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-bright);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: var(--text-bright);
+      color: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary.lg {
+      padding: 13px 22px;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-bright);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-border);
+      background: rgba(56, 189, 248, 0.05);
+    }
+
+    /* Hero with Three.js Particle Lattice */
+    .hero {
+      position: relative;
+      padding: 132px clamp(20px, 4vw, 48px) 84px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    #hero-webgl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .hero-fallback-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 10%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 10%, transparent 80%);
+      opacity: 0.35;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-copy {
+      max-width: 740px;
+      margin: 0 auto 64px;
+      text-align: center;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(11, 14, 22, 0.8);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--text-bright);
+      margin-bottom: 22px;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.3vw, 1.16rem);
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin: 0 auto 34px;
+      line-height: 1.65;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Live App Frame (Split WhatsApp + CRM Pipeline) */
+    .app-section {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scenario-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(11, 14, 22, 0.85);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .scenario-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-bright);
+    }
+
+    .scenario-btn.is-active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text-bright);
+    }
+
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(11, 14, 22, 0.85);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-bright);
+    }
+
+    .app-frame {
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: var(--bg-surface);
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .app-topbar {
+      height: 42px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .app-split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 520px;
+    }
+
+    /* Left Pane: WhatsApp Thread */
+    .wa-pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      background: #090c12;
+    }
+
+    .wa-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0c1018;
+    }
+
+    .wa-contact {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wa-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d283a, #0f172a);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .wa-contact strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-bright);
+      line-height: 1.2;
+    }
+
+    .wa-contact span {
+      font-size: 0.74rem;
+      color: var(--green);
+      font-family: var(--font-mono);
+    }
+
+    .wa-badge {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .wa-messages {
+      flex: 1;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      max-height: 410px;
+    }
+
+    .msg {
+      max-width: 84%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: msgIn 0.35s var(--ease-out) forwards;
+    }
+
+    @keyframes msgIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .msg.client {
+      align-self: flex-start;
+      background: #131926;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.ai {
+      align-self: flex-end;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--text-bright);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-meta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(230, 236, 245, 0.45);
+    }
+
+    .msg.ai .msg-meta {
+      color: rgba(56, 189, 248, 0.78);
+    }
+
+    .typing-pill {
+      align-self: flex-end;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    .typing-pill.is-visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wa-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0c1018;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Right Pane: Live CRM & Agenda */
+    .crm-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+    }
+
+    .crm-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .crm-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-bright);
+    }
+
+    .crm-sync {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+    }
+
+    .crm-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .crm-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.015);
+      padding: 14px;
+    }
+
+    .crm-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .crm-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .crm-field span {
+      display: block;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .crm-field strong {
+      font-size: 0.82rem;
+      color: var(--text-bright);
+      font-weight: 500;
+    }
+
+    .pipeline-stages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stage-pill {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .stage-pill strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      color: inherit;
+      opacity: 0.7;
+    }
+
+    .stage-pill.is-done {
+      border-color: rgba(52, 211, 153, 0.35);
+      background: var(--green-soft);
+      color: #a7f3d0;
+    }
+
+    .stage-pill.is-current {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text-bright);
+    }
+
+    .slot-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(6, 8, 13, 0.6);
+      transition: border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .slot-box.is-confirmed {
+      border-color: rgba(52, 211, 153, 0.42);
+      background: rgba(52, 211, 153, 0.06);
+    }
+
+    .slot-box strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-bright);
+    }
+
+    .slot-box span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .slot-tag {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .slot-box.is-confirmed .slot-tag {
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .log-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .log-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .log-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .log-time {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* 3-Column Editorial Value Architecture (Hairline Grid, NO bloated cards) */
+    .architecture-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(72px, 9vw, 124px) clamp(20px, 4vw, 48px);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-bright);
+      max-width: 22ch;
+      margin-bottom: 52px;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .value-col {
+      padding: 36px 28px 36px 0;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .value-col:nth-child(2) {
+      padding: 36px 28px;
+    }
+
+    .value-col:last-child {
+      padding: 36px 0 36px 28px;
+      border-right: none;
+    }
+
+    .value-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .value-col h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-bright);
+      margin-bottom: 12px;
+    }
+
+    .value-col p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .value-meta {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(230, 236, 245, 0.56);
+    }
+
+    /* Metrics Hairline Strip */
+    .metrics-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .metrics-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .metric-cell {
+      padding: 32px 20px;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric-cell:first-child {
+      padding-left: 0;
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 500;
+      color: var(--text-bright);
+      margin-bottom: 6px;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing */
+    .pricing-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(72px, 9vw, 124px) clamp(20px, 4vw, 48px);
+    }
+
+    .pricing-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+    }
+
+    .billing-btn {
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .billing-btn.is-active {
+      background: var(--text-bright);
+      color: var(--bg);
+    }
+
+    .billing-save {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      margin-left: 6px;
+      color: var(--accent);
+    }
+
+    .billing-btn.is-active .billing-save {
+      color: #0369a1;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .plan {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-surface);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan.featured {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.06) 0%, var(--bg-surface) 45%);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .plan-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-bright);
+    }
+
+    .plan-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .plan-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      min-height: 44px;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .plan-price {
+      font-family: var(--font-mono);
+      font-size: 2.35rem;
+      font-weight: 500;
+      color: var(--text-bright);
+      letter-spacing: -0.03em;
+    }
+
+    .plan-period {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .plan-note {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .plan-features {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .plan-features li::before {
+      content: '—';
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    /* Final CTA */
+    .cta-section {
+      border-top: 1px solid var(--border);
+      padding: clamp(72px, 9vw, 112px) clamp(20px, 4vw, 48px);
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 60%);
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-bright);
+      margin-bottom: 14px;
+    }
+
+    .cta-section p {
+      color: var(--text-muted);
+      max-width: 48ch;
+      margin: 0 auto 30px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px clamp(20px, 4vw, 48px) 84px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Floating Portfolio Pill */
+    .portfolio-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(11, 14, 22, 0.88);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.78rem;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-out), color 0.2s ease;
+    }
+
+    .portfolio-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Demo Request Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 5, 10, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(440px, 100%);
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: #0b0e16;
+      padding: 26px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.15rem;
+      color: var(--text-bright);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #06080d;
+      color: var(--text-bright);
+      font-size: 0.9rem;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .app-split {
+        grid-template-columns: 1fr;
+      }
+
+      .wa-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .value-col,
+      .value-col:nth-child(2),
+      .value-col:last-child {
+        padding: 28px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .value-col:last-child {
+        border-bottom: none;
+      }
+
+      .metrics-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metric-cell {
+        padding: 24px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .metric-cell:nth-child(even) {
+        border-right: none;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links,
+      .btn-ghost {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 104px;
+      }
+
+      .crm-fields,
+      .pipeline-stages {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-cell {
+        padding: 22px 0;
+        border-right: none;
+      }
+
+      .portfolio-pill {
+        bottom: 14px;
+        left: 14px;
+        padding: 8px 13px;
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="brand" aria-label="Vortex AI inicio">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+          <path d="M2.5 3.5L8 13L13.5 3.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span>Vortex AI</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#demo-vivo">Demo en vivo</a>
+      <a href="#arquitectura">Arquitectura</a>
+      <a href="#precios">Precios</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-ghost" data-open-modal="Demo personalizada">Hablar con ventas</button>
+      <button type="button" class="btn-primary" data-open-modal="Prueba gratuita 14 días">Probar gratis</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Three.js Particle Lattice + Live WhatsApp/CRM App Frame -->
+    <section class="hero" aria-label="Vortex AI plataforma">
+      <div class="hero-fallback-grid" aria-hidden="true"></div>
+      <canvas id="hero-webgl" aria-hidden="true"></canvas>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>API oficial de WhatsApp Business · Sincronización CRM en tiempo real</span>
+          </div>
+          <h1>Cada mensaje de WhatsApp convertido en cita o venta.</h1>
+          <p class="hero-lead">
+            Vortex AI atiende a tus clientes en español natural en menos de 3 segundos, agenda directamente en tu calendario y registra cada oportunidad en tu CRM sin intervención manual.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn-primary lg" data-open-modal="Prueba gratuita 14 días">Comenzar prueba de 14 días</button>
+            <a href="#demo-vivo" class="btn-outline">Ver automatización en vivo</a>
+          </div>
+        </div>
+
+        <!-- Real Live Split WhatsApp + CRM App Frame -->
+        <div class="app-section" id="demo-vivo">
+          <div class="scenario-bar">
+            <div class="scenario-tabs" role="tablist" aria-label="Escenarios de negocio">
+              <button type="button" class="scenario-btn is-active" role="tab" aria-selected="true" data-scenario="dental">
+                Clínica Dental — Agendar cita
+              </button>
+              <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scenario="realestate">
+                Inmobiliaria — Calificar lead
+              </button>
+              <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scenario="ecommerce">
+                E-commerce — Estado de pedido
+              </button>
+            </div>
+
+            <button type="button" class="replay-btn" id="replay-scenario" aria-label="Repetir simulación">
+              <span aria-hidden="true">↻</span>
+              <span>Reproducir flujo</span>
+            </button>
+          </div>
+
+          <div class="app-frame" aria-live="polite">
+            <div class="app-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span id="topbar-workspace">vortex.app / clínica-sonrisa / inbox-live</span>
+              <span>LATENCIA 1.4s</span>
+            </div>
+
+            <div class="app-split">
+              <!-- Left: WhatsApp Thread -->
+              <div class="wa-pane">
+                <div class="wa-header">
+                  <div class="wa-contact">
+                    <div class="wa-avatar" id="wa-avatar">LM</div>
+                    <div>
+                      <strong id="wa-name">Lucía Morales</strong>
+                      <span id="wa-phone">+52 55 4819 2044 · en línea</span>
+                    </div>
+                  </div>
+                  <span class="wa-badge">WhatsApp Cloud</span>
+                </div>
+
+                <div class="wa-messages" id="wa-messages"></div>
+
+                <div style="padding: 0 18px 12px; display: flex; justify-content: flex-end;">
+                  <div class="typing-pill" id="typing-pill">Vortex AI escribiendo…</div>
+                </div>
+
+                <div class="wa-footer">
+                  <span>Modo piloto automático activo</span>
+                  <span id="wa-intent">Intención: Agendamiento</span>
+                </div>
+              </div>
+
+              <!-- Right: Live CRM & Agenda -->
+              <div class="crm-pane">
+                <div class="crm-header">
+                  <span class="crm-title">CRM &amp; Agenda en vivo</span>
+                  <span class="crm-sync" id="crm-sync-status">● Escuchando conversación</span>
+                </div>
+
+                <div class="crm-body">
+                  <div class="crm-card">
+                    <div class="crm-card-label">
+                      <span>Datos extraídos del contacto</span>
+                      <span id="crm-deal-id">#OP-4021</span>
+                    </div>
+                    <div class="crm-fields" id="crm-fields"></div>
+                  </div>
+
+                  <div class="crm-card">
+                    <div class="crm-card-label">
+                      <span>Etapa del pipeline</span>
+                      <span id="crm-value">$120 USD</span>
+                    </div>
+                    <div class="pipeline-stages" id="pipeline-stages"></div>
+                  </div>
+
+                  <div class="crm-card">
+                    <div class="crm-card-label">
+                      <span id="crm-action-heading">Acción ejecutada</span>
+                      <span>Webhook 200 OK</span>
+                    </div>
+                    <div class="slot-box" id="slot-box">
+                      <div>
+                        <strong id="slot-title">Esperando confirmación del cliente…</strong>
+                        <span id="slot-sub">Google Calendar · Sincronización bidireccional</span>
+                      </div>
+                      <span class="slot-tag" id="slot-tag">En proceso</span>
+                    </div>
+                  </div>
+
+                  <div class="crm-card" style="flex: 1;">
+                    <div class="crm-card-label">
+                      <span>Registro de automatización</span>
+                      <span>Audit Log</span>
+                    </div>
+                    <ul class="log-list" id="crm-log"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Column Editorial Value Architecture -->
+    <section class="architecture-section" id="arquitectura" aria-labelledby="arch-heading">
+      <div class="section-eyebrow">Arquitectura operativa</div>
+      <h2 class="section-heading" id="arch-heading">Diseñado para cerrar conversaciones, no para dejar mensajes en visto.</h2>
+
+      <div class="value-grid">
+        <article class="value-col">
+          <div>
+            <span class="value-num">01 / CONVERSACIÓN</span>
+            <h3>Respuestas humanas con contexto de tu negocio</h3>
+            <p>
+              Entrena al asistente con tu catálogo, tarifas, políticas y tono de marca en minutos. Entiende notas de voz, preguntas compuestas y objeciones reales sin sonar a menú numérico.
+            </p>
+          </div>
+          <div class="value-meta">Texto + Audio Whisper · Español neutro y regional</div>
+        </article>
+
+        <article class="value-col">
+          <div>
+            <span class="value-num">02 / AGENDA</span>
+            <h3>Disponibilidad real y recordatorios automáticos</h3>
+            <p>
+              Consulta huecos libres en Google Calendar, Calendly o tu sistema clínico, reserva la cita en la misma conversación y envía recordatorios 24 horas antes para reducir inasistencias.
+            </p>
+          </div>
+          <div class="value-meta">Google Calendar · Outlook · Reprogramación 1-clic</div>
+        </article>
+
+        <article class="value-col">
+          <div>
+            <span class="value-num">03 / CRM</span>
+            <h3>Pipeline actualizado sin copiar y pegar</h3>
+            <p>
+              Cada contacto se clasifica por intención, presupuesto y etapa comercial. Sincroniza con HubSpot, Pipedrive o tu CRM interno y escala a un asesor humano cuando detecta cierre de alto valor.
+            </p>
+          </div>
+          <div class="value-meta">HubSpot · Pipedrive · Webhooks REST &amp; Zapier</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <section class="metrics-strip" aria-label="Métricas operativas">
+      <div class="metrics-inner">
+        <div class="metric-cell">
+          <div class="metric-val">1.8 s</div>
+          <div class="metric-label">Tiempo medio de primera respuesta</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">24 / 7</div>
+          <div class="metric-label">Cobertura continua sin turnos extra</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">-42%</div>
+          <div class="metric-label">Reducción de citas perdidas por no-show</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">99.95%</div>
+          <div class="metric-label">Disponibilidad sobre WhatsApp Cloud API</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="precios" aria-labelledby="pricing-heading">
+      <div class="pricing-head">
+        <div>
+          <div class="section-eyebrow">Precios transparentes</div>
+          <h2 class="section-heading" id="pricing-heading" style="margin-bottom: 0;">Escala según tus conversaciones reales.</h2>
+        </div>
+
+        <div class="billing-toggle" role="group" aria-label="Frecuencia de facturación">
+          <button type="button" class="billing-btn is-active" data-billing="monthly">Mensual</button>
+          <button type="button" class="billing-btn" data-billing="annual">
+            Anual <span class="billing-save">-20%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="plan">
+          <div>
+            <div class="plan-top">
+              <span class="plan-name">Esencial</span>
+            </div>
+            <p class="plan-desc">Para consultorios, estudios y negocios locales que agendan por WhatsApp.</p>
+            <div class="plan-price-row">
+              <span class="plan-price" data-monthly="$49" data-annual="$39">$49</span>
+              <span class="plan-period">/ mes</span>
+            </div>
+            <div class="plan-note" data-note-monthly="Facturación mensual · Cancela cuando quieras" data-note-annual="$468 facturados anualmente">
+              Facturación mensual · Cancela cuando quieras
+            </div>
+            <ul class="plan-features">
+              <li>1 número oficial de WhatsApp Business</li>
+              <li>Hasta 1.500 conversaciones al mes</li>
+              <li>Sincronización con Google Calendar</li>
+              <li>CRM integrado con pipeline básico</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-outline" style="width: 100%;" data-open-modal="Plan Esencial">Elegir Esencial</button>
+        </article>
+
+        <article class="plan featured">
+          <div>
+            <div class="plan-top">
+              <span class="plan-name">Crecimiento</span>
+              <span class="plan-tag">Más elegido</span>
+            </div>
+            <p class="plan-desc">Para clínicas, inmobiliarias y e-commerce con equipo comercial activo.</p>
+            <div class="plan-price-row">
+              <span class="plan-price" data-monthly="$129" data-annual="$99">$129</span>
+              <span class="plan-period">/ mes</span>
+            </div>
+            <div class="plan-note" data-note-monthly="Facturación mensual · Incluye onboarding" data-note-annual="$1.188 facturados anualmente">
+              Facturación mensual · Incluye onboarding
+            </div>
+            <ul class="plan-features">
+              <li>Hasta 3 números de WhatsApp Business</li>
+              <li>6.000 conversaciones + transcripción de audios</li>
+              <li>Integración nativa con HubSpot y Pipedrive</li>
+              <li>Derivación inteligente a asesores humanos</li>
+              <li>Recordatorios automáticos de citas y seguimiento</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-primary lg" style="width: 100%;" data-open-modal="Plan Crecimiento">Comenzar con Crecimiento</button>
+        </article>
+
+        <article class="plan">
+          <div>
+            <div class="plan-top">
+              <span class="plan-name">Escala</span>
+            </div>
+            <p class="plan-desc">Para operaciones multi-sucursal con integraciones ERP y alto volumen.</p>
+            <div class="plan-price-row">
+              <span class="plan-price" data-monthly="$299" data-annual="$239">$299</span>
+              <span class="plan-period">/ mes</span>
+            </div>
+            <div class="plan-note" data-note-monthly="Facturación mensual · SLA dedicado" data-note-annual="$2.868 facturados anualmente">
+              Facturación mensual · SLA dedicado
+            </div>
+            <ul class="plan-features">
+              <li>Números y sucursales ilimitados</li>
+              <li>25.000 conversaciones al mes</li>
+              <li>Webhooks personalizados y conexión ERP/Shopify</li>
+              <li>Entorno dedicado y soporte prioritario</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-outline" style="width: 100%;" data-open-modal="Plan Escala">Contactar arquitectura</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section" aria-label="Llamado a la acción">
+      <h2>Activa tu asistente en menos de 15 minutos.</h2>
+      <p>Conecta tu línea de WhatsApp Business, carga tus servicios y observa cómo se llena tu agenda esta misma semana.</p>
+      <button type="button" class="btn-primary lg" data-open-modal="Prueba gratuita 14 días">Solicitar acceso gratuito</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Vortex AI Systems. Infraestructura conversacional para negocios.</span>
+    <span>Demo de portafolio por Leswi Aponte</span>
+  </footer>
+
+  <!-- Discreet Floating Portfolio Pill -->
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
+    <span aria-hidden="true">←</span>
+    <span>Volver al portafolio</span>
+  </a>
+
+  <!-- Lightweight Demo Request Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Prueba gratuita 14 días</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar ventana">✕</button>
+      </div>
+
+      <form id="demo-form">
+        <div class="field">
+          <label for="m-name">Tu nombre</label>
+          <input id="m-name" type="text" required placeholder="Andrés Silva" />
+        </div>
+        <div class="field">
+          <label for="m-company">Empresa o negocio</label>
+          <input id="m-company" type="text" required placeholder="Clínica Dental Norte" />
+        </div>
+        <div class="field">
+          <label for="m-email">Correo laboral</label>
+          <input id="m-email" type="email" required placeholder="andres@clinicanorte.com" />
+        </div>
+        <button type="submit" class="btn-primary lg" style="width: 100%; margin-top: 6px;">Enviar solicitud</button>
+      </form>
+
+      <div id="modal-success" style="display: none; padding: 12px 0;">
+        <p style="color: var(--green); font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 8px;">● SOLICITUD REGISTRADA</p>
+        <p style="font-size: 0.92rem; color: var(--text); margin-bottom: 18px;" id="modal-success-copy"></p>
+        <button type="button" class="btn-outline" style="width: 100%;" id="modal-done">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Real Three.js WebGL Interactive Particle / Wave Lattice Hero
+    async function initWebGLHero() {
+      const canvas = document.getElementById('hero-webgl');
+      const hero = canvas.parentElement;
+      try {
+        const THREE = await import('https://unpkg.com/three@0.169.0/build/three.module.js');
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
+        camera.position.set(0, 3.2, 9.5);
+        camera.lookAt(0, -0.4, 0);
+
+        const cols = 46;
+        const rows = 28;
+        const count = cols * rows;
+        const positions = new Float32Array(count * 3);
+        const baseY = new Float32Array(count);
+        const colors = new Float32Array(count * 3);
+
+        const colorLow = new THREE.Color(0x1e293b);
+        const colorHigh = new THREE.Color(0x38bdf8);
+
+        let idx = 0;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = (c - cols / 2) * 0.44;
+            const z = (r - rows / 2) * 0.44;
+            positions[idx * 3] = x;
+            positions[idx * 3 + 1] = 0;
+            positions[idx * 3 + 2] = z;
+            baseY[idx] = 0;
+
+            const mix = Math.max(0, 1 - Math.hypot(x, z) / 10);
+            const col = colorLow.clone().lerp(colorHigh, mix * 0.85);
+            colors[idx * 3] = col.r;
+            colors[idx * 3 + 1] = col.g;
+            colors[idx * 3 + 2] = col.b;
+            idx++;
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const mat = new THREE.PointsMaterial({
+          size: 0.055,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false
+        });
+
+        const points = new THREE.Points(geo, mat);
+        points.position.y = -1.2;
+        scene.add(points);
+
+        // Subtle wireframe horizon mesh beneath points
+        const planeGeo = new THREE.PlaneGeometry(19.5, 11.8, 22, 14);
+        planeGeo.rotateX(-Math.PI / 2);
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.045
+        });
+        const wireMesh = new THREE.Mesh(planeGeo, wireMat);
+        wireMesh.position.y = -1.25;
+        scene.add(wireMesh);
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let smoothX = 0;
+        let smoothY = 0;
+
+        window.addEventListener('pointermove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        function resize() {
+          const rect = hero.getBoundingClientRect();
+          const w = Math.max(1, rect.width);
+          const h = Math.max(1, rect.height);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const clock = new THREE.Clock();
+        const posAttr = geo.attributes.position;
+
+        function renderFrame() {
+          const t = prefersReducedMotion ? 0.6 : clock.getElapsedTime() * 0.65;
+          smoothX += (mouseX - smoothX) * 0.04;
+          smoothY += (mouseY - smoothY) * 0.04;
+
+          for (let i = 0; i < count; i++) {
+            const x = posAttr.getX(i);
+            const z = posAttr.getZ(i);
+            const wave =
+              Math.sin(x * 0.45 + t) * 0.34 +
+              Math.cos(z * 0.5 + t * 0.8) * 0.28 +
+              Math.sin((x + z) * 0.25 - t * 0.5) * 0.18;
+            posAttr.setY(i, wave);
+          }
+          posAttr.needsUpdate = true;
+
+          points.rotation.y = smoothX * 0.12;
+          points.rotation.x = smoothY * 0.05;
+          wireMesh.rotation.y = smoothX * 0.12;
+          wireMesh.rotation.x = smoothY * 0.05;
+
+          renderer.render(scene, camera);
+
+          if (!prefersReducedMotion) {
+            requestAnimationFrame(renderFrame);
+          }
+        }
+        renderFrame();
+      } catch (err) {
+        canvas.style.display = 'none';
+      }
+    }
+
+    initWebGLHero();
+
+    // 2. Live Split WhatsApp + CRM Interactive Scenario Engine
+    const SCENARIOS = {
+      dental: {
+        workspace: 'vortex.app / clínica-sonrisa / inbox-live',
+        avatar: 'LM',
+        name: 'Lucía Morales',
+        phone: '+52 55 4819 2044 · en línea',
+        intent: 'Intención: Agendar limpieza',
+        dealId: '#CIT-4021',
+        value: '$85 USD',
+        actionHeading: 'Reserva en Google Calendar',
+        stages: ['Consulta recibida', 'Horario validado', 'Cita confirmada'],
+        fieldsInitial: [
+          { k: 'Paciente', v: 'Lucía Morales' },
+          { k: 'Servicio', v: 'Detectando…' },
+          { k: 'Especialista', v: 'Pendiente' },
+          { k: 'Canal', v: 'WhatsApp Oficial' }
+        ],
+        fieldsFinal: [
+          { k: 'Paciente', v: 'Lucía Morales' },
+          { k: 'Servicio', v: 'Limpieza + Valoración' },
+          { k: 'Especialista', v: 'Dra. Sofía Herrera' },
+          { k: 'Recordatorio', v: 'WhatsApp 24h antes' }
+        ],
+        slotPending: { title: 'Buscando disponibilidad en agenda…', sub: 'Google Calendar · Clínica Norte', tag: 'En proceso' },
+        slotDone: { title: 'Jueves 14 · 10:30 AM — Dra. Sofía Herrera', sub: 'Sillón 2 · Confirmación enviada al paciente', tag: 'Confirmada' },
+        steps: [
+          {
+            role: 'client',
+            text: 'Hola, ¿tienen espacio esta semana para una limpieza dental? Preferiblemente en la mañana.',
+            time: '09:14',
+            stageIdx: 0,
+            log: 'Mensaje entrante clasificado: Agendamiento'
+          },
+          {
+            role: 'ai',
+            text: '¡Hola Lucía! Claro que sí. Con la Dra. Sofía Herrera tenemos libre el jueves 14 a las 10:30 AM o el viernes 15 a las 9:00 AM. ¿Cuál te queda mejor?',
+            time: '09:14',
+            stageIdx: 1,
+            log: 'Agenda consultada · 2 huecos propuestos'
+          },
+          {
+            role: 'client',
+            text: 'El jueves a las 10:30 AM perfecto.',
+            time: '09:15',
+            stageIdx: 1,
+            log: 'Confirmación detectada: Jue 14, 10:30'
+          },
+          {
+            role: 'ai',
+            text: 'Listo, tu cita quedó agendada para el jueves 14 a las 10:30 AM en Clínica Norte. Te enviaremos un recordatorio el miércoles por aquí.',
+            time: '09:15',
+            stageIdx: 2,
+            confirmSlot: true,
+            log: 'Evento creado en Calendar + Deal guardado'
+          }
+        ]
+      },
+      realestate: {
+        workspace: 'vortex.app / hábitat-sur / crm-leads',
+        avatar: 'CR',
+        name: 'Carlos Restrepo',
+        phone: '+57 310 642 9180 · en línea',
+        intent: 'Intención: Compra apartamento',
+        dealId: '#LD-9184',
+        value: '$185.000 USD',
+        actionHeading: 'Asignación a asesor comercial',
+        stages: ['Lead nuevo', 'Calificado (MQL)', 'Visita agendada'],
+        fieldsInitial: [
+          { k: 'Prospecto', v: 'Carlos Restrepo' },
+          { k: 'Presupuesto', v: 'Sin definir' },
+          { k: 'Zona', v: 'Por confirmar' },
+          { k: 'Financiación', v: 'Pendiente' }
+        ],
+        fieldsFinal: [
+          { k: 'Prospecto', v: 'Carlos Restrepo' },
+          { k: 'Presupuesto', v: '$185.000 USD' },
+          { k: 'Zona', v: 'Poblado · 2 hab.' },
+          { k: 'Financiación', v: 'Crédito preaprobado' }
+        ],
+        slotPending: { title: 'Evaluando perfil y presupuesto…', sub: 'Sincronizando con Pipedrive CRM', tag: 'Calificando' },
+        slotDone: { title: 'Lead A+ asignado a Mateo Gómez', sub: 'Visita al proyecto Mirador · Sáb 11:00 AM', tag: 'Calificado' },
+        steps: [
+          {
+            role: 'client',
+            text: 'Buenas tardes, vi el apartamento de 2 habitaciones en El Poblado. ¿Sigue disponible?',
+            time: '15:22',
+            stageIdx: 0,
+            log: 'Lead creado desde anuncio Meta → WhatsApp'
+          },
+          {
+            role: 'ai',
+            text: 'Hola Carlos, sí sigue disponible (84 m², piso 11, desde $185.000 USD). ¿Buscas para vivir o inversión y ya cuentas con crédito preaprobado?',
+            time: '15:22',
+            stageIdx: 1,
+            log: 'Preguntas de calificación enviadas'
+          },
+          {
+            role: 'client',
+            text: 'Para vivir, ya tengo preaprobación bancaria y podríamos visitarlo este sábado en la mañana.',
+            time: '15:23',
+            stageIdx: 1,
+            log: 'Score calculado: 94/100 (Alta intención)'
+          },
+          {
+            role: 'ai',
+            text: 'Excelente. Reservé tu recorrido para el sábado a las 11:00 AM con Mateo Gómez, nuestro asesor de zona, y te comparto el brochure técnico.',
+            time: '15:23',
+            stageIdx: 2,
+            confirmSlot: true,
+            log: 'Oportunidad movida a Visita en Pipedrive'
+          }
+        ]
+      },
+      ecommerce: {
+        workspace: 'vortex.app / nordic-store / soporte-ai',
+        avatar: 'VP',
+        name: 'Valentina Paredes',
+        phone: '+56 9 7741 3302 · en línea',
+        intent: 'Intención: Rastreo de pedido',
+        dealId: '#VX-8842',
+        value: '$142 USD',
+        actionHeading: 'Consulta Shopify + Courier',
+        stages: ['Ticket abierto', 'Orden localizada', 'Resuelto sin agente'],
+        fieldsInitial: [
+          { k: 'Cliente', v: 'Valentina Paredes' },
+          { k: 'Pedido', v: 'Buscando…' },
+          { k: 'Transportista', v: 'Consultando API' },
+          { k: 'Estado', v: 'En revisión' }
+        ],
+        fieldsFinal: [
+          { k: 'Cliente', v: 'Valentina Paredes' },
+          { k: 'Pedido', v: '#VX-8842 (Pagado)' },
+          { k: 'Transportista', v: 'BlueExpress · Ruta 4' },
+          { k: 'Entrega estimada', v: 'Hoy · 16:00 – 18:30' }
+        ],
+        slotPending: { title: 'Consultando estado en Shopify…', sub: 'API pedidos + rastreo en vivo', tag: 'Consultando' },
+        slotDone: { title: 'Pedido #VX-8842 en reparto local', sub: 'Entrega hoy antes de las 18:30 · Ticket cerrado', tag: 'Resuelto' },
+        steps: [
+          {
+            role: 'client',
+            text: 'Hola! Hice un pedido el lunes (#VX-8842) y quiero saber si llega hoy porque salgo de viaje mañana.',
+            time: '11:05',
+            stageIdx: 0,
+            log: 'Orden #VX-8842 detectada en mensaje'
+          },
+          {
+            role: 'ai',
+            text: 'Hola Valentina, ya revisé tu orden #VX-8842 en tiempo real. Salió a reparto a las 08:40 AM con BlueExpress y tiene ventana de entrega hoy entre 16:00 y 18:30.',
+            time: '11:05',
+            stageIdx: 1,
+            log: 'API Courier consultada · En reparto'
+          },
+          {
+            role: 'client',
+            text: '¡Qué alivio! ¿Pueden dejarlo en conserjería si justo bajo un momento?',
+            time: '11:06',
+            stageIdx: 1,
+            log: 'Nota de entrega actualizada en guía'
+          },
+          {
+            role: 'ai',
+            text: 'Anotado en la guía del repartidor: "Autorizado dejar en conserjería". Te avisaré por aquí en cuanto figure entregado.',
+            time: '11:06',
+            stageIdx: 2,
+            confirmSlot: true,
+            log: 'Ticket cerrado automáticamente (CSAT 5/5)'
+          }
+        ]
+      }
+    };
+
+    let currentScenarioKey = 'dental';
+    let timers = [];
+
+    const waMessagesEl = document.getElementById('wa-messages');
+    const typingEl = document.getElementById('typing-pill');
+    const crmFieldsEl = document.getElementById('crm-fields');
+    const pipelineEl = document.getElementById('pipeline-stages');
+    const crmLogEl = document.getElementById('crm-log');
+    const slotBoxEl = document.getElementById('slot-box');
+
+    function clearTimers() {
+      timers.forEach((id) => clearTimeout(id));
+      timers = [];
+    }
+
+    function renderFields(list) {
+      crmFieldsEl.innerHTML = list
+        .map((item) => `<div class="crm-field"><span>${item.k}</span><strong>${item.v}</strong></div>`)
+        .join('');
+    }
+
+    function renderStages(stages, activeIdx, allDone = false) {
+      pipelineEl.innerHTML = stages
+        .map((label, idx) => {
+          let cls = 'stage-pill';
+          if (allDone || idx < activeIdx) cls += ' is-done';
+          else if (idx === activeIdx) cls += ' is-current';
+          return `<div class="${cls}"><strong>Paso 0${idx + 1}</strong>${label}</div>`;
+        })
+        .join('');
+    }
+
+    function appendMessage(step) {
+      const div = document.createElement('div');
+      div.className = `msg ${step.role}`;
+      div.innerHTML = `
+        <div>${step.text}</div>
+        <div class="msg-meta">
+          <span>${step.role === 'ai' ? 'Vortex AI · ' : ''}${step.time}</span>
+          ${step.role === 'ai' ? '<span aria-hidden="true">✓✓</span>' : ''}
+        </div>
+      `;
+      waMessagesEl.appendChild(div);
+      waMessagesEl.scrollTop = waMessagesEl.scrollHeight;
+    }
+
+    function appendLog(time, text) {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${text}</span><span class="log-time">${time}</span>`;
+      crmLogEl.prepend(li);
+    }
+
+    function runScenario(key) {
+      clearTimers();
+      currentScenarioKey = key;
+      const sc = SCENARIOS[key];
+
+      document.getElementById('topbar-workspace').textContent = sc.workspace;
+      document.getElementById('wa-avatar').textContent = sc.avatar;
+      document.getElementById('wa-name').textContent = sc.name;
+      document.getElementById('wa-phone').textContent = sc.phone;
+      document.getElementById('wa-intent').textContent = sc.intent;
+      document.getElementById('crm-deal-id').textContent = sc.dealId;
+      document.getElementById('crm-value').textContent = sc.value;
+      document.getElementById('crm-action-heading').textContent = sc.actionHeading;
+      document.getElementById('crm-sync-status').textContent = '● Escuchando conversación';
+
+      waMessagesEl.innerHTML = '';
+      crmLogEl.innerHTML = '';
+      typingEl.classList.remove('is-visible');
+
+      renderFields(sc.fieldsInitial);
+      renderStages(sc.stages, 0, false);
+
+      slotBoxEl.classList.remove('is-confirmed');
+      document.getElementById('slot-title').textContent = sc.slotPending.title;
+      document.getElementById('slot-sub').textContent = sc.slotPending.sub;
+      document.getElementById('slot-tag').textContent = sc.slotPending.tag;
+
+      if (prefersReducedMotion) {
+        sc.steps.forEach((step) => {
+          appendMessage(step);
+          appendLog(step.time, step.log);
+        });
+        renderFields(sc.fieldsFinal);
+        renderStages(sc.stages, 2, true);
+        slotBoxEl.classList.add('is-confirmed');
+        document.getElementById('slot-title').textContent = sc.slotDone.title;
+        document.getElementById('slot-sub').textContent = sc.slotDone.sub;
+        document.getElementById('slot-tag').textContent = sc.slotDone.tag;
+        document.getElementById('crm-sync-status').textContent = '● Sincronizado con CRM';
+        return;
+      }
+
+      let elapsed = 220;
+      sc.steps.forEach((step, idx) => {
+        if (step.role === 'ai') {
+          timers.push(setTimeout(() => {
+            typingEl.classList.add('is-visible');
+            waMessagesEl.scrollTop = waMessagesEl.scrollHeight;
+          }, elapsed));
+          elapsed += 820;
+        } else {
+          elapsed += idx === 0 ? 120 : 750;
+        }
+
+        timers.push(setTimeout(() => {
+          typingEl.classList.remove('is-visible');
+          appendMessage(step);
+          appendLog(step.time, step.log);
+          renderStages(sc.stages, step.stageIdx, Boolean(step.confirmSlot));
+
+          if (idx >= 1) {
+            renderFields(sc.fieldsFinal);
+          }
+
+          if (step.confirmSlot) {
+            slotBoxEl.classList.add('is-confirmed');
+            document.getElementById('slot-title').textContent = sc.slotDone.title;
+            document.getElementById('slot-sub').textContent = sc.slotDone.sub;
+            document.getElementById('slot-tag').textContent = sc.slotDone.tag;
+            document.getElementById('crm-sync-status').textContent = '● Sincronizado con CRM';
+          }
+        }, elapsed));
+
+        elapsed += 450;
+      });
+    }
+
+    document.querySelectorAll('.scenario-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scenario-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        runScenario(btn.dataset.scenario);
+      });
+    });
+
+    document.getElementById('replay-scenario').addEventListener('click', () => {
+      runScenario(currentScenarioKey);
+    });
+
+    runScenario('dental');
+
+    // 3. Monthly / Annual Pricing Toggle
+    document.querySelectorAll('.billing-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.billing;
+        document.querySelectorAll('.billing-btn').forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+        });
+
+        document.querySelectorAll('.plan-price').forEach((el) => {
+          el.textContent = mode === 'annual' ? el.dataset.annual : el.dataset.monthly;
+        });
+
+        document.querySelectorAll('.plan-note').forEach((el) => {
+          el.textContent = mode === 'annual' ? el.dataset.noteAnnual : el.dataset.noteMonthly;
+        });
+      });
+    });
+
+    // 4. Demo Request Modal
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalTitle = document.getElementById('modal-title');
+    const modalClose = document.getElementById('modal-close');
+    const demoForm = document.getElementById('demo-form');
+    const modalSuccess = document.getElementById('modal-success');
+    const modalSuccessCopy = document.getElementById('modal-success-copy');
+
+    function openModal(title) {
+      modalTitle.textContent = title || 'Solicitar prueba gratuita';
+      demoForm.style.display = 'block';
+      modalSuccess.style.display = 'none';
+      modalBackdrop.classList.add('is-open');
+      document.getElementById('m-name').focus();
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('is-open');
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn.dataset.openModal));
+    });
+    modalClose.addEventListener('click', closeModal);
+    document.getElementById('modal-done').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('is-open')) closeModal();
+    });
+
+    demoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('m-name').value.trim();
+      const company = document.getElementById('m-company').value.trim();
+      modalSuccessCopy.textContent =
+        `Gracias, ${name}. Preparamos un entorno de prueba para ${company} y enviamos el enlace de activación a tu correo.`;
+      demoForm.style.display = 'none';
+      modalSuccess.style.display = 'block';
+      demoForm.reset();
+    });
+  </script>
+</body>
+</html>

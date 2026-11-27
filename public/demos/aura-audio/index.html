@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura One — Auriculares Flagship de Titanio y Berilio</title>
+  <meta name="description" content="Aura One. Auriculares inalámbricos flagship con driver de berilio de 45mm, cancelación activa adaptativa de -46 dB y chasis de titanio grado 5." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090c;
+      --bg-elevated: #0e1015;
+      --bg-subtle: #14171f;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #e6dfd5;
+      --text-bright: #f7f4ef;
+      --text-muted: #8c8881;
+      --accent: #d4a373;
+      --accent-soft: rgba(212, 163, 115, 0.14);
+      --font-display: 'Syne', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 48px);
+      background: rgba(8, 9, 12, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      color: var(--text-bright);
+    }
+
+    .brand-series {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-bright);
+    }
+
+    .btn-header {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--text-bright);
+      color: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: transform 0.2s var(--ease-out), background 0.2s ease;
+    }
+
+    .btn-header:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: 96px clamp(20px, 4vw, 48px) 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 72px);
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--text-bright);
+      margin-bottom: 24px;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.25vw, 1.12rem);
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 46ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: var(--text-bright);
+      color: var(--bg);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Finish Swatches */
+    .finish-block {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .finish-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .finish-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .finish-active-name {
+      font-size: 0.86rem;
+      color: var(--text-bright);
+      font-weight: 500;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px 9px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .swatch-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-bright);
+    }
+
+    .swatch-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text-bright);
+    }
+
+    .swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.28), inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    /* 3D Stage */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 680px;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(212, 163, 115, 0.11), transparent 58%),
+        radial-gradient(circle at 50% 95%, rgba(255, 255, 255, 0.04), transparent 50%),
+        linear-gradient(180deg, #0d1016 0%, #08090c 100%);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .stage-wrap:active {
+      cursor: grabbing;
+    }
+
+    #hero-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-hud-top {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      right: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(230, 223, 213, 0.52);
+    }
+
+    .stage-hud-bottom {
+      position: absolute;
+      bottom: 18px;
+      left: 22px;
+      right: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: rgba(230, 223, 213, 0.48);
+    }
+
+    .stage-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(8, 9, 12, 0.62);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .fallback-svg-wrap {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .fallback-svg-wrap.is-visible {
+      display: flex;
+    }
+
+    /* Editorial Craftsmanship Split */
+    .craft-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 760px;
+    }
+
+    .craft-media {
+      position: relative;
+      min-height: 460px;
+      background: #0b0c10;
+      overflow: hidden;
+    }
+
+    .craft-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .craft-content {
+      padding: clamp(48px, 6vw, 96px) clamp(24px, 5vw, 76px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2rem, 3.4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--text-bright);
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 48ch;
+      margin-bottom: 44px;
+    }
+
+    .callout-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .callout-item {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .callout-metric {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .callout-text strong {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-bright);
+      margin-bottom: 4px;
+    }
+
+    .callout-text span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Sound Mode Section */
+    .sound-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(72px, 9vw, 132px) clamp(20px, 4vw, 48px);
+    }
+
+    .sound-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      margin-bottom: 44px;
+    }
+
+    .sound-header-copy {
+      max-width: 560px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .mode-btn {
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .mode-btn.is-active {
+      background: var(--text-bright);
+      color: var(--bg);
+    }
+
+    .sound-console {
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .console-top {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .console-readout {
+      padding: clamp(28px, 4vw, 44px);
+      border-right: 1px solid var(--border);
+    }
+
+    .env-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .env-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .env-btn.is-active {
+      border-color: var(--accent);
+      color: var(--text-bright);
+      background: var(--accent-soft);
+    }
+
+    .db-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .db-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .db-value {
+      font-family: var(--font-mono);
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--text-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .db-value.accent {
+      color: var(--accent);
+    }
+
+    .db-unit {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .meter-block {
+      margin-top: 8px;
+    }
+
+    .meter-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .meter-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .meter-ambient {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      transition: width 0.55s var(--ease-out);
+    }
+
+    .meter-perceived {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: linear-gradient(90deg, var(--accent), #f0cfa7);
+      border-radius: 999px;
+      transition: width 0.55s var(--ease-out);
+    }
+
+    .console-narrative {
+      padding: clamp(28px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .mode-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .console-narrative h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin: 12px 0 10px;
+    }
+
+    .console-narrative p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .mic-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mic-stat span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mic-stat strong {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-bright);
+      font-weight: 500;
+    }
+
+    .spectrum-wrap {
+      position: relative;
+      height: 190px;
+      padding: 18px 28px 14px;
+      background: linear-gradient(180deg, rgba(8, 9, 12, 0.25) 0%, rgba(8, 9, 12, 0.72) 100%);
+    }
+
+    #spectrum-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .spectrum-labels {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: rgba(230, 223, 213, 0.42);
+      pointer-events: none;
+    }
+
+    /* Specs Section */
+    .specs-section {
+      border-top: 1px solid var(--border);
+      padding: clamp(68px, 8vw, 112px) clamp(20px, 4vw, 48px);
+    }
+
+    .specs-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: clamp(32px, 5vw, 72px);
+    }
+
+    .specs-table {
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      color: var(--text-bright);
+    }
+
+    /* Final CTA Band */
+    .cta-band {
+      border-top: 1px solid var(--border);
+      padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px);
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 163, 115, 0.09), transparent 62%);
+    }
+
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-bright);
+      margin-bottom: 16px;
+    }
+
+    .cta-band p {
+      color: var(--text-muted);
+      max-width: 46ch;
+      margin: 0 auto 32px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px clamp(20px, 4vw, 48px) 84px;
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Floating Portfolio Pill */
+    .portfolio-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(14, 16, 21, 0.84);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.78rem;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-out), color 0.2s ease;
+    }
+
+    .portfolio-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Pre-order Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(4, 5, 8, 0.72);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 65;
+      width: min(460px, 100vw);
+      background: #0d0f14;
+      border-left: 1px solid var(--border-strong);
+      padding: 28px clamp(20px, 4vw, 32px);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.4s var(--ease-out);
+      overflow-y: auto;
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .drawer-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--text-bright);
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--text-bright);
+      color: var(--text-bright);
+    }
+
+    .drawer-summary {
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-summary strong {
+      display: block;
+      color: var(--text-bright);
+      font-size: 0.95rem;
+    }
+
+    .drawer-summary span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-price {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #08090c;
+      color: var(--text-bright);
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .drawer-swatches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .drawer-swatch {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-swatch.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text-bright);
+    }
+
+    .drawer-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--text-bright);
+      color: var(--bg);
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: background 0.2s ease;
+    }
+
+    .drawer-submit:hover {
+      background: var(--accent);
+    }
+
+    .drawer-note {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .drawer-confirm {
+      display: none;
+      padding: 24px 0;
+    }
+
+    .drawer-confirm.is-visible {
+      display: block;
+    }
+
+    .confirm-code {
+      display: inline-block;
+      margin: 14px 0 18px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 96px;
+        gap: 36px;
+      }
+
+      .hero-copy {
+        max-width: 100%;
+      }
+
+      .stage-wrap {
+        max-height: 520px;
+      }
+
+      .craft-section {
+        grid-template-columns: 1fr;
+      }
+
+      .craft-media {
+        min-height: 380px;
+      }
+
+      .craft-content {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .console-top {
+        grid-template-columns: 1fr;
+      }
+
+      .console-readout {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .specs-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .callout-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .mode-switch {
+        width: 100%;
+      }
+
+      .mode-btn {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 0.78rem;
+      }
+
+      .db-grid {
+        gap: 16px;
+      }
+
+      .portfolio-pill {
+        bottom: 14px;
+        left: 14px;
+        padding: 8px 13px;
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="brand" aria-label="Aura One inicio">
+      <span class="brand-mark">AURA</span>
+      <span class="brand-series">ONE · 01</span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#acustica">Acústica</a>
+      <a href="#cancelacion">Cancelación</a>
+      <a href="#especificaciones">Especificaciones</a>
+    </nav>
+    <button type="button" class="btn-header" data-open-drawer>Reservar</button>
+  </header>
+
+  <main>
+    <!-- Hero + Real Three.js 3D Interactive Canvas -->
+    <section class="hero" aria-label="Presentación Aura One">
+      <div class="hero-copy">
+        <div class="eyebrow">Serie Flagship 2026</div>
+        <h1>Silencio esculpido en titanio.</h1>
+        <p class="hero-lead">
+          Drivers de berilio puro de 45 mm, cancelación adaptativa de -46 dB y audio espacial calibrado en cámara anecoica. Diseñados para desaparecer entre tú y la grabación original.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" data-open-drawer>
+            Reservar Aura One — $549
+          </button>
+          <a href="#acustica" class="btn-secondary">Ingeniería acústica</a>
+        </div>
+
+        <div class="finish-block">
+          <div class="finish-header">
+            <span class="finish-label">Acabado del chasis</span>
+            <span class="finish-active-name" id="finish-active-name">Titanio Oscuro</span>
+          </div>
+          <div class="swatches" role="radiogroup" aria-label="Seleccionar acabado de Aura One">
+            <button type="button" class="swatch-btn is-active" role="radio" aria-checked="true" data-finish="titanium">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #4f545e, #1d2026);"></span>
+              Titanio Oscuro
+            </button>
+            <button type="button" class="swatch-btn" role="radio" aria-checked="false" data-finish="silver">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #eceae6, #9ea3ab);"></span>
+              Plata Cepillada
+            </button>
+            <button type="button" class="swatch-btn" role="radio" aria-checked="false" data-finish="sand">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #dfc3a3, #9f7c58);"></span>
+              Arena Cálida
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-wrap" id="stage-wrap" aria-label="Vista 3D interactiva de Aura One">
+        <canvas id="hero-canvas"></canvas>
+
+        <!-- Graceful SVG fallback if WebGL is unavailable -->
+        <div class="fallback-svg-wrap" id="fallback-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 420 420" width="340" height="340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fb-metal" x1="0" y1="0" x2="1" y2="1">
+                <stop id="fb-stop-1" offset="0%" stop-color="#646a75" />
+                <stop id="fb-stop-2" offset="100%" stop-color="#22252c" />
+              </linearGradient>
+            </defs>
+            <path d="M92 220 C92 104, 328 104, 328 220" stroke="url(#fb-metal)" stroke-width="24" stroke-linecap="round" />
+            <path d="M112 220 C112 126, 308 126, 308 220" stroke="#181a20" stroke-width="10" stroke-linecap="round" />
+            <rect x="66" y="210" width="54" height="126" rx="27" fill="url(#fb-metal)" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+            <rect x="300" y="210" width="54" height="126" rx="27" fill="url(#fb-metal)" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+            <rect x="114" y="220" width="22" height="106" rx="11" fill="#17181d" />
+            <rect x="284" y="220" width="22" height="106" rx="11" fill="#17181d" />
+          </svg>
+        </div>
+
+        <div class="stage-hud-top">
+          <span id="stage-finish-code">TI-G5 · ANODIZADO MATE</span>
+          <span>45MM BERILIO</span>
+        </div>
+        <div class="stage-hud-bottom">
+          <span class="stage-hint">Arrastra para rotar 360°</span>
+          <span>284 G</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acoustic Craftsmanship Full-Bleed Split -->
+    <section class="craft-section" id="acustica" aria-labelledby="craft-heading">
+      <div class="craft-media">
+        <img src="./images/hero-headphones.jpg" alt="Detalle macro de los auriculares Aura One sobre superficie oscura de estudio" loading="eager" />
+      </div>
+
+      <div class="craft-content">
+        <div class="eyebrow">Arquitectura Acústica</div>
+        <h2 class="section-title" id="craft-heading">Cada micra calibrada para la fidelidad.</h2>
+        <p class="section-desc">
+          Mecanizados a partir de un bloque sólido de titanio grado 5 con cámaras traseras ventiladas que eliminan resonancias estacionarias. Almohadillas magnéticas de cuero napa diseñadas para horas de escucha sin fatiga.
+        </p>
+
+        <div class="callout-list">
+          <div class="callout-item">
+            <div class="callout-metric">45 mm</div>
+            <div class="callout-text">
+              <strong>Driver de berilio puro</strong>
+              <span>Rigidez acústica superior con distorsión armónica total inferior al 0.08% a 1 kHz.</span>
+            </div>
+          </div>
+          <div class="callout-item">
+            <div class="callout-metric">48 h</div>
+            <div class="callout-text">
+              <strong>Autonomía de larga distancia</strong>
+              <span>48 horas continuas con ANC adaptativo. 10 minutos por USB-C entregan 5 horas de reproducción.</span>
+            </div>
+          </div>
+          <div class="callout-item">
+            <div class="callout-metric">-46 dB</div>
+            <div class="callout-text">
+              <strong>ANC híbrido adaptativo</strong>
+              <span>Matriz de 8 micrófonos MEMS que recalcula la onda inversa 48.000 veces por segundo.</span>
+            </div>
+          </div>
+          <div class="callout-item">
+            <div class="callout-metric">360°</div>
+            <div class="callout-text">
+              <strong>Audio espacial con seguimiento</strong>
+              <span>Giroscopio integrado de baja latencia que ancla la escena sonora a tu posición real.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Sound Mode Comparison -->
+    <section class="sound-section" id="cancelacion" aria-labelledby="sound-heading">
+      <div class="sound-header">
+        <div class="sound-header-copy">
+          <div class="eyebrow">Control Acústico Activo</div>
+          <h2 class="section-title" id="sound-heading">Domina el entorno al instante.</h2>
+          <p class="section-desc" style="margin-bottom: 0;">
+            Alterna entre aislamiento absoluto y transparencia acústica natural. Selecciona un escenario real para observar la atenuación por banda de frecuencia.
+          </p>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Modo de sonido">
+          <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="anc">
+            Cancelación Activa (-46 dB)
+          </button>
+          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="transparency">
+            Modo Transparencia
+          </button>
+        </div>
+      </div>
+
+      <div class="sound-console">
+        <div class="console-top">
+          <div class="console-readout">
+            <div class="env-tabs" role="group" aria-label="Escenario acústico">
+              <button type="button" class="env-btn is-active" data-env="flight">Cabina de vuelo · 82 dB</button>
+              <button type="button" class="env-btn" data-env="cafe">Cafetería urbana · 68 dB</button>
+              <button type="button" class="env-btn" data-env="street">Avenida · 76 dB</button>
+            </div>
+
+            <div class="db-grid">
+              <div>
+                <div class="db-label">Ruido exterior</div>
+                <div class="db-value"><span id="db-external">82</span><span class="db-unit">dB</span></div>
+              </div>
+              <div>
+                <div class="db-label">Percibido en oído</div>
+                <div class="db-value accent"><span id="db-perceived">36</span><span class="db-unit">dB</span></div>
+              </div>
+            </div>
+
+            <div class="meter-block">
+              <div class="meter-meta">
+                <span>Nivel de presión sonora</span>
+                <span id="db-delta">-46 dB de reducción activa</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-ambient" id="meter-ambient" style="width: 82%;"></div>
+                <div class="meter-perceived" id="meter-perceived" style="width: 36%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="console-narrative">
+            <div>
+              <div class="mode-badge">
+                <span class="mode-dot"></span>
+                <span id="mode-status-label">ANC ADAPTATIVO ACTIVO</span>
+              </div>
+              <h3 id="mode-title">Aislamiento de grado estudio</h3>
+              <p id="mode-desc">
+                Los micrófonos externos e internos suprimen bajas frecuencias constantes —turbinas, tráfico y aire acondicionado— conservando la dinámica íntegra de la música sin presión en el tímpano.
+              </p>
+            </div>
+
+            <div class="mic-stats">
+              <div class="mic-stat">
+                <span>Latencia DSP</span>
+                <strong id="stat-latency">0.02 ms</strong>
+              </div>
+              <div class="mic-stat">
+                <span>Micrófonos activos</span>
+                <strong id="stat-mics">8 MEMS</strong>
+              </div>
+              <div class="mic-stat">
+                <span>Banda suprimida</span>
+                <strong id="stat-band">20 Hz – 4 kHz</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spectrum-wrap">
+          <canvas id="spectrum-canvas" aria-label="Visualización en vivo del espectro de frecuencias"></canvas>
+          <div class="spectrum-labels">
+            <span>20 Hz · Sub-grave</span>
+            <span>250 Hz · Motor / Cabina</span>
+            <span>1 kHz · Voz humana</span>
+            <span>4 kHz · Presencia</span>
+            <span>16 kHz · Aire</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specifications -->
+    <section class="specs-section" id="especificaciones" aria-labelledby="specs-heading">
+      <div class="specs-inner">
+        <div>
+          <div class="eyebrow">Ficha Técnica</div>
+          <h2 class="section-title" id="specs-heading">Especificaciones</h2>
+          <p class="section-desc" style="margin-bottom: 0;">
+            Diseñados para estudio, viaje intercontinental y escucha crítica inalámbrica o por cable USB-C sin pérdidas.
+          </p>
+        </div>
+
+        <div class="specs-table">
+          <div class="spec-row">
+            <div class="spec-key">Transductor</div>
+            <div class="spec-val">Dinámico de 45 mm con diafragma de berilio puro e imán de neodimio N52</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Respuesta</div>
+            <div class="spec-val">4 Hz – 40.000 Hz (Certificación Hi-Res Audio)</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Códecs inalámbricos</div>
+            <div class="spec-val">LDAC, aptX Lossless, AAC, SBC · Bluetooth 5.4 Multipunto</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Audio por cable</div>
+            <div class="spec-val">DAC integrado USB-C 24-bit / 192 kHz + entrada analógica 3.5 mm</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Materiales</div>
+            <div class="spec-val">Titanio grado 5, aluminio anodizado, cuero napa y espuma viscoelástica</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Peso y estuche</div>
+            <div class="spec-val">284 g · Incluye estuche rígido de viaje con modo reposo magnético</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-band" aria-label="Reserva Aura One">
+      <div class="eyebrow" style="justify-content: center;">Lote de lanzamiento · Unidades numeradas</div>
+      <h2>Escucha el silencio real.</h2>
+      <p>Envío prioritario asegurado, 30 días de prueba en estudio o en casa y garantía directa de 3 años.</p>
+      <button type="button" class="btn-primary" data-open-drawer>Reservar Aura One — $549</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Aura Acoustic Labs. Todos los derechos reservados.</span>
+    <span>Demo de portafolio por Leswi Aponte</span>
+  </footer>
+
+  <!-- Discreet Floating Portfolio Pill -->
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
+    <span aria-hidden="true">←</span>
+    <span>Volver al portafolio</span>
+  </a>
+
+  <!-- Pre-order Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="preorder-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Reservar Aura One</h2>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar panel de reserva">✕</button>
+    </div>
+
+    <div id="drawer-form-view">
+      <div class="drawer-summary">
+        <div>
+          <strong>Aura One · Serie 01</strong>
+          <span id="drawer-selected-finish">Titanio Oscuro · Envío en 5 días</span>
+        </div>
+        <div class="drawer-price">$549</div>
+      </div>
+
+      <form id="preorder-form">
+        <div class="form-group">
+          <label>Acabado</label>
+          <div class="drawer-swatches">
+            <button type="button" class="drawer-swatch is-active" data-finish="titanium">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #4f545e, #1d2026);"></span>
+              Titanio
+            </button>
+            <button type="button" class="drawer-swatch" data-finish="silver">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #eceae6, #9ea3ab);"></span>
+              Plata
+            </button>
+            <button type="button" class="drawer-swatch" data-finish="sand">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #dfc3a3, #9f7c58);"></span>
+              Arena
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="preorder-name">Nombre completo</label>
+          <input id="preorder-name" class="form-input" type="text" required placeholder="Camila Mendoza" />
+        </div>
+
+        <div class="form-group">
+          <label for="preorder-email">Correo electrónico</label>
+          <input id="preorder-email" class="form-input" type="email" required placeholder="camila@estudio.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="preorder-monogram">Grabado láser en diadema (opcional, máx. 3 letras)</label>
+          <input id="preorder-monogram" class="form-input" type="text" maxlength="3" placeholder="CM" style="text-transform: uppercase; font-family: var(--font-mono);" />
+        </div>
+
+        <button type="submit" class="drawer-submit">Confirmar reserva sin cargo inmediato</button>
+        <p class="drawer-note">Sin cobro hasta el despacho. Cancelación gratuita en cualquier momento.</p>
+      </form>
+    </div>
+
+    <div class="drawer-confirm" id="drawer-confirm-view">
+      <div class="eyebrow">Reserva confirmada</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--text-bright); margin-bottom: 10px;">
+        Tu Aura One está apartado.
+      </h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted);" id="confirm-details"></p>
+      <div class="confirm-code" id="confirm-code">AUR-2026-4819</div>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 24px;">
+        Enviamos el resumen y la fecha estimada de despacho a tu correo electrónico.
+      </p>
+      <button type="button" class="btn-secondary" id="drawer-reset" style="width: 100%; justify-content: center;">
+        Realizar otra reserva
+      </button>
+    </div>
+  </aside>
+
+  <script type="module">
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const FINISHES = {
+      titanium: {
+        name: 'Titanio Oscuro',
+        code: 'TI-G5 · ANODIZADO MATE',
+        shell: 0x565e6b,
+        band: 0x424854,
+        accent: 0xd4a373,
+        cushion: 0x262932,
+        metalness: 0.78,
+        roughness: 0.32,
+        rimColor: 0xd4a373,
+        fb1: '#5a606c',
+        fb2: '#1f2229'
+      },
+      silver: {
+        name: 'Plata Cepillada',
+        code: 'AL-7075 · CEPILLADO FINO',
+        shell: 0xd8dce2,
+        band: 0xc2c7cf,
+        accent: 0xe6dfd5,
+        cushion: 0x252830,
+        metalness: 0.92,
+        roughness: 0.2,
+        rimColor: 0x9ec5ff,
+        fb1: '#eef0f4',
+        fb2: '#949aa4'
+      },
+      sand: {
+        name: 'Arena Cálida',
+        code: 'TI-SAND · SATINADO CÁLIDO',
+        shell: 0xc9ad8f,
+        band: 0xb09272,
+        accent: 0xf2d7b6,
+        cushion: 0x2b231d,
+        metalness: 0.78,
+        roughness: 0.32,
+        rimColor: 0xffc68a,
+        fb1: '#e0c4a5',
+        fb2: '#8d6d4d'
+      }
+    };
+
+    let activeFinishKey = 'titanium';
+    let onFinishChange3D = null;
+
+    // Sync finish UI across hero swatches, HUD, fallback SVG, and drawer
+    function applyFinish(key) {
+      const cfg = FINISHES[key];
+      if (!cfg) return;
+      activeFinishKey = key;
+
+      document.getElementById('finish-active-name').textContent = cfg.name;
+      document.getElementById('stage-finish-code').textContent = cfg.code;
+      document.getElementById('drawer-selected-finish').textContent = `${cfg.name} · Envío en 5 días`;
+
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        const active = btn.dataset.finish === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-checked', String(active));
+      });
+
+      document.querySelectorAll('.drawer-swatch').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.finish === key);
+      });
+
+      const fb1 = document.getElementById('fb-stop-1');
+      const fb2 = document.getElementById('fb-stop-2');
+      if (fb1 && fb2) {
+        fb1.setAttribute('stop-color', cfg.fb1);
+        fb2.setAttribute('stop-color', cfg.fb2);
+      }
+
+      if (typeof onFinishChange3D === 'function') {
+        onFinishChange3D(cfg);
+      }
+    }
+
+    document.querySelectorAll('[data-finish]').forEach((btn) => {
+      btn.addEventListener('click', () => applyFinish(btn.dataset.finish));
+    });
+
+    // Three.js 3D Interactive Headphone Assembly
+    async function initThreeHero() {
+      const canvas = document.getElementById('hero-canvas');
+      const stage = document.getElementById('stage-wrap');
+      const fallback = document.getElementById('fallback-svg-wrap');
+
+      try {
+        const THREE = await import('https://unpkg.com/three@0.169.0/build/three.module.js');
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+        camera.position.set(0, 0.15, 6.2);
+
+        // Procedural studio reflection environment for rich, solid brushed metal highlights
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x282d38);
+
+        const stripMat1 = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const strip1 = new THREE.Mesh(new THREE.PlaneGeometry(16, 4), stripMat1);
+        strip1.position.set(0, 6, 4);
+        strip1.rotation.x = Math.PI / 3;
+        envScene.add(strip1);
+
+        const stripMat2 = new THREE.MeshBasicMaterial({ color: 0xffd7ad });
+        const strip2 = new THREE.Mesh(new THREE.PlaneGeometry(10, 5), stripMat2);
+        strip2.position.set(-7, 2, -1);
+        strip2.rotation.y = Math.PI / 2;
+        envScene.add(strip2);
+
+        const stripMat3 = new THREE.MeshBasicMaterial({ color: 0x9ec0f0 });
+        const strip3 = new THREE.Mesh(new THREE.PlaneGeometry(10, 5), stripMat3);
+        strip3.position.set(7, 0, -2);
+        strip3.rotation.y = -Math.PI / 2;
+        envScene.add(strip3);
+
+        scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+        pmrem.dispose();
+
+        // Studio Lights
+        const hemiLight = new THREE.HemisphereLight(0xf6efe6, 0x161922, 0.85);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff5ea, 2.6);
+        keyLight.position.set(4.5, 5.5, 5);
+        scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xb8c8e8, 1.1);
+        fillLight.position.set(-5, 1.5, 3);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.PointLight(FINISHES.titanium.rimColor, 6.5, 16);
+        rimLight.position.set(-2.5, 2.6, -4.2);
+        scene.add(rimLight);
+
+        const underLight = new THREE.PointLight(0xffffff, 1.4, 10);
+        underLight.position.set(0, -3.5, 2.5);
+        scene.add(underLight);
+
+        // Procedural Canvas Textures (Brushed Metal + Micro-Perforated Acoustic Grille + Contact Shadow)
+        function createBrushedTexture() {
+          const c = document.createElement('canvas');
+          c.width = 512; c.height = 512;
+          const g = c.getContext('2d');
+          g.fillStyle = '#808080';
+          g.fillRect(0, 0, 512, 512);
+          for (let y = 0; y < 512; y++) {
+            const v = 112 + Math.floor(Math.random() * 34);
+            g.fillStyle = `rgb(${v},${v},${v})`;
+            g.fillRect(0, y, 512, 1);
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(2, 2);
+          return tex;
+        }
+
+        function createGrilleTexture() {
+          const c = document.createElement('canvas');
+          c.width = 512; c.height = 512;
+          const g = c.getContext('2d');
+          const cx = 256, cy = 256;
+          g.fillStyle = '#262b34';
+          g.fillRect(0, 0, 512, 512);
+          // Subtle radial brushed sheen
+          const rad = g.createRadialGradient(cx, cy, 18, cx, cy, 240);
+          rad.addColorStop(0, '#3a414e');
+          rad.addColorStop(0.7, '#242933');
+          rad.addColorStop(1, '#161920');
+          g.fillStyle = rad;
+          g.beginPath(); g.arc(cx, cy, 248, 0, Math.PI * 2); g.fill();
+          // Concentric micro-perforations (B&O acoustic grille style)
+          g.fillStyle = '#090b0f';
+          for (let ring = 2; ring <= 11; ring++) {
+            const r = ring * 19;
+            const dots = Math.floor((2 * Math.PI * r) / 14);
+            for (let i = 0; i < dots; i++) {
+              const a = (i / dots) * Math.PI * 2;
+              g.beginPath();
+              g.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3.1, 0, Math.PI * 2);
+              g.fill();
+            }
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return tex;
+        }
+
+        function createShadowTexture() {
+          const c = document.createElement('canvas');
+          c.width = 256; c.height = 256;
+          const g = c.getContext('2d');
+          const grad = g.createRadialGradient(128, 128, 10, 128, 128, 120);
+          grad.addColorStop(0, 'rgba(0,0,0,0.68)');
+          grad.addColorStop(0.55, 'rgba(0,0,0,0.22)');
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 256, 256);
+          return new THREE.CanvasTexture(c);
+        }
+
+        const brushedTex = createBrushedTexture();
+        const grilleTex = createGrilleTexture();
+
+        // Materials
+        const shellMat = new THREE.MeshPhysicalMaterial({
+          color: FINISHES.titanium.shell,
+          metalness: FINISHES.titanium.metalness,
+          roughness: FINISHES.titanium.roughness,
+          bumpMap: brushedTex,
+          bumpScale: 0.006,
+          clearcoat: 0.42,
+          clearcoatRoughness: 0.2,
+          envMapIntensity: 1.4,
+          side: THREE.DoubleSide
+        });
+
+        const grilleMedallionMat = new THREE.MeshStandardMaterial({
+          map: grilleTex,
+          bumpMap: grilleTex,
+          bumpScale: 0.015,
+          metalness: 0.72,
+          roughness: 0.36
+        });
+
+        const bandMat = new THREE.MeshStandardMaterial({
+          color: FINISHES.titanium.band,
+          metalness: 0.82,
+          roughness: 0.32
+        });
+
+        const accentMat = new THREE.MeshStandardMaterial({
+          color: FINISHES.titanium.accent,
+          metalness: 0.9,
+          roughness: 0.22
+        });
+
+        const cushionMat = new THREE.MeshStandardMaterial({
+          color: FINISHES.titanium.cushion,
+          metalness: 0.05,
+          roughness: 0.82
+        });
+
+        const meshGrillMat = new THREE.MeshStandardMaterial({
+          color: 0x2c323d,
+          metalness: 0.35,
+          roughness: 0.72
+        });
+
+        // Root headphone assembly
+        const assembly = new THREE.Group();
+        scene.add(assembly);
+
+        // 1. Parabolic Headband Arch
+        const archPts = [];
+        const steps = 40;
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * Math.PI;
+          const x = -Math.cos(t) * 1.46;
+          const y = Math.sin(t) * 1.52 + 0.16;
+          archPts.push(new THREE.Vector3(x, y, 0));
+        }
+        const archCurve = new THREE.CatmullRomCurve3(archPts);
+        const outerBandGeo = new THREE.TubeGeometry(archCurve, 64, 0.145, 20, false);
+        outerBandGeo.scale(1, 1, 1.65);
+        const outerBand = new THREE.Mesh(outerBandGeo, bandMat);
+        assembly.add(outerBand);
+
+        // Inner soft headband cushion
+        const innerPts = [];
+        for (let i = 4; i <= steps - 4; i++) {
+          const t = (i / steps) * Math.PI;
+          const x = -Math.cos(t) * 1.33;
+          const y = Math.sin(t) * 1.38 + 0.16;
+          innerPts.push(new THREE.Vector3(x, y, 0));
+        }
+        const innerCurve = new THREE.CatmullRomCurve3(innerPts);
+        const innerCushionGeo = new THREE.TubeGeometry(innerCurve, 48, 0.11, 16, false);
+        innerCushionGeo.scale(1, 1, 1.45);
+        const innerCushion = new THREE.Mesh(innerCushionGeo, cushionMat);
+        assembly.add(innerCushion);
+
+        // 2. Sculpted Earcup Builder
+        function createEarcup(side) {
+          const group = new THREE.Group();
+
+          // Milled titanium outer cup using LatheGeometry (bottom-to-top order for outward normals)
+          const cupPoints = [
+            new THREE.Vector2(0.54, -0.20),
+            new THREE.Vector2(0.69, -0.18),
+            new THREE.Vector2(0.71, -0.05),
+            new THREE.Vector2(0.68, 0.14),
+            new THREE.Vector2(0.58, 0.28),
+            new THREE.Vector2(0.42, 0.34),
+            new THREE.Vector2(0.001, 0.34)
+          ];
+          const cupGeo = new THREE.LatheGeometry(cupPoints, 48);
+          cupGeo.rotateZ(side * -Math.PI / 2);
+          cupGeo.scale(1, 1.18, 0.94);
+          const cupMesh = new THREE.Mesh(cupGeo, shellMat);
+          group.add(cupMesh);
+
+          // Chamfered accent ring on outer face
+          const ringGeo = new THREE.TorusGeometry(0.46, 0.02, 18, 64);
+          ringGeo.rotateY(Math.PI / 2);
+          ringGeo.scale(1, 1.18, 0.94);
+          const ringMesh = new THREE.Mesh(ringGeo, accentMat);
+          ringMesh.position.x = side * 0.32;
+          group.add(ringMesh);
+
+          // Micro-perforated acoustic grille medallion on outer face
+          const grilleDiskGeo = new THREE.CylinderGeometry(0.44, 0.44, 0.025, 48);
+          grilleDiskGeo.rotateZ(side * -Math.PI / 2);
+          grilleDiskGeo.scale(1, 1.16, 0.92);
+          const grilleDisk = new THREE.Mesh(grilleDiskGeo, grilleMedallionMat);
+          grilleDisk.position.x = side * 0.335;
+          group.add(grilleDisk);
+
+          // Tactile machined ANC button + USB-C port detail on bottom rim
+          if (side === 1) {
+            const btnGeo = new THREE.CapsuleGeometry(0.028, 0.14, 8, 12);
+            btnGeo.rotateX(Math.PI / 2);
+            const ancBtn = new THREE.Mesh(btnGeo, accentMat);
+            ancBtn.position.set(0.18, -0.76, -0.18);
+            group.add(ancBtn);
+          }
+
+          // Inner driver baffle plate + subtle acoustic center ring
+          const baffleGeo = new THREE.CylinderGeometry(0.58, 0.58, 0.08, 40);
+          baffleGeo.rotateZ(Math.PI / 2);
+          baffleGeo.scale(1, 1.14, 0.9);
+          const baffle = new THREE.Mesh(baffleGeo, meshGrillMat);
+          baffle.position.x = side * -0.16;
+          group.add(baffle);
+
+          const innerRingGeo = new THREE.TorusGeometry(0.24, 0.012, 12, 48);
+          innerRingGeo.rotateY(Math.PI / 2);
+          const innerRing = new THREE.Mesh(innerRingGeo, accentMat);
+          innerRing.position.x = side * -0.205;
+          group.add(innerRing);
+
+          // Plush oval memory-foam cushion
+          const padGeo = new THREE.TorusGeometry(0.56, 0.18, 24, 56);
+          padGeo.rotateY(Math.PI / 2);
+          padGeo.scale(0.85, 1.18, 0.94);
+          const pad = new THREE.Mesh(padGeo, cushionMat);
+          pad.position.x = side * -0.22;
+          group.add(pad);
+
+          // Machined telescopic slider arm, collar ring & hinge barrel
+          const stemGeo = new THREE.CylinderGeometry(0.055, 0.068, 0.76, 24);
+          const stem = new THREE.Mesh(stemGeo, accentMat);
+          stem.position.set(side * 0.22, 0.80, 0);
+          stem.rotation.z = side * 0.12;
+          group.add(stem);
+
+          const collarGeo = new THREE.CylinderGeometry(0.095, 0.095, 0.12, 24);
+          const collar = new THREE.Mesh(collarGeo, shellMat);
+          collar.position.set(side * 0.18, 1.06, 0);
+          collar.rotation.z = side * 0.12;
+          group.add(collar);
+
+          const hingeGeo = new THREE.CylinderGeometry(0.115, 0.115, 0.30, 24);
+          hingeGeo.rotateX(Math.PI / 2);
+          const hinge = new THREE.Mesh(hingeGeo, shellMat);
+          hinge.position.set(side * 0.24, 0.44, 0);
+          group.add(hinge);
+
+          const hingeCapGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.33, 20);
+          hingeCapGeo.rotateX(Math.PI / 2);
+          const hingeCap = new THREE.Mesh(hingeCapGeo, accentMat);
+          hingeCap.position.set(side * 0.24, 0.44, 0);
+          group.add(hingeCap);
+
+          group.position.set(side * 1.24, -0.58, 0);
+          group.rotation.z = side * -0.11;
+          return group;
+        }
+
+        assembly.add(createEarcup(-1));
+        assembly.add(createEarcup(1));
+
+        // Soft studio contact shadow underneath the headphones
+        const shadowPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(3.8, 1.6),
+          new THREE.MeshBasicMaterial({ map: createShadowTexture(), transparent: true, depthWrite: false })
+        );
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.set(0, -1.78, 0);
+        scene.add(shadowPlane);
+
+        // Subtle acoustic halo ring floating behind
+        const haloGeo = new THREE.TorusGeometry(2.25, 0.006, 8, 96);
+        const haloMat = new THREE.MeshBasicMaterial({
+          color: 0xd4a373,
+          transparent: true,
+          opacity: 0.24
+        });
+        const halo = new THREE.Mesh(haloGeo, haloMat);
+        halo.position.set(0, -0.05, -0.9);
+        scene.add(halo);
+
+        assembly.position.y = 0.06;
+        assembly.rotation.set(0.08, -0.45, 0);
+
+        // Smooth finish transitions
+        const targetState = {
+          shell: new THREE.Color(FINISHES.titanium.shell),
+          band: new THREE.Color(FINISHES.titanium.band),
+          accent: new THREE.Color(FINISHES.titanium.accent),
+          cushion: new THREE.Color(FINISHES.titanium.cushion),
+          rim: new THREE.Color(FINISHES.titanium.rimColor),
+          metalness: FINISHES.titanium.metalness,
+          roughness: FINISHES.titanium.roughness
+        };
+
+        onFinishChange3D = (cfg) => {
+          targetState.shell.setHex(cfg.shell);
+          targetState.band.setHex(cfg.band);
+          targetState.accent.setHex(cfg.accent);
+          targetState.cushion.setHex(cfg.cushion);
+          targetState.rim.setHex(cfg.rimColor);
+          targetState.metalness = cfg.metalness;
+          targetState.roughness = cfg.roughness;
+        };
+
+        // Resize observer
+        function resize() {
+          const rect = stage.getBoundingClientRect();
+          const w = Math.max(1, rect.width);
+          const h = Math.max(1, rect.height);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // Pointer drag + hover tilt
+        let isDragging = false;
+        let prevX = 0;
+        let prevY = 0;
+        let rotY = -0.45;
+        let rotX = 0.08;
+        let targetRotY = -0.45;
+        let targetRotX = 0.08;
+        let hoverX = 0;
+        let hoverY = 0;
+
+        stage.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          stage.setPointerCapture(e.pointerId);
+        });
+
+        stage.addEventListener('pointermove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          hoverX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.28;
+          hoverY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.18;
+
+          if (!isDragging) return;
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          targetRotY += dx * 0.0085;
+          targetRotX = Math.max(-0.55, Math.min(0.55, targetRotX + dy * 0.006));
+        });
+
+        function endDrag() {
+          isDragging = false;
+        }
+        stage.addEventListener('pointerup', endDrag);
+        stage.addEventListener('pointercancel', endDrag);
+        stage.addEventListener('pointerleave', () => {
+          hoverX = 0;
+          hoverY = 0;
+        });
+
+        // Animation loop
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          // Smooth material interpolation
+          shellMat.color.lerp(targetState.shell, 0.08);
+          bandMat.color.lerp(targetState.band, 0.08);
+          accentMat.color.lerp(targetState.accent, 0.08);
+          cushionMat.color.lerp(targetState.cushion, 0.08);
+          rimLight.color.lerp(targetState.rim, 0.08);
+          haloMat.color.lerp(targetState.rim, 0.08);
+          shellMat.metalness += (targetState.metalness - shellMat.metalness) * 0.08;
+          shellMat.roughness += (targetState.roughness - shellMat.roughness) * 0.08;
+
+          if (!isDragging && !prefersReducedMotion) {
+            targetRotY += 0.0022;
+          }
+
+          rotY += (targetRotY + hoverX - rotY) * 0.07;
+          rotX += (targetRotX + hoverY - rotX) * 0.07;
+
+          assembly.rotation.y = rotY;
+          assembly.rotation.x = rotX;
+          assembly.position.y = prefersReducedMotion ? 0.06 : 0.06 + Math.sin(t * 1.4) * 0.075;
+          halo.rotation.z = prefersReducedMotion ? 0 : t * 0.08;
+
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (err) {
+        canvas.style.display = 'none';
+        fallback.classList.add('is-visible');
+      }
+    }
+
+    initThreeHero();
+
+    // Interactive Sound Mode & Live Frequency Visualizer
+    const ENVIRONMENTS = {
+      flight: { label: 'Cabina de vuelo', db: 82, ancDrop: 46, transDrop: 2, lowBias: 1.0, midBias: 0.45, highBias: 0.3 },
+      cafe: { label: 'Cafetería urbana', db: 68, ancDrop: 41, transDrop: 1, lowBias: 0.5, midBias: 0.95, highBias: 0.65 },
+      street: { label: 'Avenida', db: 76, ancDrop: 44, transDrop: 2, lowBias: 0.85, midBias: 0.72, highBias: 0.55 }
+    };
+
+    const MODES = {
+      anc: {
+        badge: 'ANC ADAPTATIVO ACTIVO',
+        title: 'Aislamiento de grado estudio',
+        desc: 'Los micrófonos externos e internos suprimen bajas frecuencias constantes —turbinas, tráfico y aire acondicionado— conservando la dinámica íntegra de la música sin presión en el tímpano.',
+        latency: '0.02 ms',
+        mics: '8 MEMS',
+        band: '20 Hz – 4 kHz'
+      },
+      transparency: {
+        badge: 'TRANSPARENCIA ACÚSTICA',
+        title: 'Presencia natural sin quitártelos',
+        desc: 'Procesamiento direccional en tiempo real que deja pasar voces, avisos y matices del entorno con timbre natural, evitando el efecto metálico de los auriculares convencionales.',
+        latency: '0.04 ms',
+        mics: '4 Direccionales',
+        band: 'Paso completo'
+      }
+    };
+
+    let currentMode = 'anc';
+    let currentEnv = 'flight';
+
+    function updateSoundConsole() {
+      const env = ENVIRONMENTS[currentEnv];
+      const mode = MODES[currentMode];
+      const drop = currentMode === 'anc' ? env.ancDrop : env.transDrop;
+      const perceived = Math.max(22, env.db - drop);
+
+      document.getElementById('db-external').textContent = env.db;
+      document.getElementById('db-perceived').textContent = perceived;
+      document.getElementById('db-delta').textContent =
+        currentMode === 'anc'
+          ? `-${drop} dB de reducción activa`
+          : `Paso acústico natural (-${drop} dB)`;
+
+      document.getElementById('meter-ambient').style.width = `${Math.min(100, env.db)}%`;
+      document.getElementById('meter-perceived').style.width = `${Math.min(100, perceived)}%`;
+
+      document.getElementById('mode-status-label').textContent = mode.badge;
+      document.getElementById('mode-title').textContent = mode.title;
+      document.getElementById('mode-desc').textContent = mode.desc;
+      document.getElementById('stat-latency').textContent = mode.latency;
+      document.getElementById('stat-mics').textContent = mode.mics;
+      document.getElementById('stat-band').textContent = mode.band;
+    }
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          const active = b.dataset.mode === currentMode;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        updateSoundConsole();
+      });
+    });
+
+    document.querySelectorAll('.env-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentEnv = btn.dataset.env;
+        document.querySelectorAll('.env-btn').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.env === currentEnv);
+        });
+        updateSoundConsole();
+      });
+    });
+
+    updateSoundConsole();
+
+    // Live Frequency Spectrum Canvas
+    const specCanvas = document.getElementById('spectrum-canvas');
+    const specCtx = specCanvas.getContext('2d');
+    const BAR_COUNT = 56;
+    const barHeights = new Float32Array(BAR_COUNT).fill(0.2);
+
+    function resizeSpectrum() {
+      const rect = specCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      specCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      specCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      specCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeSpectrum();
+    window.addEventListener('resize', resizeSpectrum);
+
+    let specTick = 0;
+    function drawSpectrum() {
+      const rect = specCanvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height - 22;
+      specCtx.clearRect(0, 0, rect.width, rect.height);
+
+      const env = ENVIRONMENTS[currentEnv];
+      const isAnc = currentMode === 'anc';
+      const gap = 5;
+      const barW = Math.max(2, (w - gap * (BAR_COUNT - 1)) / BAR_COUNT);
+
+      specTick += prefersReducedMotion ? 0 : 0.045;
+
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const norm = i / (BAR_COUNT - 1);
+        let baseProfile = 0.4;
+        if (norm < 0.35) baseProfile = env.lowBias;
+        else if (norm < 0.7) baseProfile = env.midBias;
+        else baseProfile = env.highBias;
+
+        const wave = prefersReducedMotion
+          ? 0.55
+          : 0.5 + 0.32 * Math.sin(specTick * 1.6 + i * 0.42) + 0.18 * Math.cos(specTick * 2.4 - i * 0.28);
+
+        const ambientTarget = Math.min(0.95, Math.max(0.14, baseProfile * wave));
+        const attenuation = isAnc
+          ? (norm < 0.55 ? 0.18 : norm < 0.8 ? 0.32 : 0.46)
+          : 0.88;
+        const perceivedTarget = ambientTarget * attenuation;
+
+        barHeights[i] += (perceivedTarget - barHeights[i]) * 0.12;
+
+        const x = i * (barW + gap);
+        const ambH = ambientTarget * h;
+        const perH = barHeights[i] * h;
+
+        // Ambient ghost bar
+        specCtx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        specCtx.fillRect(x, h - ambH, barW, ambH);
+
+        // Perceived active bar
+        specCtx.fillStyle = isAnc ? '#d4a373' : '#e6dfd5';
+        specCtx.fillRect(x, h - perH, barW, perH);
+      }
+
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(drawSpectrum);
+      }
+    }
+    drawSpectrum();
+
+    // Redraw once on click if reduced motion is enabled
+    if (prefersReducedMotion) {
+      document.querySelectorAll('.mode-btn, .env-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          for (let k = 0; k < 20; k++) drawSpectrum();
+        });
+      });
+    }
+
+    // Pre-order Drawer Controls
+    const drawer = document.getElementById('preorder-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const closeBtn = document.getElementById('drawer-close');
+    const formView = document.getElementById('drawer-form-view');
+    const confirmView = document.getElementById('drawer-confirm-view');
+    const form = document.getElementById('preorder-form');
+
+    function openDrawer() {
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+      btn.addEventListener('click', openDrawer);
+    });
+    closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('preorder-name').value.trim();
+      const mono = document.getElementById('preorder-monogram').value.trim().toUpperCase();
+      const finishName = FINISHES[activeFinishKey].name;
+      const code = `AUR-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      document.getElementById('confirm-code').textContent = code;
+      document.getElementById('confirm-details').textContent =
+        `${name}, reservaste Aura One en acabado ${finishName}${mono ? ` con grabado "${mono}"` : ''}.`;
+
+      formView.style.display = 'none';
+      confirmView.classList.add('is-visible');
+    });
+
+    document.getElementById('drawer-reset').addEventListener('click', () => {
+      form.reset();
+      confirmView.classList.remove('is-visible');
+      formView.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

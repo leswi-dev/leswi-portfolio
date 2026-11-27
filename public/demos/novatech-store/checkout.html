@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Seguro — NovaTech Store</title>
+  <meta name="description" content="Finaliza tu compra en NovaTech Store con cifrado SSL 256-bit y pago con tarjeta, PayPal o Apple Pay.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="NovaTech Store Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M5 7h2l2-3h6l2 3h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+          </svg>
+        </span>
+        <span>NovaTech</span>
+        <span class="brand-tag">Checkout</span>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--success);background:var(--success-soft);padding:6px 12px;border-radius:999px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          SSL 256-bit
+        </span>
+        <a href="tienda.html" class="btn btn-secondary btn-sm">← Seguir comprando</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-shell">
+    <div class="container">
+      <!-- Checkout Form & Summary -->
+      <div id="checkout-workspace" class="checkout-grid">
+        <!-- Left Column: Forms -->
+        <form id="checkout-form" novalidate>
+          <!-- Step 1: Shipping Address -->
+          <section class="checkout-card">
+            <h2 class="checkout-step-title">
+              <span class="step-num">1</span>
+              <span>Información de envío</span>
+            </h2>
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="ship-name">Nombre completo</label>
+                <input type="text" id="ship-name" class="input-field" placeholder="Ej. Alejandro Rivas" autocomplete="name" required>
+                <span class="field-error" data-err-for="ship-name"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="ship-email">Correo electrónico</label>
+                <input type="email" id="ship-email" class="input-field" placeholder="alejandro@estudio.com" autocomplete="email" required>
+                <span class="field-error" data-err-for="ship-email"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="ship-phone">Teléfono de contacto</label>
+                <input type="tel" id="ship-phone" class="input-field" placeholder="+1 (305) 555-0148" autocomplete="tel" required>
+                <span class="field-error" data-err-for="ship-phone"></span>
+              </div>
+
+              <div class="form-field full">
+                <label for="ship-address">Dirección de entrega</label>
+                <input type="text" id="ship-address" class="input-field" placeholder="Av. Principal 420, Estudio 3B" autocomplete="street-address" required>
+                <span class="field-error" data-err-for="ship-address"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="ship-city">Ciudad</label>
+                <input type="text" id="ship-city" class="input-field" placeholder="Madrid / Ciudad de México / Miami" autocomplete="address-level2" required>
+                <span class="field-error" data-err-for="ship-city"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="ship-zip">Código postal</label>
+                <input type="text" id="ship-zip" class="input-field mono" placeholder="28001" autocomplete="postal-code" required>
+                <span class="field-error" data-err-for="ship-zip"></span>
+              </div>
+
+              <div class="form-field full">
+                <label for="ship-country">País</label>
+                <select id="ship-country" class="select-field" autocomplete="country-name">
+                  <option value="España">España</option>
+                  <option value="Estados Unidos">Estados Unidos</option>
+                  <option value="México">México</option>
+                  <option value="Colombia">Colombia</option>
+                  <option value="Argentina">Argentina</option>
+                  <option value="Chile">Chile</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2: Delivery Method -->
+          <section class="checkout-card">
+            <h2 class="checkout-step-title">
+              <span class="step-num">2</span>
+              <span>Método de envío</span>
+            </h2>
+            <div class="radio-stack" id="delivery-options">
+              <label class="radio-card selected" data-delivery-card="standard">
+                <span class="radio-card-left">
+                  <input type="radio" name="delivery" value="standard" checked>
+                  <span>
+                    <strong style="display:block;font-size:14.5px;">Envío Estándar Asegurado</strong>
+                    <span style="font-size:13px;color:var(--ink-secondary);">Entrega en 3–5 días hábiles con seguimiento</span>
+                  </span>
+                </span>
+                <strong class="mono" style="color:var(--success);">GRATIS</strong>
+              </label>
+
+              <label class="radio-card" data-delivery-card="express">
+                <span class="radio-card-left">
+                  <input type="radio" name="delivery" value="express">
+                  <span>
+                    <strong style="display:block;font-size:14.5px;">Envío Express 24h Prioritario</strong>
+                    <span style="font-size:13px;color:var(--ink-secondary);">Entrega garantizada al siguiente día laborable</span>
+                  </span>
+                </span>
+                <strong class="mono">$19</strong>
+              </label>
+            </div>
+          </section>
+
+          <!-- Step 3: Payment Gateway Selector -->
+          <section class="checkout-card" style="margin-bottom:0;">
+            <h2 class="checkout-step-title">
+              <span class="step-num">3</span>
+              <span>Pasarela de pago</span>
+            </h2>
+
+            <div class="payment-tabs" role="tablist" aria-label="Métodos de pago">
+              <button type="button" class="payment-tab active" role="tab" aria-selected="true" data-pay-tab="card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                <span>Tarjeta</span>
+              </button>
+              <button type="button" class="payment-tab" role="tab" aria-selected="false" data-pay-tab="paypal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 19l2-14h7a4 4 0 0 1 0 8h-5"/><path d="M11 19l1-7h5a3.5 3.5 0 0 1 0 7h-6z"/></svg>
+                <span>PayPal</span>
+              </button>
+              <button type="button" class="payment-tab" role="tab" aria-selected="false" data-pay-tab="applepay">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <span>Apple Pay</span>
+              </button>
+            </div>
+
+            <!-- Credit / Debit Card Panel -->
+            <div class="payment-panel active" id="pay-panel-card">
+              <div class="form-grid">
+                <div class="form-field full">
+                  <label for="card-number">Número de tarjeta</label>
+                  <div class="card-input-wrap">
+                    <input type="text" id="card-number" class="input-field mono" placeholder="4532 8910 4421 0084" maxlength="19" inputmode="numeric" autocomplete="cc-number">
+                    <span class="card-brand-pill" id="card-brand-pill">VISA / MC</span>
+                  </div>
+                  <span class="field-error" data-err-for="card-number"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="card-expiry">Fecha de vencimiento</label>
+                  <input type="text" id="card-expiry" class="input-field mono" placeholder="MM / AA" maxlength="7" inputmode="numeric" autocomplete="cc-exp">
+                  <span class="field-error" data-err-for="card-expiry"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="card-cvc">Código de seguridad (CVC)</label>
+                  <input type="text" id="card-cvc" class="input-field mono" placeholder="482" maxlength="4" inputmode="numeric" autocomplete="cc-csc">
+                  <span class="field-error" data-err-for="card-cvc"></span>
+                </div>
+
+                <div class="form-field full">
+                  <label for="card-holder">Titular de la tarjeta</label>
+                  <input type="text" id="card-holder" class="input-field" placeholder="Como aparece en el plástico" autocomplete="cc-name">
+                  <span class="field-error" data-err-for="card-holder"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PayPal Panel -->
+            <div class="payment-panel" id="pay-panel-paypal">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:44px;height:44px;border-radius:12px;background:#003087;color:#ffffff;display:grid;place-items:center;font-weight:800;font-size:18px;flex-shrink:0;">P</div>
+                <div>
+                  <strong style="display:block;font-size:15px;">Pago exprés con PayPal</strong>
+                  <p style="margin:3px 0 0;font-size:13.5px;color:var(--ink-secondary);">
+                    Al hacer clic en «Pagar ahora» se autorizará tu cuenta PayPal con protección al comprador incluida.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Apple Pay Panel -->
+            <div class="payment-panel" id="pay-panel-applepay">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:44px;height:44px;border-radius:12px;background:#111318;color:#ffffff;display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0;">Pay</div>
+                <div>
+                  <strong style="display:block;font-size:15px;">Confirmación biométrica con Apple Pay</strong>
+                  <p style="margin:3px 0 0;font-size:13.5px;color:var(--ink-secondary);">
+                    Transacción tokenizada mediante Face ID / Touch ID sin compartir los dígitos de tu tarjeta.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </form>
+
+        <!-- Right Column: Sticky Order Summary -->
+        <aside class="summary-sticky">
+          <div class="checkout-card" style="margin-bottom:0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+              <h2 style="margin:0;font-size:17px;font-weight:800;">Resumen del pedido</h2>
+              <span class="mono" style="font-size:12.5px;color:var(--ink-muted);" id="summary-item-count">0 artículos</span>
+            </div>
+
+            <div id="summary-items-wrap"></div>
+
+            <!-- Promo Code Input -->
+            <div id="promo-section">
+              <div class="promo-form">
+                <input type="text" id="promo-input" class="input-field mono" placeholder="Código promocional (LESWI10)" aria-label="Código promocional" style="height:40px;font-size:13.5px;text-transform:uppercase;">
+                <button type="button" id="apply-promo-btn" class="btn btn-secondary btn-sm" style="height:40px;">Aplicar</button>
+              </div>
+              <div id="promo-feedback" style="font-size:12.5px;margin-bottom:12px;min-height:18px;"></div>
+            </div>
+
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <span class="mono" id="sum-subtotal">$0</span>
+              </div>
+              <div class="summary-line discount" id="sum-discount-row" style="display:none;">
+                <span id="sum-discount-label">Descuento (LESWI10)</span>
+                <span class="mono" id="sum-discount">-$0</span>
+              </div>
+              <div class="summary-line">
+                <span>Envío</span>
+                <span class="mono" id="sum-shipping">Gratis</span>
+              </div>
+              <div class="summary-line">
+                <span>Impuestos (incluidos)</span>
+                <span class="mono" id="sum-tax">$0</span>
+              </div>
+            </div>
+
+            <div class="summary-total">
+              <span>Total a pagar</span>
+              <span class="mono" id="sum-total">$0</span>
+            </div>
+
+            <button type="submit" form="checkout-form" id="pay-now-btn" class="btn btn-primary btn-lg btn-block">
+              Pagar ahora
+            </button>
+
+            <p style="margin:12px 0 0;text-align:center;font-size:12px;color:var(--ink-muted);">
+              Entorno de demostración interactiva. No se realiza ningún cargo real.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Order Confirmation Receipt (Hidden until payment succeeds) -->
+      <section id="receipt-view" style="display:none;" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 NovaTech Store · Pasarela segura simulada.</span>
+        <span>Demo de portafolio por <strong>Leswi Aponte</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">← Volver al portafolio</a>
+
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      const store = window.NovaTechStore;
+
+      let deliveryMethod = 'standard';
+      let paymentMethod = 'card';
+      let appliedPromo = null;
+
+      const itemsWrap = document.getElementById('summary-items-wrap');
+      const countEl = document.getElementById('summary-item-count');
+      const subtotalEl = document.getElementById('sum-subtotal');
+      const discountRow = document.getElementById('sum-discount-row');
+      const discountLabel = document.getElementById('sum-discount-label');
+      const discountEl = document.getElementById('sum-discount');
+      const shippingEl = document.getElementById('sum-shipping');
+      const taxEl = document.getElementById('sum-tax');
+      const totalEl = document.getElementById('sum-total');
+      const payBtn = document.getElementById('pay-now-btn');
+
+      function computeTotals() {
+        const subtotal = store.getSubtotal();
+        const discount = appliedPromo ? Math.round(subtotal * appliedPromo.rate * 100) / 100 : 0;
+        const shipping = (store.getCart().length > 0 && deliveryMethod === 'express') ? 19 : 0;
+        const total = Math.max(0, subtotal - discount + shipping);
+        const includedTax = Math.round((total * 0.16) * 100) / 100;
+        return { subtotal: subtotal, discount: discount, shipping: shipping, total: total, includedTax: includedTax };
+      }
+
+      function renderSummary() {
+        const cart = store.getCart();
+        const count = store.getCartCount();
+        countEl.textContent = count + (count === 1 ? ' artículo' : ' artículos');
+
+        if (cart.length === 0) {
+          itemsWrap.innerHTML =
+            '<div style="text-align:center;padding:24px 12px;background:var(--surface);border-radius:12px;margin-bottom:16px;">' +
+              '<p style="margin:0 0 12px;font-size:14px;color:var(--ink-secondary);">Tu carrito está vacío.</p>' +
+              '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">' +
+                '<a href="tienda.html" class="btn btn-secondary btn-sm">Ir a la tienda</a>' +
+                '<button type="button" id="load-demo-cart" class="btn btn-primary btn-sm">Cargar pedido demo</button>' +
+              '</div>' +
+            '</div>';
+          const demoBtn = document.getElementById('load-demo-cart');
+          if (demoBtn) {
+            demoBtn.addEventListener('click', function () {
+              store.addToCart('nt-cam-x1', store.PRODUCTS[0].variants[0], 1);
+              store.addToCart('nt-aud-anc', store.PRODUCTS[2].variants[0], 1);
+            });
+          }
+          payBtn.disabled = true;
+          payBtn.style.opacity = '0.55';
+        } else {
+          itemsWrap.innerHTML = '<div class="summary-items">' + cart.map(function (item) {
+            return (
+              '<div class="summary-item">' +
+                '<div class="summary-thumb"><img src="' + item.image + '" alt="' + item.name + '" onerror="this.onerror=null;this.src=window.NovaTechStore.FALLBACK_SVG;"></div>' +
+                '<div>' +
+                  '<div style="font-size:13.5px;font-weight:700;line-height:1.3;">' + item.name + '</div>' +
+                  '<div style="font-size:12px;color:var(--ink-muted);">' + (item.variant || 'Estándar') + ' · Cant: ' + item.qty + '</div>' +
+                '</div>' +
+                '<strong class="mono" style="font-size:13.5px;">' + store.formatPrice(item.price * item.qty) + '</strong>' +
+              '</div>'
+            );
+          }).join('') + '</div>';
+          payBtn.disabled = false;
+          payBtn.style.opacity = '1';
+        }
+
+        const t = computeTotals();
+        subtotalEl.textContent = store.formatPrice(t.subtotal);
+
+        if (appliedPromo && t.discount > 0) {
+          discountRow.style.display = 'flex';
+          discountLabel.textContent = 'Descuento (' + appliedPromo.code + ')';
+          discountEl.textContent = '-' + store.formatPrice(t.discount);
+        } else {
+          discountRow.style.display = 'none';
+        }
+
+        shippingEl.textContent = t.shipping === 0 ? 'Gratis' : store.formatPrice(t.shipping);
+        taxEl.textContent = store.formatPrice(t.includedTax);
+        totalEl.textContent = store.formatPrice(t.total);
+        payBtn.textContent = cart.length > 0 ? ('Pagar ahora · ' + store.formatPrice(t.total)) : 'Pagar ahora';
+      }
+
+      // Delivery method switch
+      document.querySelectorAll('input[name="delivery"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          deliveryMethod = radio.value;
+          document.querySelectorAll('[data-delivery-card]').forEach(function (card) {
+            card.classList.toggle('selected', card.getAttribute('data-delivery-card') === deliveryMethod);
+          });
+          renderSummary();
+        });
+      });
+
+      // Payment tabs switch
+      document.querySelectorAll('[data-pay-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          paymentMethod = tab.getAttribute('data-pay-tab');
+          document.querySelectorAll('[data-pay-tab]').forEach(function (t) {
+            const active = t.getAttribute('data-pay-tab') === paymentMethod;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.payment-panel').forEach(function (p) {
+            p.classList.remove('active');
+          });
+          document.getElementById('pay-panel-' + paymentMethod).classList.add('active');
+        });
+      });
+
+      // Card input formatting
+      const cardNumInput = document.getElementById('card-number');
+      const cardBrandPill = document.getElementById('card-brand-pill');
+      cardNumInput.addEventListener('input', function () {
+        const digits = cardNumInput.value.replace(/\D/g, '').slice(0, 16);
+        cardNumInput.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+        if (digits.startsWith('4')) cardBrandPill.textContent = 'VISA';
+        else if (/^5[1-5]/.test(digits)) cardBrandPill.textContent = 'MASTERCARD';
+        else if (/^3[47]/.test(digits)) cardBrandPill.textContent = 'AMEX';
+        else cardBrandPill.textContent = 'VISA / MC';
+      });
+
+      const cardExpInput = document.getElementById('card-expiry');
+      cardExpInput.addEventListener('input', function () {
+        const digits = cardExpInput.value.replace(/\D/g, '').slice(0, 4);
+        cardExpInput.value = digits.length > 2 ? (digits.slice(0, 2) + ' / ' + digits.slice(2)) : digits;
+      });
+
+      const cardCvcInput = document.getElementById('card-cvc');
+      cardCvcInput.addEventListener('input', function () {
+        cardCvcInput.value = cardCvcInput.value.replace(/\D/g, '').slice(0, 4);
+      });
+
+      // Promo code apply
+      const promoInput = document.getElementById('promo-input');
+      const promoFeedback = document.getElementById('promo-feedback');
+      document.getElementById('apply-promo-btn').addEventListener('click', function () {
+        const promo = store.validatePromo(promoInput.value);
+        if (promo) {
+          appliedPromo = promo;
+          promoFeedback.innerHTML = '<span style="color:var(--success);font-weight:600;">✓ Código ' + promo.label + ' aplicado correctamente.</span>';
+          renderSummary();
+        } else {
+          appliedPromo = null;
+          promoFeedback.innerHTML = '<span style="color:var(--danger);">Código no válido. Prueba con <strong class="mono">LESWI10</strong>.</span>';
+          renderSummary();
+        }
+      });
+
+      // Form validation helpers
+      function setError(id, msg) {
+        const input = document.getElementById(id);
+        const err = document.querySelector('[data-err-for="' + id + '"]');
+        if (input) input.classList.toggle('invalid', Boolean(msg));
+        if (err) err.textContent = msg || '';
+      }
+
+      function validateForm() {
+        let ok = true;
+        const requiredFields = [
+          ['ship-name', 'Ingresa tu nombre completo'],
+          ['ship-phone', 'Ingresa un teléfono de contacto'],
+          ['ship-address', 'Ingresa tu dirección de entrega'],
+          ['ship-city', 'Ingresa tu ciudad'],
+          ['ship-zip', 'Ingresa el código postal']
+        ];
+
+        requiredFields.forEach(function (pair) {
+          const val = document.getElementById(pair[0]).value.trim();
+          if (!val) {
+            setError(pair[0], pair[1]);
+            ok = false;
+          } else {
+            setError(pair[0], '');
+          }
+        });
+
+        const emailVal = document.getElementById('ship-email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          setError('ship-email', 'Ingresa un correo electrónico válido');
+          ok = false;
+        } else {
+          setError('ship-email', '');
+        }
+
+        if (paymentMethod === 'card') {
+          const cardDigits = cardNumInput.value.replace(/\D/g, '');
+          if (cardDigits.length < 15) {
+            setError('card-number', 'Ingresa un número de tarjeta válido (16 dígitos)');
+            ok = false;
+          } else {
+            setError('card-number', '');
+          }
+
+          const expDigits = cardExpInput.value.replace(/\D/g, '');
+          const mm = parseInt(expDigits.slice(0, 2), 10);
+          if (expDigits.length !== 4 || mm < 1 || mm > 12) {
+            setError('card-expiry', 'Formato MM / AA válido');
+            ok = false;
+          } else {
+            setError('card-expiry', '');
+          }
+
+          if (cardCvcInput.value.trim().length < 3) {
+            setError('card-cvc', 'CVC de 3 o 4 dígitos');
+            ok = false;
+          } else {
+            setError('card-cvc', '');
+          }
+
+          if (!document.getElementById('card-holder').value.trim()) {
+            setError('card-holder', 'Ingresa el titular de la tarjeta');
+            ok = false;
+          } else {
+            setError('card-holder', '');
+          }
+        }
+
+        return ok;
+      }
+
+      // Submit & Receipt Generation
+      document.getElementById('checkout-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const cartSnapshot = store.getCart();
+        if (cartSnapshot.length === 0) {
+          store.showToast('Añade al menos un producto para continuar');
+          return;
+        }
+        if (!validateForm()) {
+          store.showToast('Revisa los campos resaltados en rojo');
+          return;
+        }
+
+        const totals = computeTotals();
+        const customerName = document.getElementById('ship-name').value.trim();
+        const customerEmail = document.getElementById('ship-email').value.trim();
+        const fullAddress =
+          document.getElementById('ship-address').value.trim() + ', ' +
+          document.getElementById('ship-city').value.trim() + ' ' +
+          document.getElementById('ship-zip').value.trim() + ', ' +
+          document.getElementById('ship-country').value;
+
+        let paymentSummary = 'PayPal Express';
+        if (paymentMethod === 'card') {
+          const last4 = cardNumInput.value.replace(/\D/g, '').slice(-4);
+          paymentSummary = cardBrandPill.textContent + ' terminada en •••• ' + last4;
+        } else if (paymentMethod === 'applepay') {
+          paymentSummary = 'Apple Pay (Token biométrico)';
+        }
+
+        payBtn.disabled = true;
+        payBtn.textContent = 'Procesando pago seguro...';
+
+        setTimeout(function () {
+          const orderNum = 'NT-2026-' + String(Math.floor(1000 + Math.random() * 9000));
+          const nowStr = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+
+          store.clearCart();
+
+          document.getElementById('checkout-workspace').style.display = 'none';
+          const receiptEl = document.getElementById('receipt-view');
+          receiptEl.style.display = 'block';
+          receiptEl.innerHTML =
+            '<div class="receipt-card">' +
+              '<div class="receipt-check">' +
+                '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
+              '</div>' +
+              '<div style="text-align:center;margin-bottom:28px;">' +
+                '<div class="section-kicker" style="margin-bottom:4px;">Pago confirmado</div>' +
+                '<h1 style="margin:0 0 8px;font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-0.03em;">¡Gracias por tu compra, ' + customerName.split(' ')[0] + '!</h1>' +
+                '<p style="margin:0;color:var(--ink-secondary);font-size:15px;">Hemos enviado el comprobante y el número de seguimiento a <strong>' + customerEmail + '</strong>.</p>' +
+              '</div>' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--border);margin-bottom:24px;font-size:13.5px;">' +
+                '<div><span style="color:var(--ink-muted);display:block;">Número de orden</span><strong class="mono">#' + orderNum + '</strong></div>' +
+                '<div><span style="color:var(--ink-muted);display:block;">Fecha</span><strong>' + nowStr + '</strong></div>' +
+                '<div><span style="color:var(--ink-muted);display:block;">Método de pago</span><strong class="mono">' + paymentSummary + '</strong></div>' +
+                '<div><span style="color:var(--ink-muted);display:block;">Envío</span><strong>' + (deliveryMethod === 'express' ? 'Express 24h' : 'Estándar Gratis') + '</strong></div>' +
+              '</div>' +
+              '<div style="margin-bottom:20px;font-size:14px;">' +
+                '<strong style="display:block;margin-bottom:4px;">Dirección de entrega</strong>' +
+                '<span style="color:var(--ink-secondary);">' + fullAddress + '</span>' +
+              '</div>' +
+              '<div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;margin-bottom:18px;display:grid;gap:12px;">' +
+                cartSnapshot.map(function (item) {
+                  return (
+                    '<div style="display:flex;justify-content:space-between;gap:12px;font-size:14.5px;">' +
+                      '<span><strong>' + item.qty + '×</strong> ' + item.name + ' <span style="color:var(--ink-muted);font-size:13px;">(' + (item.variant || 'Estándar') + ')</span></span>' +
+                      '<strong class="mono">' + store.formatPrice(item.price * item.qty) + '</strong>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+              '<div style="display:grid;gap:8px;margin-bottom:28px;font-size:14.5px;">' +
+                (totals.discount > 0 ? '<div style="display:flex;justify-content:space-between;color:var(--success);"><span>Descuento (' + appliedPromo.code + ')</span><span class="mono">-' + store.formatPrice(totals.discount) + '</span></div>' : '') +
+                '<div style="display:flex;justify-content:space-between;color:var(--ink-secondary);"><span>Envío</span><span class="mono">' + (totals.shipping === 0 ? 'Gratis' : store.formatPrice(totals.shipping)) + '</span></div>' +
+                '<div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding-top:8px;border-top:1px solid var(--border);"><span>Total pagado</span><span class="mono" style="color:var(--accent);">' + store.formatPrice(totals.total) + '</span></div>' +
+              '</div>' +
+              '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">' +
+                '<button type="button" class="btn btn-secondary" onclick="window.print()">Imprimir comprobante</button>' +
+                '<a href="tienda.html" class="btn btn-primary">Volver a la tienda</a>' +
+              '</div>' +
+            '</div>';
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 550);
+      });
+
+      window.addEventListener('novatech:cartchange', renderSummary);
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>

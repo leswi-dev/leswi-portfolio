@@ -11,15 +11,38 @@ interface Props {
 const { project, index, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 const formattedIndex = String(index + 1).padStart(2, '0');
+const pt = project.previewTheme;
 ---
 
-<a class="project-card" href={`/proyectos/${project.slug}/`}>
-  <div class:list={['project-visual', { 'has-image': Boolean(project.coverImage) }]}>
+<a class="project-card" href={`/proyectos/${project.slug}/`} data-group={project.group}>
+  <div
+    class:list={[
+      'project-visual',
+      { 'has-image': Boolean(project.coverImage), 'has-theme-preview': !project.coverImage && Boolean(pt) },
+    ]}
+    style={pt ? `--pv-bg:${pt.bg};--pv-surface:${pt.surface};--pv-accent:${pt.accent};--pv-ink:${pt.ink}` : undefined}
+  >
     {project.coverImage ? (
       <>
         <img src={project.coverImage} alt={project.title} loading="lazy" />
-        <span class="visual-badge">{project.category}</span>
+        <span class="visual-badge">{project.group}</span>
       </>
+    ) : pt ? (
+      <div class="demo-mini-preview" aria-hidden="true">
+        <div class="demo-mini-bar">
+          <span class="demo-dots"><i></i><i></i><i></i></span>
+          <span class="demo-url">{pt.label}</span>
+          <span class="demo-live-pill">Demo</span>
+        </div>
+        <div class="demo-mini-body">
+          <span class="demo-mini-tag">{project.group}</span>
+          <strong class="demo-mini-title">{project.title}</strong>
+          <div class="demo-mini-bars">
+            <span class="bar-accent"></span>
+            <span class="bar-muted"></span>
+          </div>
+        </div>
+      </div>
     ) : (
       <>
         <span class="visual-index" aria-hidden="true">{formattedIndex}</span>

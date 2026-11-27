@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda — Brava Café & Accesorios</title>
+  <meta name="description" content="Compra café de especialidad en grano, espresso y cafeteras de precisión. Activa la suscripción y ahorra 15% en cada bolsa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="announcement-bar">
+    Envío estándar gratis en pedidos desde $45 · Usa el código <strong>CAFE10</strong> para -10% adicional
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Brava Café Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Brava Café</span>
+          <span class="brand-sub">Tostaduría & Equipo</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="tienda.html" class="nav-link active" id="nav-tienda">Tienda</a>
+        <a href="tienda.html?mode=sub" class="nav-link" id="nav-sub">Suscripción</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" data-open-cart aria-label="Abrir carrito">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>Carrito</span>
+          <span class="cart-badge" data-cart-badge data-count="0">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil">
+    <a href="index.html" class="nav-link">Inicio</a>
+    <a href="tienda.html" class="nav-link active">Tienda</a>
+    <a href="tienda.html?mode=sub" class="nav-link">Suscripción (-15%)</a>
+    <a href="checkout.html" class="nav-link">Finalizar pedido</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Catálogo Brava · Lote #118</span>
+        <h1>Café de especialidad & equipamiento</h1>
+        <p>
+          Filtra por origen o herramienta, busca por notas de cata y alterna entre compra única o suscripción con 15% de descuento inmediato en todos nuestros cafés.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:84px;">
+      <div class="shop-toolbar">
+        <div class="toolbar-row">
+          <div class="filter-pills" role="tablist" aria-label="Categorías de producto" id="category-filters">
+            <button type="button" class="filter-pill active" data-cat="Todos">Todos</button>
+            <button type="button" class="filter-pill" data-cat="Café en Grano">Café en Grano</button>
+            <button type="button" class="filter-pill" data-cat="Espresso">Espresso</button>
+            <button type="button" class="filter-pill" data-cat="Cafeteras y Equipo">Cafeteras y Equipo</button>
+          </div>
+
+          <div class="mode-toggle" role="group" aria-label="Modalidad de compra">
+            <button type="button" class="mode-btn active" data-mode="once">Compra única</button>
+            <button type="button" class="mode-btn" data-mode="sub">
+              Suscripción <span class="mode-tag">−15%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-sort-row">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="shop-search" class="search-input" placeholder="Buscar por origen, nota de cata (ej. mandarina, cacao, V60)..." aria-label="Buscar productos">
+          </div>
+
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span id="results-count" style="font-size:0.84rem;color:var(--espresso-muted);font-weight:500;">6 productos</span>
+            <select id="shop-sort" class="sort-select" aria-label="Ordenar productos">
+              <option value="featured">Ordenar: Destacados</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-grid" id="shop-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 Brava Café & Accesorios · Tostaduría de Especialidad</span>
+        <span>Demo de portafolio por Leswi Aponte</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
+    ← Volver al portafolio
+  </a>
+
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      const store = window.BravaStore;
+      if (!store) return;
+
+      const params = new URLSearchParams(window.location.search);
+      let activeCat = params.get('cat') || 'Todos';
+      let purchaseMode = params.get('mode') === 'sub' ? 'sub' : 'once';
+      let searchQuery = '';
+      let sortBy = 'featured';
+
+      const gridEl = document.getElementById('shop-grid');
+      const countEl = document.getElementById('results-count');
+      const searchEl = document.getElementById('shop-search');
+      const sortEl = document.getElementById('shop-sort');
+
+      function updateNavHighlight() {
+        const navTienda = document.getElementById('nav-tienda');
+        const navSub = document.getElementById('nav-sub');
+        if (purchaseMode === 'sub') {
+          navTienda.classList.remove('active');
+          navSub.classList.add('active');
+        } else {
+          navTienda.classList.add('active');
+          navSub.classList.remove('active');
+        }
+      }
+
+      function syncControls() {
+        document.querySelectorAll('[data-cat]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-cat') === activeCat);
+        });
+        document.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === purchaseMode);
+        });
+        updateNavHighlight();
+      }
+
+      function getFiltered() {
+        const q = searchQuery.trim().toLowerCase();
+        let list = store.PRODUCTS.filter(p => {
+          const catOk = activeCat === 'Todos' || p.category === activeCat;
+          if (!catOk) return false;
+          if (!q) return true;
+          const haystack = [
+            p.name,
+            p.category,
+            p.origin,
+            p.process,
+            p.shortDesc,
+            ...(p.tastingNotes || [])
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (sortBy === 'price-asc') {
+          list = [...list].sort((a, b) => store.getUnitPricing(a, '250g', purchaseMode).final - store.getUnitPricing(b, '250g', purchaseMode).final);
+        } else if (sortBy === 'price-desc') {
+          list = [...list].sort((a, b) => store.getUnitPricing(b, '250g', purchaseMode).final - store.getUnitPricing(a, '250g', purchaseMode).final);
+        }
+        return list;
+      }
+
+      function render() {
+        const items = getFiltered();
+        countEl.textContent = `${items.length} ${items.length === 1 ? 'producto' : 'productos'}`;
+
+        if (items.length === 0) {
+          gridEl.innerHTML = `
+            <div class="empty-state" style="grid-column:1 / -1;">
+              <h3 style="font-family:var(--font-display);font-size:1.35rem;margin:0 0 8px;">No encontramos resultados</h3>
+              <p style="color:var(--espresso-muted);margin:0 0 18px;">Prueba con otra palabra clave o vuelve a ver todas las categorías.</p>
+              <button type="button" class="btn btn-outline btn-sm" id="reset-filters-btn">Limpiar filtros</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById('reset-filters-btn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              activeCat = 'Todos';
+              searchQuery = '';
+              searchEl.value = '';
+              syncControls();
+              render();
+            });
+          }
+          return;
+        }
+
+        gridEl.innerHTML = items.map(p => {
+          const isCoffee = p.type === 'coffee';
+          const isSub = isCoffee && purchaseMode === 'sub';
+          const pricing = store.getUnitPricing(p, '250g', isSub ? 'sub' : 'once');
+          const detailUrl = `producto.html?id=${p.id}${isSub ? '&mode=sub' : ''}`;
+
+          return `
+            <article class="product-card">
+              <a href="${detailUrl}" class="product-thumb">
+                <div class="card-badges">
+                  <span class="badge badge-cream">${p.category}</span>
+                  ${isSub
+                    ? '<span class="badge badge-olive">Suscripción −15%</span>'
+                    : (p.badge ? `<span class="badge badge-sienna">${p.badge}</span>` : '')
+                  }
+                </div>
+                ${p.svg}
+              </a>
+              <div class="product-body">
+                <div class="product-meta">${p.origin}</div>
+                <h2 class="product-title"><a href="${detailUrl}">${p.name}</a></h2>
+                <p class="product-notes">${p.tastingNotes.join(' · ')} — ${p.shortDesc}</p>
+                <div class="product-footer">
+                  <div class="price-group">
+                    <span class="price-current">${store.formatPrice(pricing.final)}</span>
+                    ${isSub ? `<span class="price-old">${store.formatPrice(pricing.base)}</span>` : ''}
+                    ${isCoffee ? '<span class="price-unit">/ 250g</span>' : ''}
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <a href="${detailUrl}" class="btn btn-ghost btn-sm" style="padding:8px 10px;">Detalle</a>
+                    <button type="button" class="btn btn-primary btn-sm" data-add-id="${p.id}">+ Añadir</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        gridEl.querySelectorAll('[data-add-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-add-id');
+            store.addItem({
+              id,
+              weight: '250g',
+              grind: 'Grano entero',
+              purchaseType: purchaseMode,
+              qty: 1
+            });
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          syncControls();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          purchaseMode = btn.getAttribute('data-mode');
+          syncControls();
+          render();
+        });
+      });
+
+      searchEl.addEventListener('input', e => {
+        searchQuery = e.target.value;
+        render();
+      });
+
+      sortEl.addEventListener('change', e => {
+        sortBy = e.target.value;
+        render();
+      });
+
+      syncControls();
+      render();
+    })();
+  </script>
+</body>
+</html>

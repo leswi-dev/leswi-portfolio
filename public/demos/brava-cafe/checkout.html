@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout & Pago Seguro — Brava Café & Accesorios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Brava Café Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Brava Café</span>
+          <span class="brand-sub">Pago Seguro SSL</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="tienda.html" class="nav-link">Tienda</a>
+        <a href="tienda.html?mode=sub" class="nav-link">Suscripción</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" data-open-cart aria-label="Abrir carrito">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>Carrito</span>
+          <span class="cart-badge" data-cart-badge data-count="0">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Empty Cart State (hidden when cart has items) -->
+    <section id="empty-checkout" class="empty-state" style="display:none;margin:56px 0 96px;">
+      <span class="eyebrow">Carrito vacío</span>
+      <h1 class="display-title" style="font-size:2rem;margin:10px 0 12px;">Aún no tienes cafés en tu pedido</h1>
+      <p style="color:var(--espresso-soft);max-width:48ch;margin:0 auto 24px;">
+        Explora nuestros orígenes recién tostados o carga un pedido de muestra para probar el flujo completo de pago.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="tienda.html" class="btn btn-primary">Ir a la tienda</a>
+        <button type="button" class="btn btn-outline" id="load-sample-order">Cargar pedido de muestra</button>
+      </div>
+    </section>
+
+    <!-- 2-Column Checkout Form & Summary -->
+    <section id="checkout-view" class="checkout-layout">
+      <form id="checkout-form" novalidate>
+        <!-- Step 1: Shipping -->
+        <div class="checkout-card">
+          <h2><span class="step-num">1</span> Datos de envío</h2>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="f-name">Nombre completo *</label>
+              <input id="f-name" name="name" type="text" class="form-input" placeholder="Ej. Lucía Navarro" required>
+            </div>
+            <div class="form-field">
+              <label for="f-email">Correo electrónico *</label>
+              <input id="f-email" name="email" type="email" class="form-input" placeholder="lucia@ejemplo.es" required>
+            </div>
+            <div class="form-field">
+              <label for="f-phone">Teléfono</label>
+              <input id="f-phone" name="phone" type="tel" class="form-input" placeholder="+34 612 345 678">
+            </div>
+            <div class="form-field full">
+              <label for="f-address">Dirección de entrega *</label>
+              <input id="f-address" name="address" type="text" class="form-input" placeholder="Calle de Alcalá 142, 3º B" required>
+            </div>
+            <div class="form-field">
+              <label for="f-city">Ciudad *</label>
+              <input id="f-city" name="city" type="text" class="form-input" placeholder="Madrid" required>
+            </div>
+            <div class="form-field">
+              <label for="f-zip">Código postal *</label>
+              <input id="f-zip" name="zip" type="text" class="form-input" placeholder="28009" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Delivery Method -->
+        <div class="checkout-card">
+          <h2><span class="step-num">2</span> Método de entrega</h2>
+          <div class="delivery-options" id="delivery-options">
+            <label class="delivery-option selected" data-delivery="standard">
+              <span>
+                <input type="radio" name="delivery" value="standard" checked>
+                <strong>Envío Estándar (24–48 h)</strong>
+                <span style="display:block;font-size:0.78rem;color:var(--espresso-muted);margin-left:24px;">Gratis en pedidos desde $45</span>
+              </span>
+              <strong id="std-ship-price">$4.50</strong>
+            </label>
+
+            <label class="delivery-option" data-delivery="express">
+              <span>
+                <input type="radio" name="delivery" value="express">
+                <strong>Envío Exprés 24 h prioritario</strong>
+                <span style="display:block;font-size:0.78rem;color:var(--espresso-muted);margin-left:24px;">Entrega garantizada al día siguiente laborable</span>
+              </span>
+              <strong>$7.90</strong>
+            </label>
+
+            <label class="delivery-option" data-delivery="pickup">
+              <span>
+                <input type="radio" name="delivery" value="pickup">
+                <strong>Recogida en Tostaduría Brava</strong>
+                <span style="display:block;font-size:0.78rem;color:var(--espresso-muted);margin-left:24px;">C/ del Tueste 14, Madrid · Listo en 2 horas</span>
+              </span>
+              <strong style="color:var(--olive);">Gratis</strong>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3: Payment Gateway Tabs -->
+        <div class="checkout-card">
+          <h2><span class="step-num">3</span> Pasarela de pago</h2>
+          <div class="payment-tabs" role="tablist" aria-label="Métodos de pago">
+            <button type="button" class="payment-tab active" role="tab" aria-selected="true" data-pay-tab="card">
+              💳 Tarjeta
+            </button>
+            <button type="button" class="payment-tab" role="tab" aria-selected="false" data-pay-tab="paypal">
+              🅿️ PayPal
+            </button>
+            <button type="button" class="payment-tab" role="tab" aria-selected="false" data-pay-tab="apple">
+               Apple Pay
+            </button>
+          </div>
+
+          <div class="payment-panel active" id="panel-card">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="c-number">Número de tarjeta</label>
+                <input id="c-number" type="text" inputmode="numeric" maxlength="19" class="form-input" placeholder="4532 8910 2234 5678">
+              </div>
+              <div class="form-field">
+                <label for="c-exp">Caducidad (MM/AA)</label>
+                <input id="c-exp" type="text" inputmode="numeric" maxlength="5" class="form-input" placeholder="08/28">
+              </div>
+              <div class="form-field">
+                <label for="c-cvc">CVC</label>
+                <input id="c-cvc" type="text" inputmode="numeric" maxlength="4" class="form-input" placeholder="412">
+              </div>
+              <div class="form-field full">
+                <label for="c-holder">Titular de la tarjeta</label>
+                <input id="c-holder" type="text" class="form-input" placeholder="LUCÍA NAVARRO">
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-panel" id="panel-paypal">
+            <div class="alt-pay-box">
+              <strong style="display:block;font-size:1rem;margin-bottom:6px;">Pago exprés con PayPal</strong>
+              <p style="font-size:0.84rem;color:var(--espresso-soft);margin:0;">
+                Al pulsar confirmar se autorizará el cargo de forma instantánea con tu cuenta PayPal protegida (simulación demo).
+              </p>
+            </div>
+          </div>
+
+          <div class="payment-panel" id="panel-apple">
+            <div class="alt-pay-box">
+              <strong style="display:block;font-size:1rem;margin-bottom:6px;"> Apple Pay · Touch ID / Face ID</strong>
+              <p style="font-size:0.84rem;color:var(--espresso-soft);margin:0;">
+                Pago biométrico tokenizado sin compartir los datos de tu tarjeta con el comercio (simulación demo).
+              </p>
+            </div>
+          </div>
+
+          <p id="checkout-error" style="color:var(--sienna);font-size:0.84rem;font-weight:600;margin:14px 0 0;min-height:20px;"></p>
+
+          <button type="submit" class="btn btn-sienna btn-block" id="submit-order-btn" style="margin-top:12px;padding:15px 24px;font-size:0.98rem;">
+            Confirmar y pagar
+          </button>
+        </div>
+      </form>
+
+      <!-- Right Column: Live Order Summary -->
+      <aside class="checkout-card summary-sticky" aria-label="Resumen del pedido">
+        <h2 style="margin-bottom:16px;">Resumen del pedido</h2>
+        <div class="summary-items" id="summary-items"></div>
+
+        <form class="promo-form" id="checkout-promo-form">
+          <input type="text" id="checkout-promo-input" class="form-input" placeholder="Código promo (CAFE10)" aria-label="Código promocional">
+          <button type="submit" class="btn btn-outline btn-sm">Aplicar</button>
+        </form>
+        <div id="checkout-promo-feedback" style="font-size:0.78rem;margin:-8px 0 12px;min-height:18px;"></div>
+
+        <div class="summary-lines" id="summary-totals"></div>
+      </aside>
+    </section>
+
+    <!-- Instant Order Confirmation Receipt -->
+    <section id="receipt-view" class="receipt-card" style="display:none;" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 Brava Café & Accesorios · Pago cifrado de demostración</span>
+        <span>Demo de portafolio por Leswi Aponte</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
+    ← Volver al portafolio
+  </a>
+
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      const store = window.BravaStore;
+      if (!store) return;
+
+      let selectedDelivery = 'standard';
+      let selectedPayment = 'card';
+      let receiptShown = false;
+
+      const emptyEl = document.getElementById('empty-checkout');
+      const checkoutEl = document.getElementById('checkout-view');
+      const receiptEl = document.getElementById('receipt-view');
+      const itemsEl = document.getElementById('summary-items');
+      const totalsEl = document.getElementById('summary-totals');
+      const submitBtn = document.getElementById('submit-order-btn');
+      const stdShipLabel = document.getElementById('std-ship-price');
+      const promoInput = document.getElementById('checkout-promo-input');
+      const promoFeedback = document.getElementById('checkout-promo-feedback');
+
+      function computeShipping(merchandiseTotal) {
+        if (selectedDelivery === 'pickup') return 0;
+        if (selectedDelivery === 'express') return 7.90;
+        return merchandiseTotal >= store.FREE_SHIPPING_THRESHOLD ? 0 : 4.50;
+      }
+
+      function renderSummary() {
+        if (receiptShown) return;
+
+        const baseTotals = store.getTotals();
+        if (baseTotals.count === 0) {
+          emptyEl.style.display = 'block';
+          checkoutEl.style.display = 'none';
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        checkoutEl.style.display = 'grid';
+
+        const shipCost = computeShipping(baseTotals.merchandiseTotal);
+        const totals = store.getTotals(shipCost);
+
+        if (stdShipLabel) {
+          stdShipLabel.textContent = baseTotals.merchandiseTotal >= store.FREE_SHIPPING_THRESHOLD ? 'Gratis' : '$4.50';
+          stdShipLabel.style.color = baseTotals.merchandiseTotal >= store.FREE_SHIPPING_THRESHOLD ? 'var(--olive)' : 'var(--espresso)';
+        }
+
+        itemsEl.innerHTML = totals.lines.map(item => {
+          const meta = [item.weight, item.grind, item.purchaseType === 'sub' ? 'Suscripción −15%' : null].filter(Boolean).join(' · ');
+          return `
+            <div class="summary-item">
+              <div class="summary-thumb">${item.product.svg}</div>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;line-height:1.2;">${item.product.name}</div>
+                <div style="font-size:0.75rem;color:var(--espresso-muted);margin-top:3px;">${meta || item.product.origin}</div>
+                <div style="font-size:0.76rem;color:var(--espresso-soft);margin-top:3px;">Cant.: ${item.qty}</div>
+              </div>
+              <strong style="font-family:var(--font-display);font-size:0.98rem;">${store.formatPrice(item.lineFinal)}</strong>
+            </div>
+          `;
+        }).join('');
+
+        promoInput.value = totals.promoCode || '';
+        if (totals.promoCode) {
+          promoFeedback.style.color = 'var(--olive)';
+          promoFeedback.innerHTML = `Código <strong>${totals.promoCode}</strong> aplicado (−10%) · <button type="button" id="clear-promo-btn" style="background:none;border:0;text-decoration:underline;font-size:0.76rem;color:var(--espresso-muted);padding:0;">Quitar</button>`;
+          const clearBtn = document.getElementById('clear-promo-btn');
+          if (clearBtn) clearBtn.addEventListener('click', () => store.setPromo(''));
+        } else {
+          promoFeedback.textContent = '';
+        }
+
+        totalsEl.innerHTML = `
+          <div class="summary-line"><span>Subtotal</span><span>${store.formatPrice(totals.regularSubtotal)}</span></div>
+          ${totals.subSavings > 0 ? `<div class="summary-line discount"><span>Descuento suscripción (−15%)</span><span>−${store.formatPrice(totals.subSavings)}</span></div>` : ''}
+          ${totals.promoDiscount > 0 ? `<div class="summary-line discount"><span>Código ${totals.promoCode} (−10%)</span><span>−${store.formatPrice(totals.promoDiscount)}</span></div>` : ''}
+          <div class="summary-line"><span>Envío</span><span>${totals.shipping === 0 ? 'Gratis' : store.formatPrice(totals.shipping)}</span></div>
+          <div class="summary-line total"><span>Total a pagar</span><span>${store.formatPrice(totals.total)}</span></div>
+        `;
+
+        submitBtn.textContent = `Confirmar y pagar · ${store.formatPrice(totals.total)}`;
+      }
+
+      // Delivery selector
+      document.querySelectorAll('[data-delivery]').forEach(label => {
+        label.addEventListener('click', () => {
+          selectedDelivery = label.getAttribute('data-delivery');
+          document.querySelectorAll('[data-delivery]').forEach(l => l.classList.remove('selected'));
+          label.classList.add('selected');
+          renderSummary();
+        });
+      });
+
+      // Payment Gateway Tabs
+      document.querySelectorAll('[data-pay-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          selectedPayment = tab.getAttribute('data-pay-tab');
+          document.querySelectorAll('[data-pay-tab]').forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.payment-panel').forEach(p => p.classList.remove('active'));
+          document.getElementById(`panel-${selectedPayment}`).classList.add('active');
+        });
+      });
+
+      // Card Number & Expiry Formatting
+      const cNum = document.getElementById('c-number');
+      cNum.addEventListener('input', () => {
+        const digits = cNum.value.replace(/\D/g, '').slice(0, 16);
+        cNum.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+      });
+
+      const cExp = document.getElementById('c-exp');
+      cExp.addEventListener('input', () => {
+        const digits = cExp.value.replace(/\D/g, '').slice(0, 4);
+        cExp.value = digits.length > 2 ? digits.slice(0, 2) + '/' + digits.slice(2) : digits;
+      });
+
+      // Promo Code Form
+      document.getElementById('checkout-promo-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const res = store.setPromo(promoInput.value);
+        if (!res.ok) {
+          promoFeedback.style.color = 'var(--sienna)';
+          promoFeedback.textContent = res.message;
+        }
+      });
+
+      // Sample Order Loader
+      document.getElementById('load-sample-order').addEventListener('click', () => {
+        store.addItem({ id: 'colombia-huila', weight: '250g', grind: 'V60 / Filtro', purchaseType: 'sub', qty: 1, openDrawer: false });
+        store.addItem({ id: 'cafetera-v60', qty: 1, openDrawer: false });
+        renderSummary();
+      });
+
+      // Checkout Submission & Instant Receipt
+      document.getElementById('checkout-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const errEl = document.getElementById('checkout-error');
+        errEl.textContent = '';
+
+        const name = document.getElementById('f-name').value.trim();
+        const email = document.getElementById('f-email').value.trim();
+        const address = document.getElementById('f-address').value.trim();
+        const city = document.getElementById('f-city').value.trim();
+        const zip = document.getElementById('f-zip').value.trim();
+
+        if (!name || !email || !address || !city || !zip) {
+          errEl.textContent = 'Por favor completa todos los campos obligatorios de envío (*).';
+          return;
+        }
+        if (!email.includes('@')) {
+          errEl.textContent = 'Introduce un correo electrónico válido para recibir tu recibo.';
+          return;
+        }
+
+        const baseTotals = store.getTotals();
+        const finalTotals = store.getTotals(computeShipping(baseTotals.merchandiseTotal));
+        const orderId = 'BRV-' + Math.floor(100000 + Math.random() * 900000);
+        const nowStr = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+        const payNames = { card: 'Tarjeta de crédito / débito', paypal: 'PayPal Express', apple: 'Apple Pay' };
+        const delNames = {
+          standard: 'Envío Estándar (24–48 h)',
+          express: 'Envío Exprés 24 h',
+          pickup: 'Recogida en Tostaduría Brava'
+        };
+
+        receiptShown = true;
+        checkoutEl.style.display = 'none';
+        emptyEl.style.display = 'none';
+        receiptEl.style.display = 'block';
+
+        receiptEl.innerHTML = `
+          <div class="receipt-check" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <span class="eyebrow eyebrow-olive">Pedido confirmado · #${orderId}</span>
+          <h1 class="display-title" style="font-size:clamp(1.8rem,3.2vw,2.4rem);margin:8px 0 10px;">
+            ¡Gracias, ${name.split(' ')[0]}! Tu café entra en el próximo tueste.
+          </h1>
+          <p style="color:var(--espresso-soft);margin:0 0 26px;">
+            Hemos enviado la confirmación y el seguimiento del lote #118 a <strong>${email}</strong>.
+          </p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:18px;background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:24px;font-size:0.86rem;">
+            <div>
+              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--espresso-muted);">Fecha & Pedido</div>
+              <strong>${nowStr}</strong><br>#${orderId}
+            </div>
+            <div>
+              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--espresso-muted);">Entrega</div>
+              <strong>${delNames[selectedDelivery]}</strong><br>${address}, ${zip} ${city}
+            </div>
+            <div>
+              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--espresso-muted);">Método de pago</div>
+              <strong>${payNames[selectedPayment]}</strong><br>Pago verificado
+            </div>
+          </div>
+
+          <h3 style="font-family:var(--font-display);font-size:1.15rem;margin:0 0 12px;">Artículos del pedido</h3>
+          <div style="border-top:1px solid var(--border);margin-bottom:16px;">
+            ${finalTotals.lines.map(item => `
+              <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:0.9rem;">
+                <div>
+                  <strong>${item.qty} × ${item.product.name}</strong>
+                  <div style="font-size:0.78rem;color:var(--espresso-muted);">
+                    ${[item.weight, item.grind, item.purchaseType === 'sub' ? 'Suscripción −15%' : null].filter(Boolean).join(' · ') || item.product.origin}
+                  </div>
+                </div>
+                <strong>${store.formatPrice(item.lineFinal)}</strong>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="summary-lines" style="border-top:0;padding-top:0;">
+            <div class="summary-line"><span>Subtotal</span><span>${store.formatPrice(finalTotals.regularSubtotal)}</span></div>
+            ${finalTotals.subSavings > 0 ? `<div class="summary-line discount"><span>Ahorro suscripción (−15%)</span><span>−${store.formatPrice(finalTotals.subSavings)}</span></div>` : ''}
+            ${finalTotals.promoDiscount > 0 ? `<div class="summary-line discount"><span>Promo ${finalTotals.promoCode} (−10%)</span><span>−${store.formatPrice(finalTotals.promoDiscount)}</span></div>` : ''}
+            <div class="summary-line"><span>Envío</span><span>${finalTotals.shipping === 0 ? 'Gratis' : store.formatPrice(finalTotals.shipping)}</span></div>
+            <div class="summary-line total"><span>Total pagado</span><span>${store.formatPrice(finalTotals.total)}</span></div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
+            <button type="button" class="btn btn-outline" onclick="window.print()">Imprimir recibo</button>
+            <a href="tienda.html" class="btn btn-primary">Volver a la tienda</a>
+          </div>
+        `;
+
+        store.clearCart();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('brava:cart-updated', renderSummary);
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos — Cimenta Arquitectura &amp; Construcción</title>
+  <meta name="description" content="Portafolio de obras residenciales, comerciales y remodelaciones integrales ejecutadas por Cimenta Arquitectura &amp; Construcción.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Corporate Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Cimenta Arquitectura &amp; Construcción — Inicio">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" stroke="#161615" stroke-width="1.5"/>
+          <path d="M1 16H31M16 1V31" stroke="#161615" stroke-width="1" stroke-opacity="0.28"/>
+          <path d="M9 23V9H23" stroke="#161615" stroke-width="2.4"/>
+          <rect x="17" y="17" width="6" height="6" fill="#9a4a2c"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Cimenta</span>
+          <span class="brand-sub">Arquitectura &amp; Construcción</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="proyectos.html" class="nav-link" aria-current="page">Proyectos</a>
+        <a href="servicios.html" class="nav-link">Servicios</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
+      </nav>
+
+      <a href="contacto.html" class="btn btn-primary header-cta">Agendar reunión</a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú de navegación">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+    <div class="mobile-nav-list">
+      <a href="index.html" class="mobile-nav-link">Inicio <span>01</span></a>
+      <a href="proyectos.html" class="mobile-nav-link" aria-current="page">Proyectos <span>02</span></a>
+      <a href="servicios.html" class="mobile-nav-link">Servicios <span>03</span></a>
+      <a href="contacto.html" class="mobile-nav-link">Contacto <span>04</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container page-header-grid">
+        <div class="page-header-meta">
+          <span class="eyebrow">Archivo de obra · 2023—2025</span>
+          <h1 class="display-lg">Proyectos construidos y dossiers técnicos</h1>
+        </div>
+        <p class="lead">
+          Selección de obras residenciales, remodelaciones estructurales y espacios comerciales ejecutados bajo dirección integral. Seleccione cualquier proyecto para consultar su ficha técnica completa.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filterable Portfolio -->
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="region" aria-label="Filtros de proyectos">
+          <div class="filter-group" id="filterGroup">
+            <button type="button" class="filter-btn" data-filter="Todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-filter="Vivienda" aria-pressed="false">Vivienda</button>
+            <button type="button" class="filter-btn" data-filter="Remodelación" aria-pressed="false">Remodelación</button>
+            <button type="button" class="filter-btn" data-filter="Comercial" aria-pressed="false">Comercial</button>
+          </div>
+          <div class="filter-count" id="filterCount" aria-live="polite">Mostrando 6 de 6 obras</div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Editorial CTA -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div class="cta-band-copy">
+          <span class="eyebrow">Siguiente paso</span>
+          <h2 class="display-md">¿Planea una obra similar?</h2>
+          <p>Estime un rango orientativo de inversión y plazo según tipología y metros cuadrados, o converse con nuestro equipo técnico.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="servicios.html#estimador" class="btn btn-rust">Estimar presupuesto</a>
+          <a href="contacto.html" class="btn btn-outline-light">Solicitar reunión</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Dossier Modal -->
+  <div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" aria-hidden="true">
+    <div class="modal-panel" role="document">
+      <div class="modal-topbar">
+        <span class="modal-code" id="dossierCode">DOSSIER TÉCNICO · CIM-01</span>
+        <button type="button" class="modal-close" id="dossierClose" aria-label="Cerrar dossier de proyecto">×</button>
+      </div>
+      <div class="modal-content">
+        <div>
+          <div class="modal-visual" id="dossierVisual"></div>
+          <div class="dossier-table" id="dossierTable" style="margin-top: 1.25rem;"></div>
+        </div>
+        <div class="modal-details">
+          <div>
+            <span class="eyebrow" id="dossierCategory">Remodelación</span>
+            <h2 class="display-md" id="dossierTitle" style="margin-top: 0.65rem;">Título del proyecto</h2>
+          </div>
+          <p class="lead" id="dossierSummary" style="font-size: 0.96rem;"></p>
+          <div>
+            <h3 class="footer-heading" style="margin-bottom: 0.6rem;">Alcances ejecutados</h3>
+            <ul class="dossier-list" id="dossierScope"></ul>
+          </div>
+          <div style="margin-top: auto; padding-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="contacto.html" id="dossierCta" class="btn btn-primary">Consultar proyecto similar</a>
+            <button type="button" class="btn btn-outline" id="dossierCloseBtn">Volver al archivo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="brand-name">Cimenta</span>
+          <p class="info-sub" style="max-width: 30ch;">Estudio de arquitectura y constructora especializada en obra residencial, comercial y remodelación integral.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Navegación</h3>
+          <a href="index.html" class="footer-link">Inicio</a>
+          <a href="proyectos.html" class="footer-link">Proyectos</a>
+          <a href="servicios.html" class="footer-link">Servicios</a>
+          <a href="contacto.html" class="footer-link">Contacto</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Oficina Bogotá</h3>
+          <span class="footer-link">Calle 79B # 7-42, Of. 402</span>
+          <span class="footer-link">+57 (601) 482 1930</span>
+          <a href="mailto:proyectos@cimenta-arq.co" class="footer-link">proyectos@cimenta-arq.co</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Horario técnico</h3>
+          <span class="footer-link">Lunes a Viernes</span>
+          <span class="footer-link">08:30 — 18:00 COT</span>
+          <span class="footer-link">Visitas a obra con cita</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Cimenta Arquitectura &amp; Construcción S.A.S.</span>
+        <span>Demo de portafolio por Leswi Aponte</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Portfolio Return Pill -->
+  <a href="/proyectos/" class="portfolio-back-pill" aria-label="Volver al portafolio de Leswi Aponte">
+    ← Volver al portafolio
+  </a>
+
+  <script>
+    (function () {
+      // Mobile nav
+      const toggle = document.getElementById('navToggle');
+      const mobileNav = document.getElementById('mobileNav');
+      if (toggle && mobileNav) {
+        toggle.addEventListener('click', function () {
+          const isOpen = mobileNav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      const PROJECTS = [
+        {
+          id: 'loft-galeria-74',
+          code: 'CIM-2025-01',
+          title: 'Loft Galería 74',
+          category: 'Remodelación',
+          area: '245 m²',
+          location: 'Chapinero Alto, Bogotá',
+          shortLocation: 'Chapinero',
+          year: '2025',
+          duration: '7 meses',
+          structure: 'Pórticos de hormigón visto + entrepiso metálico',
+          materials: 'Concreto formaleteado, roble laminado, acero negro',
+          excerpt: 'Recuperación de nave industrial para vivienda-estudio con entrepiso metálico y carpintería de piso a techo.',
+          summary: 'Intervención integral sobre una antigua bodega editorial de 1978. Se liberó la planta para crear una doble altura bañada en luz norte, integrando una escalera estructural en acero y un núcleo de servicio revestido en hormigón visto.',
+          scope: [
+            'Reforzamiento sísmico y demolición controlada de tabiquería previa',
+            'Fabricación e izaje de entrepiso metálico y escalera de zanca única',
+            'Carpintería termoacústica de gran formato y climatización oculta',
+            'Dirección de obra llave en mano y mobiliario fijo en roble'
+          ],
+          visualHtml: '<img src="./images/hero-loft.jpg" alt="Loft Galería 74 — Doble altura en hormigón visto y madera" loading="lazy">'
+        },
+        {
+          id: 'casa-patio-piedra',
+          code: 'CIM-2024-04',
+          title: 'Casa Patio Piedra',
+          category: 'Vivienda',
+          area: '380 m²',
+          location: 'La Calera, Cundinamarca',
+          shortLocation: 'La Calera',
+          year: '2024',
+          duration: '14 meses',
+          structure: 'Muros portantes en concreto y losa postensada',
+          materials: 'Piedra muñeca, hormigón ocre, vidrio bajo emisivo',
+          excerpt: 'Vivienda de dos volúmenes articulados por un patio mineral, muros en piedra muñeca y losa en voladizo.',
+          summary: 'Implantada en una ladera con vista a los cerros orientales, la vivienda se organiza alrededor de un patio protegido del viento que resuelve la iluminación natural y el confort térmico pasivo durante todo el año.',
+          scope: [
+            'Diseño arquitectónico completo y coordinación BIM de ingenierías',
+            'Cimentación profunda en pilotes y contención de talud natural',
+            'Construcción llave en mano con sistema de calefacción radiante',
+            'Paisajismo nativo y recolección de aguas lluvias'
+          ],
+          visualHtml: '<svg viewBox="0 0 640 480" fill="none" aria-label="Alzado arquitectónico de Casa Patio Piedra"><rect width="640" height="480" fill="#e8e6e0"/><path d="M0 365H640" stroke="#161615" stroke-width="1.2"/><path d="M60 365V220H290V365" fill="#d8d4ca" stroke="#161615" stroke-width="1.5"/><path d="M290 365V155H565V365" fill="#faf9f6" stroke="#161615" stroke-width="1.5"/><rect x="275" y="142" width="305" height="14" fill="#161615"/><rect x="45" y="208" width="255" height="12" fill="#161615"/><rect x="320" y="185" width="95" height="180" fill="#2c2b29" stroke="#161615" stroke-width="1.2"/><rect x="435" y="185" width="95" height="180" fill="#2c2b29" stroke="#161615" stroke-width="1.2"/><path d="M367 185V365M482 185V365M320 275H415M435 275H530" stroke="#e8e6e0" stroke-width="1"/><rect x="95" y="255" width="160" height="110" fill="#9a4a2c" fill-opacity="0.18" stroke="#161615" stroke-width="1.2"/><path d="M135 255V365M175 255V365M215 255V365" stroke="#161615" stroke-width="1"/><line x1="60" y1="95" x2="565" y2="95" stroke="#9a4a2c" stroke-width="1" stroke-dasharray="4 4"/><text x="60" y="84" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.5">ALZADO SUR · ESC 1:100 · +6.40M</text><text x="485" y="420" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.2">CIMENTA / DWG-02</text></svg>'
+        },
+        {
+          id: 'showroom-taller-nueve',
+          code: 'CIM-2025-03',
+          title: 'Showroom Taller Nueve',
+          category: 'Comercial',
+          area: '520 m²',
+          location: 'El Poblado, Medellín',
+          shortLocation: 'El Poblado',
+          year: '2025',
+          duration: '9 meses',
+          structure: 'Estructura mixta acero-concreto en luz libre de 12 m',
+          materials: 'Concreto pulido, acero corten, cielo acústico mineral',
+          excerpt: 'Galería de mobiliario e iluminación con circulación perimetral en concreto pulido y escalera escultórica en acero corten.',
+          summary: 'Espacio comercial diseñado como un contenedor neutro de gran escala que cede el protagonismo a las piezas exhibidas. La iluminación técnica lineal y la acústica controlada permiten alternar exhibición y eventos privados.',
+          scope: [
+            'Proyecto arquitectónico, diseño lumínico y señalética integrada',
+            'Adecuación comercial con redes eléctricas e incendio certificadas',
+            'Escalera escultórica en placa de acero corten doblada en taller',
+            'Gerencia de obra con entrega 10 días antes de apertura comercial'
+          ],
+          visualHtml: '<svg viewBox="0 0 640 480" fill="none" aria-label="Sección longitudinal de Showroom Taller Nueve"><rect width="640" height="480" fill="#e8e6e0"/><rect x="75" y="110" width="490" height="270" fill="#faf9f6" stroke="#161615" stroke-width="1.6"/><path d="M75 245H395" stroke="#161615" stroke-width="8"/><path d="M180 110V380M310 110V380M440 110V380" stroke="#161615" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.45"/><polygon points="395,245 480,380 462,380 382,253" fill="#9a4a2c"/><rect x="95" y="135" width="75" height="90" fill="#161615" fill-opacity="0.1" stroke="#161615" stroke-width="1"/><rect x="205" y="135" width="90" height="90" fill="#161615" fill-opacity="0.1" stroke="#161615" stroke-width="1"/><rect x="110" y="280" width="170" height="100" fill="#2c2b29"/><line x1="0" y1="380" x2="640" y2="380" stroke="#161615" stroke-width="1.4"/><text x="75" y="88" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.5">CORTE A-A′ · DOBLE ALTURA EXPOSITIVA · +7.80M</text><text x="468" y="420" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.2">CIMENTA / DWG-03</text></svg>'
+        },
+        {
+          id: 'residencia-mirador-norte',
+          code: 'CIM-2023-08',
+          title: 'Residencia Mirador Norte',
+          category: 'Vivienda',
+          area: '460 m²',
+          location: 'Chía, Cundinamarca',
+          shortLocation: 'Chía',
+          year: '2023',
+          duration: '16 meses',
+          structure: 'Voladizo de 5.2 m en concreto reforzado',
+          materials: 'Hormigón gris visto, cedro natural, basalto flameado',
+          excerpt: 'Residencia unifamiliar en dos niveles con voladizo panorámico sobre la sabana y fachada de celosías móviles.',
+          summary: 'El programa social se proyecta hacia el horizonte en planta alta mediante un voladizo estructural que cubre la terraza inferior. Celosías verticales en madera controlan la incidencia solar vespertina.',
+          scope: [
+            'Estudio geotécnico, diseño arquitectónico y licenciamiento',
+            'Obra estructural en concreto arquitectónico de junta controlada',
+            'Automatización de iluminación, persianas y seguridad perimetral',
+            'Entrega llave en mano con garantía postventa de 24 meses'
+          ],
+          visualHtml: '<svg viewBox="0 0 640 480" fill="none" aria-label="Volumetría en voladizo de Residencia Mirador Norte"><rect width="640" height="480" fill="#e8e6e0"/><path d="M0 375H640" stroke="#161615" stroke-width="1.2"/><rect x="190" y="255" width="330" height="120" fill="#d8d4ca" stroke="#161615" stroke-width="1.5"/><rect x="75" y="135" width="465" height="120" fill="#faf9f6" stroke="#161615" stroke-width="1.6"/><rect x="95" y="158" width="215" height="76" fill="#2c2b29"/><path d="M335 158V234M352 158V234M369 158V234M386 158V234M403 158V234M420 158V234M437 158V234M454 158V234M471 158V234M488 158V234" stroke="#9a4a2c" stroke-width="2"/><rect x="225" y="280" width="145" height="95" fill="#161615" fill-opacity="0.14" stroke="#161615" stroke-width="1.2"/><path d="M75 255V290M75 272H190" stroke="#9a4a2c" stroke-width="1" stroke-dasharray="3 3"/><text x="75" y="108" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.5">FACHADA PONIENTE · VOLADIZO 5.20M</text><text x="468" y="422" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.2">CIMENTA / DWG-04</text></svg>'
+        },
+        {
+          id: 'reforma-edificio-pradera',
+          code: 'CIM-2024-09',
+          title: 'Reforma Edificio Pradera',
+          category: 'Remodelación',
+          area: '310 m²',
+          location: 'Usaquén, Bogotá',
+          shortLocation: 'Usaquén',
+          year: '2024',
+          duration: '6 meses',
+          structure: 'Actualización estructural y núcleo de circulaciones',
+          materials: 'Terrazo vaciado in situ, ladrillo a la vista, bronce cepillado',
+          excerpt: 'Actualización integral de penthouse dúplex con renovación total de redes, cocina arquitectónica y terraza cubierta.',
+          summary: 'Transformación de un apartamento compartimentado de los años noventa en una planta fluida de gran amplitud. Se unificaron los pavimentos en terrazo artesanal y se renovó el 100% de las instalaciones hidráulicas y eléctricas.',
+          scope: [
+            'Levantamiento láser 3D y rediseño interior de ambas plantas',
+            'Sustitución integral de redes MEP, voz/datos y automatización',
+            'Pisos en terrazo continuo vaciado y pulido en obra',
+            'Carpintería arquitectónica de cocina, biblioteca y vestieres'
+          ],
+          visualHtml: '<svg viewBox="0 0 640 480" fill="none" aria-label="Planta arquitectónica de Reforma Edificio Pradera"><rect width="640" height="480" fill="#e8e6e0"/><rect x="90" y="95" width="460" height="290" fill="#faf9f6" stroke="#161615" stroke-width="2"/><line x1="265" y1="95" x2="265" y2="270" stroke="#161615" stroke-width="1.6"/><line x1="90" y1="270" x2="385" y2="270" stroke="#161615" stroke-width="1.6"/><line x1="415" y1="95" x2="415" y2="385" stroke="#161615" stroke-width="1.6"/><rect x="115" y="120" width="125" height="65" fill="#9a4a2c" fill-opacity="0.16" stroke="#9a4a2c" stroke-width="1.2"/><rect x="295" y="135" width="90" height="100" fill="#e8e6e0" stroke="#161615" stroke-width="1"/><path d="M415 210H550M415 230H550M415 250H550M415 270H550M415 290H550" stroke="#161615" stroke-width="1"/><circle cx="178" cy="328" r="24" stroke="#161615" stroke-width="1.2"/><text x="90" y="76" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.5">PLANTA ARQUITECTÓNICA · NIVEL 01 · ESC 1:75</text><text x="468" y="422" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.2">CIMENTA / DWG-05</text></svg>'
+        },
+        {
+          id: 'oficinas-atrio-sur',
+          code: 'CIM-2023-11',
+          title: 'Oficinas Atrio Sur',
+          category: 'Comercial',
+          area: '690 m²',
+          location: 'Zona G, Bogotá',
+          shortLocation: 'Zona G',
+          year: '2023',
+          duration: '11 meses',
+          structure: 'Piso técnico elevado y divisiones acústicas modulares',
+          materials: 'Vidrio laminado acústico, madera de fresno, acero grafito',
+          excerpt: 'Sede corporativa para firma financiera con salas de directorio insonorizadas, atrio colaborativo y acústica certificada.',
+          summary: 'Diseño y ejecución de sede corporativa pensada para trabajo híbrido de alta concentración. El perímetro vidriado captura la luz natural para estaciones abiertas mientras el núcleo central aloja salas de junta con aislamiento de 48 dB.',
+          scope: [
+            'Workspace strategy, diseño interior corporativo y acústica',
+            'Obra civil, piso técnico elevado y red de datos categoría 6A',
+            'Salas de directorio con integración audiovisual oculta',
+            'Gerencia de obra sin interrumpir pisos vecinos en operación'
+          ],
+          visualHtml: '<svg viewBox="0 0 640 480" fill="none" aria-label="Modulación de fachada y oficinas Atrio Sur"><rect width="640" height="480" fill="#e8e6e0"/><rect x="75" y="100" width="490" height="280" fill="#2c2b29" stroke="#161615" stroke-width="1.8"/><path d="M157 100V380M239 100V380M321 100V380M403 100V380M485 100V380" stroke="#e8e6e0" stroke-width="1.2" stroke-opacity="0.55"/><path d="M75 193H565M75 286H565" stroke="#e8e6e0" stroke-width="2"/><rect x="239" y="193" width="164" height="93" fill="#9a4a2c" fill-opacity="0.72"/><rect x="75" y="100" width="82" height="93" fill="#faf9f6" fill-opacity="0.16"/><rect x="485" y="286" width="80" height="94" fill="#faf9f6" fill-opacity="0.16"/><text x="75" y="80" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.5">MODULACIÓN INTERIOR · REJILLA 1.50M · 48 dB</text><text x="468" y="422" fill="#706e68" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.2">CIMENTA / DWG-06</text></svg>'
+        }
+      ];
+
+      const grid = document.getElementById('projectsGrid');
+      const filterGroup = document.getElementById('filterGroup');
+      const filterCount = document.getElementById('filterCount');
+      const modal = document.getElementById('dossierModal');
+      const modalClose = document.getElementById('dossierClose');
+      const modalCloseBtn = document.getElementById('dossierCloseBtn');
+
+      let activeFilter = 'Todos';
+      let lastFocused = null;
+
+      function renderCards(filter) {
+        const list = filter === 'Todos'
+          ? PROJECTS
+          : PROJECTS.filter(function (p) { return p.category === filter; });
+
+        filterCount.textContent = 'Mostrando ' + list.length + ' de ' + PROJECTS.length + ' obras';
+
+        grid.innerHTML = list.map(function (project) {
+          return (
+            '<button type="button" class="project-card project-card--interactive" data-project-id="' + project.id + '" aria-label="Abrir dossier técnico de ' + project.title + '">' +
+              '<div class="project-visual">' +
+                project.visualHtml +
+                '<span class="project-tag">' + project.category + '</span>' +
+              '</div>' +
+              '<div class="project-body">' +
+                '<div class="project-title-row">' +
+                  '<h2 class="project-title">' + project.title + '</h2>' +
+                  '<span class="project-year">' + project.year + '</span>' +
+                '</div>' +
+                '<p class="project-excerpt">' + project.excerpt + '</p>' +
+                '<div class="project-specs">' +
+                  '<div class="spec-item"><span class="spec-key">Área</span><span class="spec-val">' + project.area + '</span></div>' +
+                  '<div class="spec-item"><span class="spec-key">Ubicación</span><span class="spec-val">' + project.shortLocation + '</span></div>' +
+                  '<div class="spec-item"><span class="spec-key">Duración</span><span class="spec-val">' + project.duration + '</span></div>' +
+                '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function openDossier(projectId) {
+        const project = PROJECTS.find(function (p) { return p.id === projectId; });
+        if (!project) return;
+
+        lastFocused = document.activeElement;
+        document.getElementById('dossierCode').textContent = 'DOSSIER TÉCNICO · ' + project.code;
+        document.getElementById('dossierCategory').textContent = project.category + ' · ' + project.year;
+        document.getElementById('dossierTitle').textContent = project.title;
+        document.getElementById('dossierSummary').textContent = project.summary;
+        document.getElementById('dossierVisual').innerHTML = project.visualHtml;
+
+        document.getElementById('dossierTable').innerHTML =
+          '<div class="dossier-cell"><span class="spec-key">Superficie</span><div class="spec-val">' + project.area + '</div></div>' +
+          '<div class="dossier-cell"><span class="spec-key">Duración</span><div class="spec-val">' + project.duration + '</div></div>' +
+          '<div class="dossier-cell"><span class="spec-key">Ubicación</span><div class="spec-val">' + project.location + '</div></div>' +
+          '<div class="dossier-cell"><span class="spec-key">Año entrega</span><div class="spec-val">' + project.year + '</div></div>' +
+          '<div class="dossier-cell"><span class="spec-key">Sistema estructural</span><div class="spec-val">' + project.structure + '</div></div>' +
+          '<div class="dossier-cell"><span class="spec-key">Materialidad</span><div class="spec-val">' + project.materials + '</div></div>';
+
+        document.getElementById('dossierScope').innerHTML = project.scope.map(function (item) {
+          return '<li>' + item + '</li>';
+        }).join('');
+
+        document.getElementById('dossierCta').href = 'contacto.html?referencia=' + encodeURIComponent(project.title);
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalClose.focus();
+      }
+
+      function closeDossier() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      filterGroup.addEventListener('click', function (e) {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        activeFilter = btn.getAttribute('data-filter');
+        filterGroup.querySelectorAll('.filter-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        renderCards(activeFilter);
+      });
+
+      grid.addEventListener('click', function (e) {
+        const card = e.target.closest('[data-project-id]');
+        if (!card) return;
+        openDossier(card.getAttribute('data-project-id'));
+      });
+
+      modalClose.addEventListener('click', closeDossier);
+      modalCloseBtn.addEventListener('click', closeDossier);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeDossier();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeDossier();
+        }
+      });
+
+      renderCards(activeFilter);
+
+      // Deep-link support from index.html (?obra=...)
+      const params = new URLSearchParams(window.location.search);
+      const requestedProject = params.get('obra');
+      if (requestedProject) {
+        openDossier(requestedProject);
+      }
+    })();
+  </script>
+</body>
+</html>

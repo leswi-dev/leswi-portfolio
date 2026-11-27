@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro Médico Vitalia — Medicina Privada y Diagnóstico Integral</title>
+  <meta name="description" content="Centro Médico Vitalia ofrece atención médica privada de alta confianza en 8 especialidades, diagnóstico por imagen y urgencias 24 horas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__group">
+        <span class="utility-item">
+          <span class="utility-dot" aria-hidden="true"></span>
+          Urgencias 24h: <strong class="tabular">+34 910 842 100</strong>
+        </span>
+        <span class="utility-item">Av. del Parque 240, Distrito Norte</span>
+      </div>
+      <div class="utility-bar__group">
+        <span class="utility-item">Consultas: Lun – Sáb · <span class="tabular">07:30 – 21:00</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Corporate Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="Centro Médico Vitalia — Inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v16M4 12h16"/>
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.35"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Vitalia</span>
+          <span class="brand__sub">Centro Médico</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="main-nav__link" aria-current="page">Inicio</a>
+        <a href="especialidades.html" class="main-nav__link">Especialidades</a>
+        <a href="equipo.html" class="main-nav__link">Equipo Médico</a>
+        <a href="citas.html" class="main-nav__link">Citas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="citas.html" class="btn btn-primary btn-sm">Agendar cita</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav class="mobile-drawer__nav" aria-label="Navegación móvil">
+        <a href="index.html" class="mobile-drawer__link" aria-current="page">Inicio</a>
+        <a href="especialidades.html" class="mobile-drawer__link">Especialidades</a>
+        <a href="equipo.html" class="mobile-drawer__link">Equipo Médico</a>
+        <a href="citas.html" class="mobile-drawer__link">Citas</a>
+      </nav>
+      <a href="citas.html" class="btn btn-primary" style="width: 100%;">Agendar cita online</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcoming Architectural Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow">Atención médica privada · Madrid Norte</span>
+          <h1 class="display-title">Medicina rigurosa en un entorno pensado para tu tranquilidad.</h1>
+          <p class="lead">
+            En Centro Médico Vitalia reunimos consultas externas, laboratorio propio y diagnóstico por imagen bajo un mismo techo, con tiempos de espera reducidos y un seguimiento cercano por especialistas titulados.
+          </p>
+          <div class="hero__actions">
+            <a href="citas.html" class="btn btn-primary">
+              Agendar cita médica
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="especialidades.html" class="btn btn-secondary">Explorar especialidades</a>
+          </div>
+
+          <div class="hero__metrics">
+            <div>
+              <div class="hero-metric__num tabular">+18 años</div>
+              <div class="hero-metric__label">De práctica clínica continua</div>
+            </div>
+            <div>
+              <div class="hero-metric__num tabular">8 unidades</div>
+              <div class="hero-metric__label">Especialidades y diagnóstico</div>
+            </div>
+            <div>
+              <div class="hero-metric__num tabular">&lt; 24 h</div>
+              <div class="hero-metric__label">Entrega de analíticas clínicas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__frame">
+            <img src="./images/hero-clinic.jpg" alt="Recepción luminosa y arquitectura serena del Centro Médico Vitalia" loading="eager">
+            <div class="hero__badge">
+              <div class="hero__badge-left">
+                <span class="status-pulse" aria-hidden="true"></span>
+                <div>
+                  <div class="hero__badge-title">Atención continua hoy</div>
+                  <div class="hero__badge-sub">Consultas hasta 21:00 · Urgencias 24h</div>
+                </div>
+              </div>
+              <span class="hero__badge-tag tabular">Espera: ~12 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick-Access Patient Bar -->
+    <section class="quick-bar-wrap" aria-label="Accesos rápidos para pacientes">
+      <div class="container">
+        <div class="quick-bar">
+          <a href="citas.html#ubicacion" class="quick-card">
+            <span class="quick-card__icon quick-card__icon--urgent" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </span>
+            <span class="quick-card__body">
+              <span class="quick-card__title">Urgencias 24 horas</span>
+              <span class="quick-card__desc">Atención inmediata para adultos y pediatría con triaje rápido y radiología en sala.</span>
+              <span class="quick-card__cta quick-card__cta--urgent tabular">Llamar: +34 910 842 100 →</span>
+            </span>
+          </a>
+
+          <button type="button" class="quick-card" id="openResultsModal">
+            <span class="quick-card__icon quick-card__icon--teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+            </span>
+            <span class="quick-card__body">
+              <span class="quick-card__title">Resultados Online</span>
+              <span class="quick-card__desc">Consulta y descarga informes de laboratorio e imagen diagnóstica con tu código de paciente.</span>
+              <span class="quick-card__cta">Consultar informe ahora →</span>
+            </span>
+          </button>
+
+          <a href="citas.html" class="quick-card">
+            <span class="quick-card__icon quick-card__icon--sage" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </span>
+            <span class="quick-card__body">
+              <span class="quick-card__title">Agendar Cita Online</span>
+              <span class="quick-card__desc">Elige especialidad, médico y horario disponible con confirmación inmediata en menos de dos minutos.</span>
+              <span class="quick-card__cta">Reservar horario →</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Medical Departments Overview -->
+    <section class="section section--alabaster">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <span class="eyebrow">Unidades Clínicas</span>
+            <h2 class="section-title">Especialidades coordinadas en torno a tu salud cotidiana</h2>
+            <p class="lead">
+              Cada unidad comparte historia clínica digital para evitar repetición de pruebas y ofrecer diagnósticos precisos desde la primera visita.
+            </p>
+          </div>
+          <a href="especialidades.html" class="btn btn-secondary">Ver las 8 especialidades</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="dept-card">
+            <div class="dept-card__top">
+              <span class="dept-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                  <circle cx="20" cy="10" r="2"/>
+                </svg>
+              </span>
+              <span class="pill-tag tabular">30 min</span>
+            </div>
+            <h3 class="dept-card__title">Medicina General</h3>
+            <p class="dept-card__desc">Prevención, chequeos anuales, control de patologías crónicas y derivación coordinada con especialistas.</p>
+            <div class="dept-card__footer">
+              <a href="especialidades.html" class="dept-card__link">Más detalles</a>
+              <a href="citas.html?especialidad=medicina-general" class="dept-card__link">Pedir cita →</a>
+            </div>
+          </article>
+
+          <article class="dept-card">
+            <div class="dept-card__top">
+              <span class="dept-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  <path d="M7 12h2l1.5-3 2 5 1.5-2H17"/>
+                </svg>
+              </span>
+              <span class="pill-tag tabular">45 min</span>
+            </div>
+            <h3 class="dept-card__title">Cardiología</h3>
+            <p class="dept-card__desc">Electrocardiograma, ecocardiografía Doppler, control de hipertensión y valoración cardiológica deportiva.</p>
+            <div class="dept-card__footer">
+              <a href="especialidades.html" class="dept-card__link">Más detalles</a>
+              <a href="citas.html?especialidad=cardiologia" class="dept-card__link">Pedir cita →</a>
+            </div>
+          </article>
+
+          <article class="dept-card">
+            <div class="dept-card__top">
+              <span class="dept-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M6 20v-2a6 6 0 0 1 12 0v2"/>
+                </svg>
+              </span>
+              <span class="pill-tag tabular">35 min</span>
+            </div>
+            <h3 class="dept-card__title">Pediatría</h3>
+            <p class="dept-card__desc">Seguimiento del desarrollo infantil, calendario vacunal, consultas sin espera y atención pediátrica familiar.</p>
+            <div class="dept-card__footer">
+              <a href="especialidades.html" class="dept-card__link">Más detalles</a>
+              <a href="citas.html?especialidad=pediatria" class="dept-card__link">Pedir cita →</a>
+            </div>
+          </article>
+
+          <article class="dept-card">
+            <div class="dept-card__top">
+              <span class="dept-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M8 12a4 4 0 0 1 8 0"/>
+                  <circle cx="12" cy="12" r="1.2"/>
+                </svg>
+              </span>
+              <span class="pill-tag tabular">30 min</span>
+            </div>
+            <h3 class="dept-card__title">Dermatología</h3>
+            <p class="dept-card__desc">Dermatoscopia digital, revisión de lunares, tratamiento de dermatitis, acné y dermatología clínica avanzada.</p>
+            <div class="dept-card__footer">
+              <a href="especialidades.html" class="dept-card__link">Más detalles</a>
+              <a href="citas.html?especialidad=dermatologia" class="dept-card__link">Pedir cita →</a>
+            </div>
+          </article>
+
+          <article class="dept-card">
+            <div class="dept-card__top">
+              <span class="dept-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="9" r="5"/>
+                  <path d="M12 14v7"/>
+                  <path d="M9 18h6"/>
+                </svg>
+              </span>
+              <span class="pill-tag tabular">40 min</span>
+            </div>
+            <h3 class="dept-card__title">Ginecología</h3>
+            <p class="dept-card__desc">Revisiones anuales, ecografía ginecológica y obstétrica, seguimiento de embarazo y salud hormonal.</p>
+            <div class="dept-card__footer">
+              <a href="especialidades.html" class="dept-card__link">Más detalles</a>
+              <a href="citas.html?especialidad=ginecologia" class="dept-card__link">Pedir cita →</a>
+            </div>
+          </article>
+
+          <article class="dept-card">
+            <div class="dept-card__top">
+              <span class="dept-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M7 12h10"/>
+                  <path d="M12 7v10"/>
+                </svg>
+              </span>
+              <span class="pill-tag tabular">25–45 min</span>
+            </div>
+            <h3 class="dept-card__title">Diagnóstico por Imagen</h3>
+            <p class="dept-card__desc">Ecografía de alta resolución, radiología digital de baja dosis y densitometría ósea con informe en el día.</p>
+            <div class="dept-card__footer">
+              <a href="especialidades.html" class="dept-card__link">Más detalles</a>
+              <a href="citas.html?especialidad=diagnostico-imagen" class="dept-card__link">Pedir cita →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model of Care -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <span class="eyebrow">Nuestro Modelo Asistencial</span>
+            <h2 class="section-title">Cuidado clínico diseñado sin prisas ni fricciones</h2>
+          </div>
+          <a href="equipo.html" class="btn btn-secondary">Conocer al equipo médico</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="pillar-card">
+            <div class="pillar-card__num">01</div>
+            <h3 class="pillar-card__title">Consultas con tiempo real</h3>
+            <p class="pillar-card__text">Cada cita dura entre 30 y 45 minutos para escuchar tu historial completo, resolver dudas y explicarte cada paso del tratamiento con claridad.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-card__num">02</div>
+            <h3 class="pillar-card__title">Diagnóstico en la misma visita</h3>
+            <p class="pillar-card__text">Contamos con sala de extracciones, electrocardiografía y ecografía en planta para agilizar resultados sin desplazarte a otros centros.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-card__num">03</div>
+            <h3 class="pillar-card__title">Seguimiento digital continuo</h3>
+            <p class="pillar-card__text">Accede a tus analíticas, informes firmados y recordatorios de revisión desde cualquier dispositivo con cifrado médico certificado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insurance Partners Strip -->
+    <section class="section section--compact section--alabaster">
+      <div class="container">
+        <div class="insurers-box">
+          <div class="section-header" style="margin-bottom: 0;">
+            <div class="section-header__copy">
+              <span class="eyebrow">Aseguradoras y Pacientes Privados</span>
+              <h2 class="section-title" style="font-size: clamp(1.55rem, 2.5vw, 2.1rem);">Trabajamos con las principales compañías de salud</h2>
+            </div>
+            <p class="lead" style="font-size: 0.92rem; max-width: 360px; margin: 0;">
+              También atendemos consultas particulares con tarifas transparentes y reembolso facilitado.
+            </p>
+          </div>
+
+          <div class="insurers-grid" aria-label="Aseguradoras concertadas">
+            <div class="insurer-pill">Sanitas</div>
+            <div class="insurer-pill">Adeslas</div>
+            <div class="insurer-pill">Mapfre Salud</div>
+            <div class="insurer-pill">AXA Médica</div>
+            <div class="insurer-pill">DKV Seguros</div>
+            <div class="insurer-pill">Cigna Salud</div>
+            <div class="insurer-pill">Allianz Care</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Band -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 class="cta-band__title">¿Necesitas una valoración médica esta semana?</h2>
+            <p class="cta-band__text">Reserva tu consulta presencial o por videoconsulta en menos de dos minutos y recibe tu código de confirmación al instante.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a href="citas.html" class="btn btn-white">Agendar cita ahora</a>
+            <a href="equipo.html" class="btn btn-outline-light">Ver especialistas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand__name">Centro Médico Vitalia</div>
+          <p class="footer-text">
+            Centro médico privado multidisciplinar autorizado por la Consejería de Sanidad (Reg. CS-28419). Medicina rigurosa, diagnóstico integrado y atención humana.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Navegación</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="especialidades.html">Especialidades</a></li>
+            <li><a href="equipo.html">Equipo Médico</a></li>
+            <li><a href="citas.html">Citas y Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Atención al Paciente</div>
+          <ul class="footer-links">
+            <li><a href="citas.html">Pedir cita online</a></li>
+            <li><a href="especialidades.html">Cartera de servicios</a></li>
+            <li><a href="citas.html#ubicacion">Cómo llegar y parking</a></li>
+            <li class="tabular">Urgencias 24h: +34 910 842 100</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Ubicación y Horario</div>
+          <p class="footer-text">
+            Av. del Parque 240, 28016 Madrid<br>
+            Consultas: Lun – Sáb · 07:30 – 21:00<br>
+            Extracciones: Lun – Sáb · 07:30 – 11:30<br>
+            atencion@clinicavitalia.es
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Centro Médico Vitalia. Todos los derechos reservados.</span>
+        <span>Demo de portafolio por Leswi Aponte</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Online Lab Results Modal -->
+  <div class="modal-backdrop" id="resultsModal" role="dialog" aria-modal="true" aria-labelledby="resultsModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeResultsModal" aria-label="Cerrar ventana">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <span class="eyebrow" style="margin-bottom: 8px;">Portal del Paciente</span>
+      <h2 id="resultsModalTitle" class="section-title" style="font-size: 1.75rem; margin-bottom: 8px;">Consulta de Resultados Online</h2>
+      <p class="lead" style="font-size: 0.9rem; margin-bottom: 18px;">
+        Introduce el código de volante entregado en recepción para previsualizar el estado de tu informe clínico.
+      </p>
+
+      <form id="resultsForm" novalidate>
+        <div class="form-field" style="margin-bottom: 14px;">
+          <label for="labCodeInput" class="form-label">Código de informe</label>
+          <input type="text" id="labCodeInput" class="form-input tabular" placeholder="Ej. VIT-4082" autocomplete="off">
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-primary btn-sm">Consultar estado</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="fillDemoCode">Usar código de ejemplo</button>
+        </div>
+      </form>
+
+      <div class="lab-preview" id="labPreview" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Floating Portfolio Return Pill -->
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
+    ← Volver al portafolio
+  </a>
+
+  <script>
+    (function () {
+      // Mobile navigation toggle
+      var toggle = document.getElementById('mobileToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = drawer.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Online Results Modal
+      var modal = document.getElementById('resultsModal');
+      var openBtn = document.getElementById('openResultsModal');
+      var closeBtn = document.getElementById('closeResultsModal');
+      var form = document.getElementById('resultsForm');
+      var input = document.getElementById('labCodeInput');
+      var demoBtn = document.getElementById('fillDemoCode');
+      var preview = document.getElementById('labPreview');
+
+      function openModal() {
+        modal.classList.add('is-open');
+        input.focus();
+      }
+      function closeModal() {
+        modal.classList.remove('is-open');
+      }
+
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+        });
+      }
+
+      if (demoBtn) {
+        demoBtn.addEventListener('click', function () {
+          input.value = 'VIT-4082';
+          form.dispatchEvent(new Event('submit', { cancelable: true }));
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var code = (input.value || '').trim().toUpperCase();
+          preview.classList.add('is-visible');
+
+          if (!code) {
+            preview.innerHTML = '<strong style="color: var(--accent-urgent);">Introduce un código válido.</strong><p style="margin: 6px 0 0; font-size: 0.85rem; color: var(--ink-secondary);">Puedes probar con el código de demostración <strong class="tabular">VIT-4082</strong>.</p>';
+            return;
+          }
+
+          if (code === 'VIT-4082') {
+            preview.innerHTML =
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
+                '<strong class="tabular" style="color:var(--teal-deep);">Informe VIT-4082</strong>' +
+                '<span class="pill-tag" style="background:var(--accent-ok-bg);color:var(--accent-ok);border-color:transparent;">Validado por laboratorio</span>' +
+              '</div>' +
+              '<p style="margin:0 0 8px;font-size:0.86rem;color:var(--ink-secondary);"><strong>Estudio:</strong> Perfil Bioquímico General y Hemograma Completo</p>' +
+              '<p style="margin:0 0 8px;font-size:0.86rem;color:var(--ink-secondary);"><strong>Facultativo:</strong> Dra. Elena Valdés Morales · Medicina General</p>' +
+              '<p style="margin:0;font-size:0.84rem;color:var(--ink-muted);">Todos los parámetros principales se encuentran dentro de rango de referencia. Disponible para revisión en tu próxima consulta.</p>';
+          } else {
+            preview.innerHTML =
+              '<strong style="color:var(--ink);">Código <span class="tabular">' + code.replace(/[<>&"]/g, '') + '</span> en proceso de validación</strong>' +
+              '<p style="margin:6px 0 0;font-size:0.85rem;color:var(--ink-secondary);">Si deseas ver un informe ya validado en esta demostración, introduce <strong class="tabular">VIT-4082</strong>.</p>';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

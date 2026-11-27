@@ -1,25 +1,64 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { projects } from '../../data/projects';
+import { projects, projectGroups } from '../../data/projects';
+
+const counts = Object.fromEntries(
+  projectGroups.map((g) => [g, g === 'Todos' ? projects.length : projects.filter((p) => p.group === g).length])
+);
 ---
 
 <SiteLayout
   title="Proyectos — Leswi Aponte"
-  description="Proyectos de desarrollo frontend, interfaces interactivas y soluciones WordPress de Leswi Aponte."
+  description="Plugins WordPress y demostraciones interactivas en vivo: landing pages, sitios corporativos y tiendas e-commerce desarrolladas por Leswi Aponte."
 >
   <section class="container page-hero">
-    <h1>Proyectos</h1>
+    <h1>Proyectos y demos</h1>
     <p>
-      Una selección de proyectos de desarrollo frontend, WordPress e interactividad. Los casos están preparados para completarse con información y evidencias verificables.
+      Plugins propios y 10 sitios web interactivos en vivo (landings, corporativas y e-commerce) diseñados para mostrar variedad visual, experiencia de usuario y capacidad técnica.
     </p>
+
+    <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría">
+      {projectGroups.map((group) => (
+        <button
+          type="button"
+          class:list={['filter-pill', { 'is-active': group === 'Todos' }]}
+          data-filter={group}
+          role="tab"
+          aria-selected={group === 'Todos' ? 'true' : 'false'}
+        >
+          <span>{group}</span>
+          <span class="filter-count">{counts[group]}</span>
+        </button>
+      ))}
+    </div>
   </section>
 
   <section class="container section">
-    <div class="project-grid">
+    <div class="project-grid" id="projectsGrid">
       {projects.map((project, index) => (
         <ProjectCard project={project} index={index} headingLevel="h2" />
       ))}
     </div>
   </section>
 </SiteLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-pill[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#projectsGrid .project-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filter || 'Todos';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      cards.forEach((card) => {
+        const show = selected === 'Todos' || card.dataset.group === selected;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de Producto — Brava Café & Accesorios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="announcement-bar">
+    Tostado bajo pedido · Envío estándar gratis desde $45 · Código <strong>CAFE10</strong> (-10%)
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Brava Café Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Brava Café</span>
+          <span class="brand-sub">Tostaduría & Equipo</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="tienda.html" class="nav-link active">Tienda</a>
+        <a href="tienda.html?mode=sub" class="nav-link">Suscripción</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" data-open-cart aria-label="Abrir carrito">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>Carrito</span>
+          <span class="cart-badge" data-cart-badge data-count="0">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil">
+    <a href="index.html" class="nav-link">Inicio</a>
+    <a href="tienda.html" class="nav-link active">Tienda</a>
+    <a href="tienda.html?mode=sub" class="nav-link">Suscripción (-15%)</a>
+    <a href="checkout.html" class="nav-link">Finalizar pedido</a>
+  </nav>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación" id="pdp-breadcrumb">
+      <a href="index.html">Inicio</a>
+      <span>/</span>
+      <a href="tienda.html">Tienda</a>
+      <span>/</span>
+      <span id="bc-current">Producto</span>
+    </nav>
+
+    <section class="pdp-grid" id="pdp-container"></section>
+
+    <section style="padding:36px 0 84px;border-top:1px solid var(--border);">
+      <div class="section-header" style="margin-bottom:28px;">
+        <div>
+          <span class="eyebrow">También te puede gustar</span>
+          <h2 style="font-size:1.75rem;">Completa tu ritual de café</h2>
+        </div>
+        <a href="tienda.html" class="btn btn-outline btn-sm">Ver toda la tienda →</a>
+      </div>
+      <div class="product-grid" id="related-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 Brava Café & Accesorios · Tostaduría de Especialidad</span>
+        <span>Demo de portafolio por Leswi Aponte</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
+    ← Volver al portafolio
+  </a>
+
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      const store = window.BravaStore;
+      if (!store) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const product = store.getProductById(params.get('id'));
+      const isCoffee = product.type === 'coffee';
+
+      document.title = `${product.name} — Brava Café & Accesorios`;
+      document.getElementById('bc-current').textContent = product.name;
+
+      const state = {
+        grind: 'Grano entero',
+        weight: '250g',
+        purchaseType: isCoffee && params.get('mode') === 'sub' ? 'sub' : 'once',
+        qty: 1
+      };
+
+      const container = document.getElementById('pdp-container');
+
+      function renderRoastMeter(level, label) {
+        const bars = [1, 2, 3, 4, 5].map(i => {
+          const filled = i <= level;
+          const accent = i === level;
+          return `<div class="roast-bar ${filled ? 'filled' : ''} ${accent ? 'accent' : ''}"></div>`;
+        }).join('');
+        return `
+          <div class="roast-meter-box">
+            <div class="roast-meter-head">
+              <strong style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--espresso-muted);">Nivel de tueste</strong>
+              <strong style="color:var(--espresso);">${label} (${level}/5)</strong>
+            </div>
+            <div class="roast-meter-bars" role="img" aria-label="Nivel de tueste ${level} de 5: ${label}">
+              ${bars}
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--espresso-muted);margin-top:6px;">
+              <span>Claro</span>
+              <span>Medio</span>
+              <span>Oscuro</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSpecsTable(specs) {
+        return `
+          <table class="specs-table" aria-label="Especificaciones técnicas">
+            <tbody>
+              ${specs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      function renderPDP() {
+        const pricing = store.getUnitPricing(product, state.weight, state.purchaseType);
+        const oncePricing = store.getUnitPricing(product, state.weight, 'once');
+        const subPricing = store.getUnitPricing(product, state.weight, 'sub');
+
+        container.innerHTML = `
+          <div class="pdp-gallery">
+            <div class="pdp-art-stage">${product.svg}</div>
+            <div class="pdp-highlights">
+              ${product.highlights.map(h => `
+                <div class="pdp-highlight">
+                  <span>${h.k}</span>
+                  <strong>${h.v}</strong>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pdp-info">
+            <span class="eyebrow">${product.category} · ${product.origin}</span>
+            <h1>${product.name}</h1>
+
+            <div class="pdp-price-row">
+              <span class="pdp-price" id="pdp-live-price">${store.formatPrice(pricing.final)}</span>
+              ${state.purchaseType === 'sub' ? `
+                <span class="price-old" style="font-size:1.1rem;">${store.formatPrice(pricing.base)}</span>
+                <span class="badge badge-olive">Ahorras 15%</span>
+              ` : ''}
+            </div>
+
+            <p class="pdp-desc">${product.longDesc}</p>
+
+            <div class="tasting-pills">
+              ${product.tastingNotes.map(n => `<span class="tasting-pill">${n}</span>`).join('')}
+            </div>
+
+            ${isCoffee ? renderRoastMeter(product.roastLevel, product.roastLabel) : renderSpecsTable(product.specs || [])}
+
+            ${isCoffee ? `
+              <!-- Grind Selector -->
+              <div class="option-group">
+                <div class="option-label">
+                  <span>Tipo de molienda</span>
+                  <span style="color:var(--espresso);text-transform:none;letter-spacing:0;">${state.grind}</span>
+                </div>
+                <div class="option-grid">
+                  ${store.GRIND_OPTIONS.map(g => `
+                    <button type="button" class="option-btn ${state.grind === g.key ? 'selected' : ''}" data-select-grind="${g.key}">
+                      <strong>${g.key}</strong>
+                      <small>${g.desc}</small>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Weight Selector -->
+              <div class="option-group">
+                <div class="option-label">
+                  <span>Formato / Peso</span>
+                </div>
+                <div class="option-grid option-grid-3">
+                  ${store.WEIGHT_OPTIONS.map(w => `
+                    <button type="button" class="option-btn ${state.weight === w.key ? 'selected' : ''}" data-select-weight="${w.key}">
+                      <strong>${w.label}</strong>
+                      <small>${w.sub}</small>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Purchase Type Selector -->
+              <div class="option-group">
+                <div class="option-label">
+                  <span>Modalidad de compra</span>
+                </div>
+                <div class="purchase-cards">
+                  <button type="button" class="purchase-card ${state.purchaseType === 'once' ? 'selected' : ''}" data-select-type="once">
+                    <span class="purchase-card-left">
+                      <span class="radio-dot"></span>
+                      <span>
+                        <strong style="display:block;font-size:0.94rem;">Compra única</strong>
+                        <small style="color:var(--espresso-muted);font-size:0.78rem;">Envío en 24–48h tras el próximo tueste</small>
+                      </span>
+                    </span>
+                    <strong style="font-family:var(--font-display);font-size:1.08rem;">${store.formatPrice(oncePricing.final)}</strong>
+                  </button>
+
+                  <button type="button" class="purchase-card ${state.purchaseType === 'sub' ? 'selected' : ''}" data-select-type="sub">
+                    <span class="purchase-card-left">
+                      <span class="radio-dot"></span>
+                      <span>
+                        <strong style="display:block;font-size:0.94rem;">Suscripción (−15%) <span class="badge badge-olive" style="margin-left:6px;">Recomendado</span></strong>
+                        <small style="color:var(--espresso-muted);font-size:0.78rem;">Entrega cada 2 o 4 semanas · Pausa o cancela cuando quieras</small>
+                      </span>
+                    </span>
+                    <strong style="font-family:var(--font-display);font-size:1.08rem;color:var(--olive);">${store.formatPrice(subPricing.final)}</strong>
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:22px;font-size:0.86rem;color:var(--espresso-soft);">
+                <strong style="color:var(--olive);">✓ Stock disponible en tostaduría</strong> · Despacho inmediato en 24h con 2 años de garantía oficial Brava.
+              </div>
+            `}
+
+            <!-- Quantity & CTAs -->
+            <div class="pdp-actions">
+              <div class="qty-picker" aria-label="Cantidad">
+                <button type="button" id="qty-dec" aria-label="Disminuir cantidad">−</button>
+                <span id="qty-val">${state.qty}</span>
+                <button type="button" id="qty-inc" aria-label="Aumentar cantidad">+</button>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-add-cart" style="flex:1;">
+                Añadir al carrito · ${store.formatPrice(pricing.final * state.qty)}
+              </button>
+              <button type="button" class="btn btn-sienna" id="btn-buy-now">
+                Ir al pago →
+              </button>
+            </div>
+
+            ${product.recipe ? `
+              <div style="margin-top:26px;padding:16px 18px;background:var(--cream-deep);border-radius:var(--radius-md);font-size:0.86rem;">
+                <strong style="display:block;margin-bottom:4px;font-family:var(--font-display);font-size:0.98rem;">Receta de barra recomendada</strong>
+                <span style="color:var(--espresso-soft);">${product.recipe}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        // Bind interactive selectors
+        container.querySelectorAll('[data-select-grind]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.grind = btn.getAttribute('data-select-grind');
+            renderPDP();
+          });
+        });
+
+        container.querySelectorAll('[data-select-weight]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.weight = btn.getAttribute('data-select-weight');
+            renderPDP();
+          });
+        });
+
+        container.querySelectorAll('[data-select-type]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.purchaseType = btn.getAttribute('data-select-type');
+            renderPDP();
+          });
+        });
+
+        document.getElementById('qty-dec').addEventListener('click', () => {
+          if (state.qty > 1) {
+            state.qty -= 1;
+            renderPDP();
+          }
+        });
+
+        document.getElementById('qty-inc').addEventListener('click', () => {
+          state.qty += 1;
+          renderPDP();
+        });
+
+        document.getElementById('btn-add-cart').addEventListener('click', () => {
+          store.addItem({
+            id: product.id,
+            weight: state.weight,
+            grind: state.grind,
+            purchaseType: state.purchaseType,
+            qty: state.qty,
+            openDrawer: true
+          });
+        });
+
+        document.getElementById('btn-buy-now').addEventListener('click', () => {
+          store.addItem({
+            id: product.id,
+            weight: state.weight,
+            grind: state.grind,
+            purchaseType: state.purchaseType,
+            qty: state.qty,
+            openDrawer: false
+          });
+          window.location.href = 'checkout.html';
+        });
+      }
+
+      // Render related products
+      const relatedEl = document.getElementById('related-grid');
+      const related = store.PRODUCTS.filter(p => p.id !== product.id).slice(0, 3);
+      relatedEl.innerHTML = related.map(p => `
+        <article class="product-card">
+          <a href="producto.html?id=${p.id}" class="product-thumb">
+            <div class="card-badges">
+              <span class="badge badge-cream">${p.category}</span>
+            </div>
+            ${p.svg}
+          </a>
+          <div class="product-body">
+            <div class="product-meta">${p.origin}</div>
+            <h3 class="product-title"><a href="producto.html?id=${p.id}">${p.name}</a></h3>
+            <p class="product-notes">${p.shortDesc}</p>
+            <div class="product-footer">
+              <span class="price-current">${store.formatPrice(p.price)}</span>
+              <a href="producto.html?id=${p.id}" class="btn btn-outline btn-sm">Ver producto</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      renderPDP();
+    })();
+  </script>
+</body>
+</html>

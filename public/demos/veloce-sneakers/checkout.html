@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout &amp; Pago — Veloce Sneakers</title>
+  <meta name="description" content="Completa tu pedido en Veloce Sneakers con envío Estándar o Express y pago seguro con Tarjeta, PayPal o Apple Pay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Announcement Strip -->
+  <div class="promo-bar">
+    <span>Checkout cifrado SSL · Aplica</span>
+    <span class="promo-code">VELOCE15</span>
+    <span>para 15% OFF</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Veloce Sneakers Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17L13.5 6H20L12.5 15H19L16.5 18H4V17Z" fill="currentColor"/>
+          </svg>
+        </span>
+        VELOCE
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="tienda.html" class="nav-link">Tienda</a>
+        <a href="index.html#lanzamientos" class="nav-link">Lanzamientos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" data-open-cart aria-label="Abrir bolsa de compra">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">Bolsa</span>
+          <span class="cart-badge" data-cart-count>0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil">
+    <a href="index.html">Inicio <span>→</span></a>
+    <a href="tienda.html">Tienda <span>→</span></a>
+    <a href="index.html#lanzamientos">Lanzamientos <span>→</span></a>
+    <a href="checkout.html">Finalizar compra <span>→</span></a>
+  </nav>
+
+  <main class="container">
+    <!-- Empty Cart Fallback -->
+    <section id="empty-checkout" style="display:none;padding:64px 0;">
+      <div class="empty-state" style="max-width:540px;margin:0 auto;">
+        <h1 class="display-md" style="margin-bottom:10px;">Tu bolsa está vacía</h1>
+        <p class="text-muted" style="margin:0 0 24px;">
+          Agrega unas zapatillas desde la tienda o carga un par de demostración para probar la pasarela de pago.
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="tienda.html" class="btn btn-primary btn-sm">Ir a la tienda</a>
+          <button type="button" class="btn btn-outline btn-sm" id="load-demo-item-btn">Cargar Strider 01 (US 9)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active 2-Column Checkout -->
+    <div id="checkout-view">
+      <div style="padding-top:32px;">
+        <span class="eyebrow">Finalizar Pedido</span>
+        <h1 class="display-lg" style="margin-top:6px;">Pasarela de pago</h1>
+      </div>
+
+      <form id="checkout-form" class="checkout-grid" novalidate>
+        <!-- Left Column: Shipping, Delivery, Payment -->
+        <div>
+          <!-- Step 1: Shipping -->
+          <section class="checkout-card">
+            <h2><span class="step-num">1</span> Datos de envío</h2>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="ship-name">Nombre completo *</label>
+                <input id="ship-name" name="name" type="text" class="form-input" placeholder="Ej. Alejandro Morales" required autocomplete="name" />
+              </div>
+              <div class="form-field">
+                <label for="ship-email">Correo electrónico *</label>
+                <input id="ship-email" name="email" type="email" class="form-input" placeholder="alejandro@correo.com" required autocomplete="email" />
+              </div>
+              <div class="form-field full">
+                <label for="ship-address">Dirección de entrega *</label>
+                <input id="ship-address" name="address" type="text" class="form-input" placeholder="Av. Principal 420, Apto 5B" required autocomplete="street-address" />
+              </div>
+              <div class="form-field">
+                <label for="ship-city">Ciudad *</label>
+                <input id="ship-city" name="city" type="text" class="form-input" placeholder="Madrid / CDMX / Miami" required autocomplete="address-level2" />
+              </div>
+              <div class="form-field">
+                <label for="ship-zip">Código postal *</label>
+                <input id="ship-zip" name="zip" type="text" class="form-input" placeholder="28001" required autocomplete="postal-code" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2: Delivery Method -->
+          <section class="checkout-card">
+            <h2><span class="step-num">2</span> Método de entrega</h2>
+            <div class="shipping-options" role="radiogroup" aria-label="Método de entrega">
+              <label class="shipping-option active" data-shipping-opt="standard">
+                <div>
+                  <input type="radio" name="shippingMethod" value="standard" checked style="accent-color:var(--accent);margin-right:6px;" />
+                  <strong>Envío Estándar</strong>
+                  <div class="text-muted" style="font-size:12px;margin-top:4px;">3 a 5 días hábiles · Seguimiento incluido</div>
+                </div>
+                <strong id="std-ship-price" style="color:var(--accent);">Gratis</strong>
+              </label>
+
+              <label class="shipping-option" data-shipping-opt="express">
+                <div>
+                  <input type="radio" name="shippingMethod" value="express" style="accent-color:var(--accent);margin-right:6px;" />
+                  <strong>Envío Express 24 h</strong>
+                  <div class="text-muted" style="font-size:12px;margin-top:4px;">Prioritario puerta a puerta asegurado</div>
+                </div>
+                <strong>$18</strong>
+              </label>
+            </div>
+          </section>
+
+          <!-- Step 3: Payment Gateway Tabs -->
+          <section class="checkout-card">
+            <h2><span class="step-num">3</span> Método de pago</h2>
+
+            <div class="payment-tabs" role="tablist" aria-label="Seleccionar método de pago">
+              <button type="button" class="payment-tab active" role="tab" aria-selected="true" data-pay-tab="card">
+                Tarjeta Visa / MC
+              </button>
+              <button type="button" class="payment-tab" role="tab" aria-selected="false" data-pay-tab="paypal">
+                PayPal
+              </button>
+              <button type="button" class="payment-tab" role="tab" aria-selected="false" data-pay-tab="applepay">
+                Apple Pay
+              </button>
+            </div>
+
+            <!-- Card Panel -->
+            <div class="payment-panel active" id="panel-card" role="tabpanel">
+              <div class="form-grid">
+                <div class="form-field full">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <label for="card-number">Número de tarjeta *</label>
+                    <span id="card-brand-badge" style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.05em;">VISA / MASTERCARD</span>
+                  </div>
+                  <input id="card-number" type="text" inputmode="numeric" maxlength="19" class="form-input" placeholder="4532 8810 4219 4242" autocomplete="cc-number" />
+                </div>
+                <div class="form-field full">
+                  <label for="card-holder">Nombre en la tarjeta *</label>
+                  <input id="card-holder" type="text" class="form-input" placeholder="ALEJANDRO MORALES" autocomplete="cc-name" />
+                </div>
+                <div class="form-field">
+                  <label for="card-expiry">Vencimiento (MM/AA) *</label>
+                  <input id="card-expiry" type="text" inputmode="numeric" maxlength="5" class="form-input" placeholder="08/29" autocomplete="cc-exp" />
+                </div>
+                <div class="form-field">
+                  <label for="card-cvv">Código CVV *</label>
+                  <input id="card-cvv" type="password" inputmode="numeric" maxlength="4" class="form-input" placeholder="•••" autocomplete="cc-csc" />
+                </div>
+              </div>
+            </div>
+
+            <!-- PayPal Panel -->
+            <div class="payment-panel" id="panel-paypal" role="tabpanel">
+              <div class="alt-pay-box">
+                <div style="font-family:var(--font-display);font-size:20px;font-weight:800;margin-bottom:6px;">PayPal Express</div>
+                <p class="text-muted" style="font-size:13px;margin:0 0 12px;">
+                  Autoriza tu pago de forma instantánea con tu cuenta PayPal protegida sin compartir datos bancarios.
+                </p>
+                <span class="drop-pill" style="border-color:var(--accent);color:var(--accent-hover);">✓ Cuenta lista para pago en 1 clic</span>
+              </div>
+            </div>
+
+            <!-- Apple Pay Panel -->
+            <div class="payment-panel" id="panel-applepay" role="tabpanel">
+              <div class="alt-pay-box">
+                <div style="font-family:var(--font-display);font-size:20px;font-weight:800;margin-bottom:6px;"> Apple Pay</div>
+                <p class="text-muted" style="font-size:13px;margin:0 0 12px;">
+                  Confirmación biométrica rápida con Face ID o Touch ID. Sin comisiones adicionales.
+                </p>
+                <span class="drop-pill">✓ Dispositivo verificado</span>
+              </div>
+            </div>
+
+            <div class="size-error" id="checkout-error" role="alert" style="margin-top:16px;"></div>
+
+            <button type="submit" class="btn btn-accent btn-full" id="submit-order-btn" style="margin-top:20px;height:52px;font-size:15px;">
+              Confirmar y pagar
+            </button>
+          </section>
+        </div>
+
+        <!-- Right Column: Sticky Order Summary -->
+        <aside class="summary-sticky" aria-label="Resumen del pedido">
+          <h2 style="font-family:var(--font-display);font-size:20px;font-weight:800;margin:0 0 12px;">Resumen del pedido</h2>
+          <div id="summary-items"></div>
+
+          <div class="promo-form" style="margin-top:18px;">
+            <input type="text" id="checkout-promo-input" placeholder="Código (VELOCE15)" aria-label="Código promocional" />
+            <button type="button" class="btn btn-outline btn-sm" id="checkout-promo-btn">Aplicar</button>
+          </div>
+          <div class="promo-feedback" id="checkout-promo-msg"></div>
+
+          <div class="summary-totals" id="summary-totals"></div>
+        </aside>
+      </form>
+    </div>
+
+    <!-- Instant Order Confirmation Receipt -->
+    <section id="receipt-view" style="display:none;" aria-live="polite"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 Veloce Sneakers. Pagos simulados con fines de demostración.</span>
+        <span>Demo de portafolio por Leswi Aponte</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Portfolio Pill -->
+  <a href="/proyectos/" class="portfolio-pill">← Volver al portafolio</a>
+
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const Store = window.VeloceStore;
+
+      let shippingMethod = 'standard';
+      let paymentMethod = 'card';
+
+      const emptyEl = document.getElementById('empty-checkout');
+      const checkoutView = document.getElementById('checkout-view');
+      const receiptView = document.getElementById('receipt-view');
+      const summaryItemsEl = document.getElementById('summary-items');
+      const summaryTotalsEl = document.getElementById('summary-totals');
+      const stdShipLabel = document.getElementById('std-ship-price');
+      const submitBtn = document.getElementById('submit-order-btn');
+      const errorBox = document.getElementById('checkout-error');
+
+      function computeShippingCost() {
+        const base = Store.getCartTotals(0);
+        const net = Math.max(0, base.subtotal - base.discount);
+        if (shippingMethod === 'express') return 18;
+        return net >= Store.FREE_SHIPPING_THRESHOLD ? 0 : 12;
+      }
+
+      function renderSummary() {
+        const cart = Store.getCart();
+        if (receiptView.style.display === 'block') return;
+
+        if (cart.length === 0) {
+          emptyEl.style.display = 'block';
+          checkoutView.style.display = 'none';
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        checkoutView.style.display = 'block';
+
+        const baseTotals = Store.getCartTotals(0);
+        const stdFree = baseTotals.subtotal - baseTotals.discount >= Store.FREE_SHIPPING_THRESHOLD;
+        stdShipLabel.textContent = stdFree ? 'Gratis' : '$12';
+        stdShipLabel.style.color = stdFree ? 'var(--accent)' : 'var(--ink)';
+
+        const shipCost = computeShippingCost();
+        const totals = Store.getCartTotals(shipCost);
+
+        summaryItemsEl.innerHTML = cart
+          .map((item) => {
+            const p = Store.getProductById(item.productId);
+            const cw = Store.getColorway(p, item.colorwayId);
+            return `
+              <div class="summary-item">
+                <div class="summary-thumb">${Store.renderSneakerSVG(p.silhouette, cw)}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:700;font-size:14px;">${p.name}</div>
+                  <div style="display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap;">
+                    <span class="size-badge">${item.size}</span>
+                    <span style="font-size:12px;color:var(--ink-muted);">${cw.name} × ${item.qty}</span>
+                  </div>
+                </div>
+                <strong>${Store.formatMoney(p.price * item.qty)}</strong>
+              </div>
+            `;
+          })
+          .join('');
+
+        const promoInput = document.getElementById('checkout-promo-input');
+        const promoMsg = document.getElementById('checkout-promo-msg');
+        if (totals.promo && promoInput && !promoInput.value) {
+          promoInput.value = totals.promo;
+        }
+        if (totals.promo && promoMsg && !promoMsg.textContent) {
+          promoMsg.textContent = '✓ Código VELOCE15 activo (-15%)';
+          promoMsg.className = 'promo-feedback ok';
+        }
+
+        summaryTotalsEl.innerHTML = `
+          <div class="summary-row">
+            <span class="text-muted">Subtotal (${totals.count} ${totals.count === 1 ? 'par' : 'pares'})</span>
+            <span>${Store.formatMoney(totals.subtotal)}</span>
+          </div>
+          ${
+            totals.discount > 0
+              ? `<div class="summary-row" style="color:var(--accent);font-weight:600;">
+                  <span>Descuento (${totals.promo})</span>
+                  <span>−${Store.formatMoney(totals.discount)}</span>
+                </div>`
+              : ''
+          }
+          <div class="summary-row">
+            <span class="text-muted">Envío (${shippingMethod === 'express' ? 'Express 24 h' : 'Estándar'})</span>
+            <span>${totals.shipping === 0 ? '<strong style="color:var(--accent);">Gratis</strong>' : Store.formatMoney(totals.shipping)}</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>${Store.formatMoney(totals.total)}</span>
+          </div>
+        `;
+
+        submitBtn.textContent = `Confirmar y pagar ${Store.formatMoney(totals.total)}`;
+      }
+
+      // Demo quick-load item if cart empty
+      document.getElementById('load-demo-item-btn').addEventListener('click', () => {
+        Store.addToCart({
+          productId: 'veloce-strider-01',
+          colorwayId: 'volt-chalk',
+          size: 'US 9',
+          qty: 1
+        });
+        renderSummary();
+      });
+
+      // Delivery method switch
+      document.querySelectorAll('[data-shipping-opt]').forEach((label) => {
+        label.addEventListener('click', () => {
+          shippingMethod = label.dataset.shippingOpt;
+          document.querySelectorAll('[data-shipping-opt]').forEach((el) => {
+            const active = el.dataset.shippingOpt === shippingMethod;
+            el.classList.toggle('active', active);
+            el.querySelector('input').checked = active;
+          });
+          renderSummary();
+        });
+      });
+
+      // Payment Gateway Tabs
+      document.querySelectorAll('[data-pay-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          paymentMethod = tab.dataset.payTab;
+          document.querySelectorAll('[data-pay-tab]').forEach((t) => {
+            const active = t.dataset.payTab === paymentMethod;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.payment-panel').forEach((p) => {
+            p.classList.toggle('active', p.id === `panel-${paymentMethod}`);
+          });
+          errorBox.classList.remove('visible');
+        });
+      });
+
+      // Live Card Formatting
+      const cardNumInput = document.getElementById('card-number');
+      const cardBrandBadge = document.getElementById('card-brand-badge');
+      const cardExpInput = document.getElementById('card-expiry');
+      const cardCvvInput = document.getElementById('card-cvv');
+
+      cardNumInput.addEventListener('input', () => {
+        const digits = cardNumInput.value.replace(/\D/g, '').slice(0, 16);
+        cardNumInput.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+        if (digits.startsWith('4')) {
+          cardBrandBadge.textContent = 'VISA';
+        } else if (/^5[1-5]/.test(digits) || /^2[2-7]/.test(digits)) {
+          cardBrandBadge.textContent = 'MASTERCARD';
+        } else if (/^3[47]/.test(digits)) {
+          cardBrandBadge.textContent = 'AMEX';
+        } else {
+          cardBrandBadge.textContent = 'VISA / MASTERCARD';
+        }
+      });
+
+      cardExpInput.addEventListener('input', () => {
+        const digits = cardExpInput.value.replace(/\D/g, '').slice(0, 4);
+        cardExpInput.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+      });
+
+      cardCvvInput.addEventListener('input', () => {
+        cardCvvInput.value = cardCvvInput.value.replace(/\D/g, '').slice(0, 4);
+      });
+
+      // Promo Code Application
+      document.getElementById('checkout-promo-btn').addEventListener('click', () => {
+        const input = document.getElementById('checkout-promo-input');
+        const msg = document.getElementById('checkout-promo-msg');
+        const res = Store.applyPromoCode(input.value);
+        msg.textContent = res.ok ? '✓ ' + res.message : res.message;
+        msg.className = 'promo-feedback ' + (res.ok ? 'ok' : 'err');
+        renderSummary();
+      });
+
+      // Submit Order -> Instant Order Confirmation Receipt
+      document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorBox.classList.remove('visible');
+
+        const name = document.getElementById('ship-name').value.trim();
+        const email = document.getElementById('ship-email').value.trim();
+        const address = document.getElementById('ship-address').value.trim();
+        const city = document.getElementById('ship-city').value.trim();
+        const zip = document.getElementById('ship-zip').value.trim();
+
+        if (!name || !email || !address || !city || !zip) {
+          errorBox.textContent = 'Por favor completa todos los campos obligatorios de envío.';
+          errorBox.classList.add('visible');
+          return;
+        }
+
+        let paymentLabel = 'PayPal Express';
+        if (paymentMethod === 'applepay') {
+          paymentLabel = 'Apple Pay';
+        } else if (paymentMethod === 'card') {
+          const digits = cardNumInput.value.replace(/\D/g, '');
+          const holder = document.getElementById('card-holder').value.trim();
+          const exp = cardExpInput.value.trim();
+          const cvv = cardCvvInput.value.trim();
+          if (digits.length < 13 || !holder || exp.length < 5 || cvv.length < 3) {
+            errorBox.textContent = 'Verifica los datos de tu tarjeta (número, titular, MM/AA y CVV).';
+            errorBox.classList.add('visible');
+            return;
+          }
+          const last4 = digits.slice(-4);
+          paymentLabel = `${cardBrandBadge.textContent} terminada en •••• ${last4}`;
+        }
+
+        const cartSnapshot = Store.getCart().map((item) => {
+          const p = Store.getProductById(item.productId);
+          const cw = Store.getColorway(p, item.colorwayId);
+          return { ...item, product: p, colorway: cw };
+        });
+
+        const shipCost = computeShippingCost();
+        const totals = Store.getCartTotals(shipCost);
+        const orderId = 'VLC-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+        const eta = shippingMethod === 'express' ? 'Entrega estimada en 24 horas hábiles' : 'Entrega estimada en 3 a 5 días hábiles';
+
+        // Clear cart after snapshot
+        Store.clearCart();
+
+        checkoutView.style.display = 'none';
+        emptyEl.style.display = 'none';
+        receiptView.style.display = 'block';
+
+        receiptView.innerHTML = `
+          <div class="receipt-card">
+            <span class="receipt-badge">✓ Pedido confirmado</span>
+            <h1 class="display-md" style="margin-top:14px;">¡Gracias por tu compra, ${name.split(' ')[0]}!</h1>
+            <p class="text-muted" style="margin:6px 0 22px;">
+              Hemos enviado el comprobante a <strong>${email}</strong>. Tu pedido <strong>${orderId}</strong> ya está en preparación en nuestro estudio logístico.
+            </p>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;padding:16px;background:var(--surface);border-radius:12px;margin-bottom:22px;font-size:13px;">
+              <div>
+                <div class="text-muted">Número de orden</div>
+                <strong>${orderId}</strong>
+              </div>
+              <div>
+                <div class="text-muted">Método de pago</div>
+                <strong>${paymentLabel}</strong>
+              </div>
+              <div>
+                <div class="text-muted">Envío a</div>
+                <strong>${address}, ${city} (${zip})</strong>
+              </div>
+              <div>
+                <div class="text-muted">Logística</div>
+                <strong style="color:var(--accent);">${eta}</strong>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:12px;">
+              ${cartSnapshot
+                .map(
+                  (item) => `
+                  <div class="summary-item">
+                    <div class="summary-thumb">${Store.renderSneakerSVG(item.product.silhouette, item.colorway)}</div>
+                    <div style="flex:1;">
+                      <div style="font-weight:700;">${item.product.name}</div>
+                      <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">
+                        Talla ${item.size} · ${item.colorway.name} · Cant. ${item.qty}
+                      </div>
+                    </div>
+                    <strong>${Store.formatMoney(item.product.price * item.qty)}</strong>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+
+            <div class="summary-totals" style="margin-top:16px;">
+              <div class="summary-row">
+                <span class="text-muted">Subtotal</span>
+                <span>${Store.formatMoney(totals.subtotal)}</span>
+              </div>
+              ${
+                totals.discount > 0
+                  ? `<div class="summary-row" style="color:var(--accent);font-weight:600;">
+                      <span>Descuento (${totals.promo})</span>
+                      <span>−${Store.formatMoney(totals.discount)}</span>
+                    </div>`
+                  : ''
+              }
+              <div class="summary-row">
+                <span class="text-muted">Envío</span>
+                <span>${totals.shipping === 0 ? 'Gratis' : Store.formatMoney(totals.shipping)}</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total pagado</span>
+                <span>${Store.formatMoney(totals.total)}</span>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+              <a href="tienda.html" class="btn btn-primary">Seguir comprando</a>
+              <button type="button" class="btn btn-outline" onclick="window.print()">Imprimir recibo</button>
+            </div>
+          </div>
+        `;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('veloce:cart-updated', renderSummary);
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipo Médico — Centro Médico Vitalia</title>
+  <meta name="description" content="Conoce a la dirección médica y los especialistas de Centro Médico Vitalia, sus credenciales, horarios de consulta y estándares de calidad asistencial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__group">
+        <span class="utility-item">
+          <span class="utility-dot" aria-hidden="true"></span>
+          Urgencias 24h: <strong class="tabular">+34 910 842 100</strong>
+        </span>
+        <span class="utility-item">Av. del Parque 240, Distrito Norte</span>
+      </div>
+      <div class="utility-bar__group">
+        <span class="utility-item">Consultas: Lun – Sáb · <span class="tabular">07:30 – 21:00</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Corporate Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="Centro Médico Vitalia — Inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v16M4 12h16"/>
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.35"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Vitalia</span>
+          <span class="brand__sub">Centro Médico</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="main-nav__link">Inicio</a>
+        <a href="especialidades.html" class="main-nav__link">Especialidades</a>
+        <a href="equipo.html" class="main-nav__link" aria-current="page">Equipo Médico</a>
+        <a href="citas.html" class="main-nav__link">Citas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="citas.html" class="btn btn-primary btn-sm">Agendar cita</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav class="mobile-drawer__nav" aria-label="Navegación móvil">
+        <a href="index.html" class="mobile-drawer__link">Inicio</a>
+        <a href="especialidades.html" class="mobile-drawer__link">Especialidades</a>
+        <a href="equipo.html" class="mobile-drawer__link" aria-current="page">Equipo Médico</a>
+        <a href="citas.html" class="mobile-drawer__link">Citas</a>
+      </nav>
+      <a href="citas.html" class="btn btn-primary" style="width: 100%;">Agendar cita online</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Intro -->
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div class="page-hero__copy">
+          <span class="eyebrow">Cuadro Médico Titulado</span>
+          <h1 class="page-title">Especialistas con trayectoria hospitalaria y trato cercano</h1>
+          <p class="lead">
+            Todos nuestros facultativos ejercen bajo protocolos clínicos auditados, formación continuada y coordinación semanal de casos complejos entre unidades.
+          </p>
+        </div>
+
+        <div class="page-hero__meta">
+          <div class="meta-stat">
+            <div class="meta-stat__val tabular">100%</div>
+            <div class="meta-stat__lbl">Especialistas MIR colegiados</div>
+          </div>
+          <div class="meta-stat">
+            <div class="meta-stat__val tabular">14 años</div>
+            <div class="meta-stat__lbl">Experiencia clínica media</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medical Board -->
+    <section class="section section--compact section--alabaster">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 28px;">
+          <div class="section-header__copy">
+            <span class="eyebrow">Gobierno Clínico</span>
+            <h2 class="section-title" style="font-size: clamp(1.65rem, 2.6vw, 2.25rem);">Dirección Médica y Calidad Asistencial</h2>
+          </div>
+        </div>
+
+        <div class="board-grid">
+          <div class="board-card">
+            <span class="board-card__role">Director Médico</span>
+            <h3 class="board-card__name">Dr. Rafael Domínguez Vega</h3>
+            <p class="board-card__cred">Doctor en Medicina Interna (UAM). Exjefe de sección clínica con 24 años de trayectoria. Supervisa los protocolos asistenciales del centro.</p>
+          </div>
+          <div class="board-card">
+            <span class="board-card__role">Directora de Calidad y Enfermería</span>
+            <h3 class="board-card__name">Marta Esteban Lucena</h3>
+            <p class="board-card__cred">Grado en Enfermería y Máster en Gestión Sanitaria. Responsable de seguridad del paciente, sala de extracciones y acreditación ISO 9001.</p>
+          </div>
+          <div class="board-card">
+            <span class="board-card__role">Coordinador de Diagnóstico</span>
+            <h3 class="board-card__name">Dr. Héctor Salgado Ruiz</h3>
+            <p class="board-card__cred">Especialista en Radiodiagnóstico. Coordina la unidad de imagen de baja radiación y la entrega rápida de informes en 24 horas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Specialists Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 28px;">
+          <div class="section-header__copy">
+            <span class="eyebrow">Consultas Externas</span>
+            <h2 class="section-title">Nuestros especialistas</h2>
+          </div>
+        </div>
+
+        <div class="filter-toolbar" role="region" aria-label="Filtrar especialistas por unidad médica">
+          <div class="filter-pills" id="doctorFilters" role="group" aria-label="Especialidad">
+            <button type="button" class="filter-pill is-active" data-specialty="todos">Todos (6)</button>
+            <button type="button" class="filter-pill" data-specialty="medicina-general">Medicina General</button>
+            <button type="button" class="filter-pill" data-specialty="cardiologia">Cardiología</button>
+            <button type="button" class="filter-pill" data-specialty="pediatria">Pediatría</button>
+            <button type="button" class="filter-pill" data-specialty="dermatologia">Dermatología</button>
+            <button type="button" class="filter-pill" data-specialty="ginecologia">Ginecología</button>
+            <button type="button" class="filter-pill" data-specialty="traumatologia">Traumatología</button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="doctorCount">Mostrando 6 especialistas</span>
+          <span>Selecciona un facultativo para agendar directamente</span>
+        </div>
+
+        <div class="grid-3" id="doctorsGrid">
+          <!-- 1. Dra. Elena Valdés -->
+          <article class="doctor-card" data-specialty="medicina-general">
+            <div class="doctor-card__header">
+              <div class="doctor-avatar" aria-hidden="true">EV</div>
+              <div>
+                <h3 class="doctor-card__name">Dra. Elena Valdés Morales</h3>
+                <div class="doctor-card__spec">Medicina General</div>
+                <div class="doctor-card__col tabular">Col. 28/41208 · Madrid</div>
+              </div>
+            </div>
+            <div class="doctor-card__body">
+              <p class="doctor-card__bio">
+                Especialista en Medicina Familiar y Comunitaria por la Univ. Complutense. Enfocada en medicina preventiva, chequeos integrales y seguimiento de pacientes crónicos.
+              </p>
+              <div class="doctor-meta">
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span class="tabular">Lun, Mar, Jue y Vie · 08:30 – 15:00</span>
+                </div>
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <span>Español · Inglés</span>
+                </div>
+              </div>
+              <div class="doctor-card__actions">
+                <a href="citas.html?especialidad=medicina-general&medico=dra-elena-valdes" class="btn btn-primary btn-sm" style="width: 100%;">Pedir cita con la Dra. Valdés</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Dr. Martín Serrano -->
+          <article class="doctor-card" data-specialty="cardiologia">
+            <div class="doctor-card__header">
+              <div class="doctor-avatar doctor-avatar--sage" aria-hidden="true">MS</div>
+              <div>
+                <h3 class="doctor-card__name">Dr. Martín Serrano Ibarra</h3>
+                <div class="doctor-card__spec">Cardiología</div>
+                <div class="doctor-card__col tabular">Col. 28/38914 · Madrid</div>
+              </div>
+            </div>
+            <div class="doctor-card__body">
+              <p class="doctor-card__bio">
+                Cardiólogo clínico formado en el Hospital La Paz con acreditación europea en ecocardiografía. Especializado en prevención cardiovascular e hipertensión arterial.
+              </p>
+              <div class="doctor-meta">
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span class="tabular">Lun, Mié y Vie · 09:30 – 18:30</span>
+                </div>
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <span>Español · Inglés · Francés</span>
+                </div>
+              </div>
+              <div class="doctor-card__actions">
+                <a href="citas.html?especialidad=cardiologia&medico=dr-martin-serrano" class="btn btn-primary btn-sm" style="width: 100%;">Pedir cita con el Dr. Serrano</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Dra. Sofía Mendoza -->
+          <article class="doctor-card" data-specialty="pediatria">
+            <div class="doctor-card__header">
+              <div class="doctor-avatar" aria-hidden="true">SM</div>
+              <div>
+                <h3 class="doctor-card__name">Dra. Sofía Mendoza Quintero</h3>
+                <div class="doctor-card__spec">Pediatría</div>
+                <div class="doctor-card__col tabular">Col. 28/45620 · Madrid</div>
+              </div>
+            </div>
+            <div class="doctor-card__body">
+              <p class="doctor-card__bio">
+                Pediatra con subespecialidad en desarrollo infantil y alergología pediátrica. Acompañamiento cercano para familias desde el primer mes de vida.
+              </p>
+              <div class="doctor-meta">
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span class="tabular">Lun a Sáb · 09:00 – 14:30</span>
+                </div>
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <span>Español · Inglés</span>
+                </div>
+              </div>
+              <div class="doctor-card__actions">
+                <a href="citas.html?especialidad=pediatria&medico=dra-sofia-mendoza" class="btn btn-primary btn-sm" style="width: 100%;">Pedir cita con la Dra. Mendoza</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Dr. Andrés Navarro -->
+          <article class="doctor-card" data-specialty="dermatologia">
+            <div class="doctor-card__header">
+              <div class="doctor-avatar doctor-avatar--sage" aria-hidden="true">AN</div>
+              <div>
+                <h3 class="doctor-card__name">Dr. Andrés Navarro Peñalver</h3>
+                <div class="doctor-card__spec">Dermatología</div>
+                <div class="doctor-card__col tabular">Col. 28/43109 · Madrid</div>
+              </div>
+            </div>
+            <div class="doctor-card__body">
+              <p class="doctor-card__bio">
+                Dermatólogo clínico y miembro de la AEDV. Experto en dermatoscopia digital para prevención oncológica cutánea, dermatitis atópica y tricología médica.
+              </p>
+              <div class="doctor-meta">
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span class="tabular">Mar, Mié y Jue · 10:00 – 19:00</span>
+                </div>
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <span>Español · Inglés</span>
+                </div>
+              </div>
+              <div class="doctor-card__actions">
+                <a href="citas.html?especialidad=dermatologia&medico=dr-andres-navarro" class="btn btn-primary btn-sm" style="width: 100%;">Pedir cita con el Dr. Navarro</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Dra. Carmen Delgado -->
+          <article class="doctor-card" data-specialty="ginecologia">
+            <div class="doctor-card__header">
+              <div class="doctor-avatar" aria-hidden="true">CD</div>
+              <div>
+                <h3 class="doctor-card__name">Dra. Carmen Delgado Ríos</h3>
+                <div class="doctor-card__spec">Ginecología</div>
+                <div class="doctor-card__col tabular">Col. 28/39845 · Madrid</div>
+              </div>
+            </div>
+            <div class="doctor-card__body">
+              <p class="doctor-card__bio">
+                Especialista en Ginecología y Obstetricia con Nivel III de ecografía obstétrico-ginecológica. Seguimiento de embarazo, salud hormonal y revisiones preventivas.
+              </p>
+              <div class="doctor-meta">
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span class="tabular">Lun, Mié, Jue y Vie · 09:30 – 19:30</span>
+                </div>
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <span>Español · Inglés</span>
+                </div>
+              </div>
+              <div class="doctor-card__actions">
+                <a href="citas.html?especialidad=ginecologia&medico=dra-carmen-delgado" class="btn btn-primary btn-sm" style="width: 100%;">Pedir cita con la Dra. Delgado</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Dr. Javier Alcázar -->
+          <article class="doctor-card" data-specialty="traumatologia">
+            <div class="doctor-card__header">
+              <div class="doctor-avatar doctor-avatar--sage" aria-hidden="true">JA</div>
+              <div>
+                <h3 class="doctor-card__name">Dr. Javier Alcázar Pardo</h3>
+                <div class="doctor-card__spec">Traumatología</div>
+                <div class="doctor-card__col tabular">Col. 28/40772 · Madrid</div>
+              </div>
+            </div>
+            <div class="doctor-card__body">
+              <p class="doctor-card__bio">
+                Cirujano Ortopédico y Traumatólogo especializado en rodilla, hombro y medicina deportiva. Manejo conservador y tratamientos ecoguiados de precisión.
+              </p>
+              <div class="doctor-meta">
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span class="tabular">Lun, Mar y Jue · 11:00 – 20:00</span>
+                </div>
+                <div class="doctor-meta__row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <span>Español · Inglés · Alemán</span>
+                </div>
+              </div>
+              <div class="doctor-card__actions">
+                <a href="citas.html?especialidad=traumatologia&medico=dr-javier-alcazar" class="btn btn-primary btn-sm" style="width: 100%;">Pedir cita con el Dr. Alcázar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinic Standards -->
+    <section class="section section--alabaster section--compact">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 28px;">
+          <div class="section-header__copy">
+            <span class="eyebrow">Compromiso y Acreditación</span>
+            <h2 class="section-title">Estándares clínicos de Centro Médico Vitalia</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="pillar-card">
+            <h3 class="pillar-card__title">Certificación ISO 9001 en Gestión Sanitaria</h3>
+            <p class="pillar-card__text">Auditorías anuales independientes en trazabilidad de muestras, esterilización, mantenimiento de equipos diagnósticos y satisfacción del paciente.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 class="pillar-card__title">Puntualidad y Tiempo de Consulta Garantizado</h3>
+            <p class="pillar-card__text">Planificamos nuestras agendas sin sobrereservas para mantener un tiempo medio de espera inferior a 15 minutos en consultas programadas.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 class="pillar-card__title">Sesiones Clínicas Multidisciplinares</h3>
+            <p class="pillar-card__text">Cada semana nuestros especialistas revisan conjuntamente los casos que requieren la colaboración de dos o más áreas médicas.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 class="pillar-card__title">Privacidad y Custodia RGPD</h3>
+            <p class="pillar-card__text">Tu historia clínica se almacena bajo cifrado de grado hospitalario con acceso estrictamente controlado por el equipo que te atiende.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand__name">Centro Médico Vitalia</div>
+          <p class="footer-text">
+            Centro médico privado multidisciplinar autorizado por la Consejería de Sanidad (Reg. CS-28419). Medicina rigurosa, diagnóstico integrado y atención humana.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Navegación</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="especialidades.html">Especialidades</a></li>
+            <li><a href="equipo.html">Equipo Médico</a></li>
+            <li><a href="citas.html">Citas y Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Atención al Paciente</div>
+          <ul class="footer-links">
+            <li><a href="citas.html">Pedir cita online</a></li>
+            <li><a href="especialidades.html">Cartera de servicios</a></li>
+            <li><a href="citas.html#ubicacion">Cómo llegar y parking</a></li>
+            <li class="tabular">Urgencias 24h: +34 910 842 100</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Ubicación y Horario</div>
+          <p class="footer-text">
+            Av. del Parque 240, 28016 Madrid<br>
+            Consultas: Lun – Sáb · 07:30 – 21:00<br>
+            Extracciones: Lun – Sáb · 07:30 – 11:30<br>
+            atencion@clinicavitalia.es
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Centro Médico Vitalia. Todos los derechos reservados.</span>
+        <span>Demo de portafolio por Leswi Aponte</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Portfolio Return Pill -->
+  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
+    ← Volver al portafolio
+  </a>
+
+  <script>
+    (function () {
+      // Mobile menu
+      var toggle = document.getElementById('mobileToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = drawer.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      // Specialty filter
+      var filterBtns = document.querySelectorAll('#doctorFilters .filter-pill');
+      var cards = document.querySelectorAll('#doctorsGrid .doctor-card');
+      var countEl = document.getElementById('doctorCount');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-specialty');
+          filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+
+          var visible = 0;
+          cards.forEach(function (card) {
+            var match = target === 'todos' || card.getAttribute('data-specialty') === target;
+            card.style.display = match ? '' : 'none';
+            if (match) visible++;
+          });
+
+          countEl.textContent = visible === 1
+            ? 'Mostrando 1 especialista'
+            : 'Mostrando ' + visible + ' especialistas';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

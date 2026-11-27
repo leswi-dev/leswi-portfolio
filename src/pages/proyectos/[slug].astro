@@ -47,9 +47,43 @@ const { project } = Astro.props;
   </section>
 
   <section class="container case-content">
-    <div class:list={['case-cover', { 'has-image': Boolean(project.coverImage) }]}>
+    <div
+      class:list={[
+        'case-cover',
+        { 'has-image': Boolean(project.coverImage), 'has-theme-preview': !project.coverImage && Boolean(project.previewTheme) },
+      ]}
+      style={
+        project.previewTheme
+          ? `--pv-bg:${project.previewTheme.bg};--pv-surface:${project.previewTheme.surface};--pv-accent:${project.previewTheme.accent};--pv-ink:${project.previewTheme.ink}`
+          : undefined
+      }
+    >
       {project.coverImage ? (
         <img src={project.coverImage} alt={project.title} />
+      ) : project.previewTheme ? (
+        <div class="demo-mini-preview" style="height:100%">
+          <div class="demo-mini-bar">
+            <span class="demo-dots"><i></i><i></i><i></i></span>
+            <span class="demo-url">{project.previewTheme.label}</span>
+            <span class="demo-live-pill">Demo</span>
+          </div>
+          <div class="demo-mini-body" style="padding:1.5rem">
+            <span class="demo-mini-tag">{project.category}</span>
+            <strong class="demo-mini-title" style="font-size:1.75rem">{project.title}</strong>
+            <div class="demo-mini-bars">
+              <span class="bar-accent"></span>
+              <span class="bar-muted"></span>
+            </div>
+            {project.liveUrl && (
+              <div style="margin-top:1rem">
+                <a class="button primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  <span>Abrir demo interactiva</span>
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
       ) : (
         <>
           <span class="visual-label">{project.category}</span>

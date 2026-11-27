@@ -5,18 +5,20 @@ import Icon from '../components/Icon.astro';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 
+const featuredProjects = projects.slice(0, 6);
+
 const specialties = [
   {
-    title: 'Desarrollo frontend',
-    desc: 'Interfaces web responsivas, accesibles y cuidadas en cada detalle.',
+    title: 'Desarrollo Web & E-commerce',
+    desc: 'Sitios corporativos, landing pages de alta conversión, tiendas online y plugins WordPress a medida con foco en velocidad y diseño.',
   },
   {
-    title: 'Ingeniería WordPress',
-    desc: 'Contenido dinámico, componentes personalizados y soluciones administrables.',
+    title: 'Integraciones & APIs',
+    desc: 'Conexión de plataformas, CRMs, pasarelas de pago, webhooks y sincronización de datos para que tu ecosistema digital trabaje unido.',
   },
   {
-    title: 'Experiencias interactivas',
-    desc: 'Interacciones fluidas con JavaScript, SVG y animación con criterio.',
+    title: 'Automatizaciones & Soluciones IA',
+    desc: 'Flujos operativos automatizados (n8n, Make, scripts) y agentes o asistentes con inteligencia artificial aplicados a procesos reales.',
   },
 ];
 ---
@@ -29,10 +31,10 @@ const specialties = [
     </div>
     <h1>
       Hola, soy <span>{profile.name}.</span><br />
-      Transformo ideas en experiencias digitales.
+      Construyo webs, automatizaciones e IA que escalan negocios.
     </h1>
     <p class="hero-copy">
-      {profile.description} Creo interfaces que combinan precisión visual, funcionalidad y soluciones mantenibles.
+      {profile.description} Combino precisión visual, ingeniería práctica y automatización inteligente para crear productos digitales listos para crecer.
     </p>
     <div class="actions">
       <a class="button primary" href="/proyectos/">
@@ -42,7 +44,7 @@ const specialties = [
       <a class="button secondary" href="/contacto/">Hablemos de tu proyecto</a>
     </div>
     <div class="hero-meta">
-      <span>Diseño × Desarrollo</span>
+      <span>Web × Integraciones × IA</span>
       <span>Portafolio / 2026</span>
     </div>
   </section>
@@ -50,18 +52,18 @@ const specialties = [
   <section class="section container" aria-labelledby="trabajos">
     <div class="section-heading">
       <div>
-        <h2 id="trabajos">Proyectos destacados</h2>
+        <h2 id="trabajos">Proyectos y demos destacadas</h2>
         <p class="section-subtitle">
-          Selección de trabajos en desarrollo frontend, interactividad y arquitectura WordPress.
+          Plugins propios y demostraciones interactivas en vivo: landings, sitios corporativos y tiendas e-commerce.
         </p>
       </div>
       <a class="text-link" href="/proyectos/">
-        <span>Ver todos</span>
+        <span>Ver los {projects.length} proyectos</span>
         <Icon name="arrow-up-right" size={15} />
       </a>
     </div>
     <div class="project-grid">
-      {projects.map((project, index) => (
+      {featuredProjects.map((project, index) => (
         <ProjectCard project={project} index={index} headingLevel="h3" />
       ))}
     </div>
@@ -90,9 +92,9 @@ const specialties = [
 
   <section class="section container">
     <div class="cta">
-      <h2>¿Tienes una idea o una oportunidad profesional?</h2>
+      <h2>¿Listo para construir o automatizar tu próximo proyecto?</h2>
       <p>
-        Estoy abierto a conversar sobre proyectos, colaboraciones y oportunidades de desarrollo frontend.
+        Estoy disponible para desarrollo web a medida, integraciones entre herramientas, automatización de procesos y soluciones con IA.
       </p>
       <a class="button primary" href="/contacto/">
         <span>Contactar a Leswi</span>
