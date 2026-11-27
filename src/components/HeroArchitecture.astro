@@ -1,0 +1,217 @@
+---
+const nodes = [
+  {
+    id: 'web',
+    label: 'Web & UI',
+    sub: 'Astro · WP',
+    pos: 'tl',
+    tag: 'WEB',
+    event: 'Deploy Astro · LCP 0.8s · 99/100',
+  },
+  {
+    id: 'api',
+    label: 'APIs & CRM',
+    sub: 'REST · Hooks',
+    pos: 'tr',
+    tag: 'API',
+    event: 'Webhook CRM sincronizado · 200 OK',
+  },
+  {
+    id: 'auto',
+    label: 'Flujos',
+    sub: 'n8n · Make',
+    pos: 'bl',
+    tag: 'AUTO',
+    event: 'Pipeline n8n · 0 tareas manuales',
+  },
+  {
+    id: 'ai',
+    label: 'Agentes IA',
+    sub: 'LLMs · Datos',
+    pos: 'br',
+    tag: 'IA',
+    event: 'Agente activo · Lead calificado 98%',
+  },
+];
+---
+
+<div class="hero-arch" data-hero-arch>
+  <div class="hero-arch-glow" aria-hidden="true"></div>
+  <div class="hero-arch-card">
+    <div class="arch-topbar">
+      <div class="arch-dots" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </div>
+      <span class="arch-title">leswi.architecture</span>
+      <span class="arch-live">
+        <span class="arch-live-dot" aria-hidden="true"></span>
+        <span>En vivo</span>
+      </span>
+    </div>
+
+    <div class="arch-canvas" data-arch-canvas>
+      <svg class="arch-svg" viewBox="0 0 420 270" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="archPulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15" />
+            <stop offset="50%" stop-color="#60a5fa" stop-opacity="1" />
+            <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+
+        <!-- Base architectural paths -->
+        <path class="arch-line" data-arch-line="web" d="M 92 64 C 148 64, 158 135, 210 135" />
+        <path class="arch-line" data-arch-line="api" d="M 328 64 C 272 64, 262 135, 210 135" />
+        <path class="arch-line" data-arch-line="auto" d="M 92 206 C 148 206, 158 135, 210 135" />
+        <path class="arch-line" data-arch-line="ai" d="M 328 206 C 272 206, 262 135, 210 135" />
+
+        <!-- Animated data pulses -->
+        <path class="arch-pulse arch-pulse-1" data-arch-pulse="web" d="M 92 64 C 148 64, 158 135, 210 135" />
+        <path class="arch-pulse arch-pulse-2" data-arch-pulse="api" d="M 328 64 C 272 64, 262 135, 210 135" />
+        <path class="arch-pulse arch-pulse-3" data-arch-pulse="auto" d="M 92 206 C 148 206, 158 135, 210 135" />
+        <path class="arch-pulse arch-pulse-4" data-arch-pulse="ai" d="M 328 206 C 272 206, 262 135, 210 135" />
+      </svg>
+
+      <!-- Central Core Hub -->
+      <div class="arch-core" aria-hidden="true">
+        <span class="arch-core-ring"></span>
+        <span class="arch-core-brand">leswi<span>.</span></span>
+        <span class="arch-core-sub">core</span>
+      </div>
+
+      <!-- 4 Interactive Satellite Modules -->
+      {nodes.map((node, index) => (
+        <button
+          type="button"
+          class:list={['arch-node', `arch-node-${node.pos}`, { 'is-active': index === 0 }]}
+          data-arch-node={node.id}
+          data-arch-tag={node.tag}
+          data-arch-event={node.event}
+        >
+          <span class="arch-node-dot" aria-hidden="true"></span>
+          <span class="arch-node-text">
+            <strong>{node.label}</strong>
+            <small>{node.sub}</small>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <div class="arch-console">
+      <span class="arch-console-badge" data-arch-console-tag>WEB</span>
+      <span class="arch-console-msg" data-arch-console-msg>Deploy Astro · LCP 0.8s · 99/100</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const archCleanups: Array<() => void> = [];
+
+  const cleanupHeroArch = () => {
+    while (archCleanups.length > 0) {
+      archCleanups.pop()?.();
+    }
+  };
+
+  const initHeroArch = () => {
+    cleanupHeroArch();
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll<HTMLElement>('[data-hero-arch]').forEach((root) => {
+      const card = root.querySelector<HTMLElement>('.hero-arch-card');
+      const nodeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-arch-node]'));
+      const lines = Array.from(root.querySelectorAll<SVGPathElement>('[data-arch-line]'));
+      const pulses = Array.from(root.querySelectorAll<SVGPathElement>('[data-arch-pulse]'));
+      const tagEl = root.querySelector<HTMLElement>('[data-arch-console-tag]');
+      const msgEl = root.querySelector<HTMLElement>('[data-arch-console-msg]');
+
+      if (nodeBtns.length === 0) return;
+
+      const controller = new AbortController();
+      const { signal } = controller;
+
+      let activeIndex = 0;
+      let isUserInteracting = false;
+
+      const setActive = (index: number) => {
+        activeIndex = index % nodeBtns.length;
+        const activeBtn = nodeBtns[activeIndex];
+        const activeId = activeBtn.dataset.archNode || '';
+
+        nodeBtns.forEach((btn, idx) => {
+          btn.classList.toggle('is-active', idx === activeIndex);
+        });
+        lines.forEach((line) => {
+          line.classList.toggle('is-active', line.dataset.archLine === activeId);
+        });
+        pulses.forEach((pulse) => {
+          pulse.classList.toggle('is-active', pulse.dataset.archPulse === activeId);
+        });
+
+        if (tagEl && msgEl) {
+          tagEl.textContent = activeBtn.dataset.archTag || '';
+          msgEl.classList.remove('is-swapping');
+          void msgEl.offsetWidth;
+          msgEl.textContent = activeBtn.dataset.archEvent || '';
+          msgEl.classList.add('is-swapping');
+        }
+      };
+
+      nodeBtns.forEach((btn, idx) => {
+        const activate = () => {
+          isUserInteracting = true;
+          setActive(idx);
+        };
+        btn.addEventListener('mouseenter', activate, { signal });
+        btn.addEventListener('focus', activate, { signal });
+        btn.addEventListener('click', activate, { signal });
+      });
+
+      root.addEventListener(
+        'mouseleave',
+        () => {
+          isUserInteracting = false;
+          if (card) {
+            card.style.transform = '';
+          }
+        },
+        { signal }
+      );
+
+      // Subtle interactive tilt on desktop fine pointers
+      if (!prefersReduced && card && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        root.addEventListener(
+          'pointermove',
+          (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${px * 5}deg) rotateX(${-py * 5}deg)`;
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          },
+          { passive: true, signal }
+        );
+      }
+
+      setActive(0);
+
+      let timerId = 0;
+      if (!prefersReduced) {
+        timerId = window.setInterval(() => {
+          if (!isUserInteracting && !document.hidden) {
+            setActive((activeIndex + 1) % nodeBtns.length);
+          }
+        }, 3000);
+      }
+
+      archCleanups.push(() => {
+        window.clearInterval(timerId);
+        controller.abort();
+      });
+    });
+  };
+
+  document.addEventListener('astro:before-swap', cleanupHeroArch);
+  document.addEventListener('astro:page-load', initHeroArch);
+</script>

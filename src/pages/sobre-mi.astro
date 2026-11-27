@@ -14,6 +14,24 @@ const skills = [
   'UI/UX & Diseño Responsivo',
   'Webhooks & CRMs',
 ];
+
+const highlights = [
+  {
+    value: '10+',
+    label: 'Demos interactivas en vivo',
+    detail: 'Landings 3D, corporativas multipágina y tiendas e-commerce funcionales.',
+  },
+  {
+    value: 'WP.org',
+    label: 'Plugin propio desarrollado',
+    detail: 'LS. Interactive IMG auditado con Plugin Check (0 errores, 0 advertencias).',
+  },
+  {
+    value: 'End-to-End',
+    label: 'Web + APIs + IA',
+    detail: 'Desde el diseño visual hasta automatizaciones que ahorran horas cada semana.',
+  },
+];
 ---
 
 <SiteLayout
@@ -21,22 +39,38 @@ const skills = [
   description="Conoce el enfoque de trabajo, experiencia y habilidades de Leswi Aponte en desarrollo web, integraciones, automatizaciones e inteligencia artificial."
 >
   <section class="container page-hero">
-    <h1>Hola, soy {profile.name}.</h1>
-    <p>{profile.description}</p>
+    <h1 data-reveal>Hola, soy {profile.name}.</h1>
+    <p data-reveal data-delay="80">{profile.description}</p>
+  </section>
+
+  <section class="container about-stats-wrap">
+    <div class="about-stats">
+      {highlights.map((item, idx) => (
+        <article class="expertise" data-reveal data-delay={String(idx * 90)}>
+          <span class="about-stat-value">{item.value}</span>
+          <h2>{item.label}</h2>
+          <p>{item.detail}</p>
+        </article>
+      ))}
+    </div>
   </section>
 
   <section class="container prose-section">
-    <h2>Mi enfoque</h2>
-    <p>
-      Construyo productos y sitios web que combinan una presentación visual impecable con tecnología útil detrás: integraciones limpias, procesos automatizados y herramientas con IA que reducen fricción y generan resultados medibles.
-    </p>
+    <div data-reveal data-delay="100">
+      <h2>Mi enfoque</h2>
+      <p>
+        Construyo productos y sitios web que combinan una presentación visual impecable con tecnología útil detrás: integraciones limpias, procesos automatizados y herramientas con IA que reducen fricción y generan resultados medibles.
+      </p>
+    </div>
 
-    <h2>Qué construyo</h2>
-    <p>
-      Trabajo en todo el ciclo digital: desde landing pages, webs corporativas y tiendas e-commerce hasta plugins WordPress propios, conexiones API con CRMs/pasarelas y flujos inteligentes que automatizan la operación diaria.
-    </p>
-    <div class="tags skills-list">
-      {skills.map((skill) => <span>{skill}</span>)}
+    <div data-reveal data-delay="160">
+      <h2>Qué construyo</h2>
+      <p>
+        Trabajo en todo el ciclo digital: desde landing pages, webs corporativas y tiendas e-commerce hasta plugins WordPress propios, conexiones API con CRMs/pasarelas y flujos inteligentes que automatizan la operación diaria.
+      </p>
+      <div class="tags skills-list">
+        {skills.map((skill) => <span>{skill}</span>)}
+      </div>
     </div>
   </section>
 </SiteLayout>

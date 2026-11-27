@@ -13,12 +13,12 @@ const counts = Object.fromEntries(
   description="Plugins WordPress y demostraciones interactivas en vivo: landing pages, sitios corporativos y tiendas e-commerce desarrolladas por Leswi Aponte."
 >
   <section class="container page-hero">
-    <h1>Proyectos y demos</h1>
-    <p>
+    <h1 data-reveal>Proyectos y demos</h1>
+    <p data-reveal data-delay="80">
       Plugins propios y 10 sitios web interactivos en vivo (landings, corporativas y e-commerce) diseñados para mostrar variedad visual, experiencia de usuario y capacidad técnica.
     </p>
 
-    <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría">
+    <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría" data-reveal data-delay="140">
       {projectGroups.map((group) => (
         <button
           type="button"
@@ -44,21 +44,29 @@ const counts = Object.fromEntries(
 </SiteLayout>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-pill[data-filter]');
-  const cards = document.querySelectorAll<HTMLElement>('#projectsGrid .project-card');
+  const initProjectFilters = () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-pill[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('#projectsGrid .project-card');
+    if (buttons.length === 0) return;
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const selected = btn.dataset.filter || 'Todos';
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      cards.forEach((card) => {
-        const show = selected === 'Todos' || card.dataset.group === selected;
-        card.style.display = show ? '' : 'none';
+    buttons.forEach((btn) => {
+      if (btn.dataset.filterBound === 'true') return;
+      btn.dataset.filterBound = 'true';
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter || 'Todos';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        cards.forEach((card) => {
+          const show = selected === 'Todos' || card.dataset.group === selected;
+          card.style.display = show ? '' : 'none';
+          if (show) card.classList.add('is-visible');
+        });
       });
     });
-  });
+  };
+
+  document.addEventListener('astro:page-load', initProjectFilters);
 </script>

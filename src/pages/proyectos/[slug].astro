@@ -19,13 +19,13 @@ const { project } = Astro.props;
 
 <SiteLayout title={`${project.title} — Leswi Aponte`} description={project.summary}>
   <section class="container page-hero">
-    <a href="/proyectos/" class="text-link back-link">
+    <a href="/proyectos/" class="text-link back-link" data-reveal>
       <Icon name="arrow-left" size={16} />
       <span>Todos los proyectos</span>
     </a>
-    <h1>{project.title}</h1>
-    <p>{project.summary}</p>
-    <div class="tags">
+    <h1 data-reveal data-delay="60">{project.title}</h1>
+    <p data-reveal data-delay="110">{project.summary}</p>
+    <div class="tags" data-reveal data-delay="150">
       {project.stack.map((tech) => <span>{tech}</span>)}
     </div>
     {(project.liveUrl || project.repoUrl) && (

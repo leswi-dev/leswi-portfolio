@@ -1,56 +1,75 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ServicesCarousel from '../components/ServicesCarousel.astro';
+import HeroArchitecture from '../components/HeroArchitecture.astro';
 import Icon from '../components/Icon.astro';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 
 const featuredProjects = projects.slice(0, 6);
 
-const specialties = [
-  {
-    title: 'Desarrollo Web & E-commerce',
-    desc: 'Sitios corporativos, landing pages de alta conversión, tiendas online y plugins WordPress a medida con foco en velocidad y diseño.',
-  },
-  {
-    title: 'Integraciones & APIs',
-    desc: 'Conexión de plataformas, CRMs, pasarelas de pago, webhooks y sincronización de datos para que tu ecosistema digital trabaje unido.',
-  },
-  {
-    title: 'Automatizaciones & Soluciones IA',
-    desc: 'Flujos operativos automatizados (n8n, Make, scripts) y agentes o asistentes con inteligencia artificial aplicados a procesos reales.',
-  },
+const tickerItems = [
+  'Web & E-commerce',
+  'Astro & TypeScript',
+  'Integraciones & APIs',
+  'Automatizaciones n8n',
+  'Agentes con IA',
+  'Plugins WordPress',
+  'Webhooks & CRMs',
+  'Core Web Vitals 99',
 ];
 ---
 
 <SiteLayout>
   <section class="hero container">
-    <div class="hero-role">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>{profile.role}</span>
+    <div class="hero-grid">
+      <div class="hero-copy-col">
+        <div class="hero-role" data-reveal>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{profile.role}</span>
+        </div>
+        <h1 data-reveal data-delay="80">
+          Hola, soy <span>{profile.name}.</span><br />
+          Construyo webs, automatizaciones e IA que escalan negocios.
+        </h1>
+        <p class="hero-copy" data-reveal data-delay="150">
+          {profile.description} Combino precisión visual, ingeniería práctica y automatización inteligente para crear productos digitales listos para crecer.
+        </p>
+        <div class="actions" data-reveal data-delay="210">
+          <a class="button primary" href="/proyectos/">
+            <span>Explorar proyectos</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+          <a class="button secondary" href="/contacto/">Hablemos de tu proyecto</a>
+        </div>
+      </div>
+
+      <div class="hero-visual-col" data-reveal data-delay="140">
+        <div data-parallax="-0.06">
+          <HeroArchitecture />
+        </div>
+      </div>
     </div>
-    <h1>
-      Hola, soy <span>{profile.name}.</span><br />
-      Construyo webs, automatizaciones e IA que escalan negocios.
-    </h1>
-    <p class="hero-copy">
-      {profile.description} Combino precisión visual, ingeniería práctica y automatización inteligente para crear productos digitales listos para crecer.
-    </p>
-    <div class="actions">
-      <a class="button primary" href="/proyectos/">
-        <span>Explorar proyectos</span>
-        <Icon name="arrow-up-right" size={16} />
-      </a>
-      <a class="button secondary" href="/contacto/">Hablemos de tu proyecto</a>
-    </div>
-    <div class="hero-meta">
-      <span>Web × Integraciones × IA</span>
-      <span>Portafolio / 2026</span>
+
+    <div class="capability-marquee" data-reveal data-delay="240" aria-label="Especialidades y tecnologías">
+      <div class="marquee-track">
+        {[0, 1].map((dup) => (
+          <div class="marquee-group" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {tickerItems.map((item) => (
+              <span class="marquee-item">
+                <i class="marquee-dot" aria-hidden="true"></i>
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="section container" aria-labelledby="trabajos">
-    <div class="section-heading">
+    <div class="section-heading" data-reveal>
       <div>
         <h2 id="trabajos">Proyectos y demos destacadas</h2>
         <p class="section-subtitle">
@@ -70,28 +89,20 @@ const specialties = [
   </section>
 
   <section class="section container" aria-labelledby="especialidades">
-    <div class="section-heading">
+    <div class="section-heading" data-reveal>
       <div>
         <h2 id="especialidades">En qué me especializo</h2>
       </div>
       <a class="text-link" href="/servicios/">
-        <span>Ver servicios</span>
+        <span>Ver los 6 servicios</span>
         <Icon name="arrow-up-right" size={15} />
       </a>
     </div>
-    <div class="expertise-grid">
-      {specialties.map((item, index) => (
-        <article class="expertise">
-          <span class="expertise-number">{String(index + 1).padStart(2, '0')}</span>
-          <h3>{item.title}</h3>
-          <p>{item.desc}</p>
-        </article>
-      ))}
-    </div>
+    <ServicesCarousel headingLevel="h3" mode="grid" limit={3} />
   </section>
 
-  <section class="section container">
-    <div class="cta">
+  <section class="section container" data-reveal>
+    <div class="cta cta-beam">
       <h2>¿Listo para construir o automatizar tu próximo proyecto?</h2>
       <p>
         Estoy disponible para desarrollo web a medida, integraciones entre herramientas, automatización de procesos y soluciones con IA.

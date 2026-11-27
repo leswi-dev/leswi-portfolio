@@ -1,31 +1,28 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import ServicesCarousel from '../components/ServicesCarousel.astro';
 import Icon from '../components/Icon.astro';
 
-const services = [
+const processSteps = [
   {
-    title: 'Desarrollo Web & E-commerce',
-    desc: 'Landing pages, sitios corporativos, tiendas online y aplicaciones web modernas (Astro, JavaScript, WordPress) pensadas para convertir y cargar rápido.',
+    num: '01',
+    title: 'Diagnóstico',
+    desc: 'Entendemos objetivos, cuellos de botella y qué herramientas ya usas para definir una solución concreta.',
   },
   {
-    title: 'Integraciones & APIs',
-    desc: 'Conexión bidireccional entre tu web, CRM, ERP, pasarelas de pago, formularios y webhooks para eliminar tareas manuales.',
+    num: '02',
+    title: 'Arquitectura & UI',
+    desc: 'Diseñamos la estructura visual, el flujo de datos y las integraciones antes de escribir la primera línea.',
   },
   {
-    title: 'Automatización de Procesos',
-    desc: 'Diseño de flujos automatizados con n8n, Make y código a medida para seguimiento de leads, notificaciones, reportes y operaciones internas.',
+    num: '03',
+    title: 'Desarrollo & IA',
+    desc: 'Construimos la web, conectamos APIs/webhooks y probamos automatizaciones o agentes con casos reales.',
   },
   {
-    title: 'Soluciones con Inteligencia Artificial',
-    desc: 'Agentes conversacionales, asistentes entrenados con el conocimiento de tu negocio, clasificación inteligente de datos y flujos asistidos por IA.',
-  },
-  {
-    title: 'Plugins & Arquitectura WordPress',
-    desc: 'Desarrollo de plugins propios, editores visuales interactivos, contenido dinámico y optimización técnica para entornos WordPress exigentes.',
-  },
-  {
-    title: 'Optimización, UX & Soporte Técnico',
-    desc: 'Auditoría visual y responsive, mejora de rendimiento Core Web Vitals, corrección de fallas complejas y evolución continua.',
+    num: '04',
+    title: 'Lanzamiento & Escala',
+    desc: 'Publicamos optimizado en rendimiento, dejamos todo documentado y acompañamos la evolución continua.',
   },
 ];
 ---
@@ -35,26 +32,44 @@ const services = [
   description="Servicios de desarrollo web, integraciones API, automatizaciones, soluciones con IA y WordPress avanzado por Leswi Aponte."
 >
   <section class="container page-hero">
-    <h1>Cómo puedo ayudarte</h1>
-    <p>
+    <h1 data-reveal>Cómo puedo ayudarte</h1>
+    <p data-reveal data-delay="90">
       Desde el diseño y desarrollo de tu plataforma web hasta integraciones, automatizaciones y flujos con inteligencia artificial que ahorran horas cada semana.
     </p>
   </section>
 
-  <section class="container section">
-    <div class="services-grid">
-      {services.map((service, index) => (
-        <article class="expertise">
-          <span class="expertise-number">{String(index + 1).padStart(2, '0')}</span>
-          <h2>{service.title}</h2>
-          <p>{service.desc}</p>
-        </article>
-      ))}
+  <section class="container section" data-reveal data-delay="140">
+    <ServicesCarousel headingLevel="h2" idPrefix="servicios-page" />
+  </section>
+
+  <section class="container section" aria-labelledby="proceso">
+    <div class="section-heading" data-reveal>
+      <div>
+        <h2 id="proceso">Cómo trabajo</h2>
+        <p class="section-subtitle">
+          Un proceso claro y iterativo para pasar de la idea a producción sin fricción técnica.
+        </p>
+      </div>
+    </div>
+
+    <div class="process-timeline" data-process-line>
+      <div class="process-rail" aria-hidden="true">
+        <div class="process-rail-fill"></div>
+      </div>
+      <div class="process-grid">
+        {processSteps.map((step, index) => (
+          <article class="process-step" data-reveal data-delay={String(index * 90)}>
+            <div class="process-badge">{step.num}</div>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="container section">
-    <div class="cta">
+  <section class="container section" data-reveal>
+    <div class="cta cta-beam">
       <h2>Conversemos sobre tu proyecto</h2>
       <p>Cuéntame qué necesitas construir, conectar o automatizar y definimos la solución más directa y escalable.</p>
       <a class="button primary" href="/contacto/">

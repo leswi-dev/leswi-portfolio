@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import { profile } from '../data/profile';
 import Icon from '../components/Icon.astro';
 
@@ -38,7 +39,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0B1220" />
+    <meta name="theme-color" content="#161922" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content={profile.name} />
@@ -58,10 +59,27 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <ClientRouter />
+    <script is:inline>
+      const applyMotionClass = () => {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-motion');
+        }
+      };
+      applyMotionClass();
+      document.addEventListener('astro:after-swap', applyMotionClass);
+    </script>
   </head>
   <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="ambient-orb ambient-orb-1"></div>
+      <div class="ambient-orb ambient-orb-2"></div>
+      <canvas class="ambient-canvas" id="ambient-canvas"></canvas>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a href="/" class="brand" aria-label={`${profile.name}, ir al inicio`}>
           {brandBase}{hasBrandDot && <span>.</span>}
@@ -102,5 +120,259 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
         </div>
       </div>
     </footer>
+
+    <script>
+      let scrollController: AbortController | null = null;
+      let revealObserver: IntersectionObserver | null = null;
+      let canvasRafId = 0;
+
+      const stopCanvas = () => {
+        if (canvasRafId) {
+          window.cancelAnimationFrame(canvasRafId);
+          canvasRafId = 0;
+        }
+      };
+
+      const initGlobalMotion = () => {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        scrollController?.abort();
+        scrollController = new AbortController();
+        const { signal } = scrollController;
+        stopCanvas();
+
+        // 1. Scroll progress bar + Header elevation + Scroll-linked parallax
+        const progressEl = document.getElementById('scroll-progress');
+        const headerEl = document.getElementById('site-header');
+        const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+        const processLine = document.querySelector<HTMLElement>('[data-process-line]');
+
+        let ticking = false;
+        const updateScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - window.innerHeight;
+          const scrollY = window.scrollY;
+          const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+
+          if (progressEl) progressEl.style.transform = `scaleX(${ratio})`;
+          if (headerEl) headerEl.classList.toggle('is-scrolled', scrollY > 18);
+
+          if (!prefersReduced) {
+            parallaxEls.forEach((el) => {
+              const speed = parseFloat(el.dataset.parallax || '0.08');
+              const rect = el.getBoundingClientRect();
+              const centerOffset = (rect.top + rect.height * 0.5 - window.innerHeight * 0.5) * speed;
+              const clamped = Math.max(-36, Math.min(36, centerOffset));
+              el.style.transform = `translate3d(0, ${clamped.toFixed(2)}px, 0)`;
+            });
+
+            if (processLine) {
+              const rect = processLine.getBoundingClientRect();
+              const progress = Math.min(
+                1,
+                Math.max(0, (window.innerHeight * 0.78 - rect.top) / Math.max(180, rect.height + 240))
+              );
+              processLine.style.setProperty('--line-progress', progress.toFixed(3));
+            }
+          }
+
+          ticking = false;
+        };
+
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateScroll);
+          }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true, signal });
+        window.addEventListener('resize', onScroll, { passive: true, signal });
+        updateScroll();
+
+        // 2. Scroll reveals ([data-reveal])
+        revealObserver?.disconnect();
+        const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        } else {
+          revealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const el = entry.target as HTMLElement;
+                  const delay = el.dataset.delay;
+                  if (delay) el.style.transitionDelay = `${delay}ms`;
+                  el.classList.add('is-visible');
+                  revealObserver?.unobserve(el);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          );
+          revealEls.forEach((el) => revealObserver?.observe(el));
+        }
+
+        // 3. Pointer spotlight + Magnetic buttons (fine pointers only)
+        if (!prefersReduced && isFinePointer) {
+          const spotlightSelector =
+            '.project-card, .service-card, .expertise, .cta, .gallery-card, .process-step';
+          document.addEventListener(
+            'pointermove',
+            (event) => {
+              const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(spotlightSelector);
+              if (!target) return;
+              const rect = target.getBoundingClientRect();
+              target.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+              target.style.setProperty('--my', `${event.clientY - rect.top}px`);
+            },
+            { passive: true, signal }
+          );
+
+          document.querySelectorAll<HTMLElement>('.button, .carousel-btn').forEach((btn) => {
+            btn.addEventListener(
+              'pointermove',
+              (e) => {
+                const rect = btn.getBoundingClientRect();
+                const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
+                const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 7;
+                btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 1).toFixed(1)}px, 0)`;
+              },
+              { passive: true, signal }
+            );
+            btn.addEventListener(
+              'pointerleave',
+              () => {
+                btn.style.transform = '';
+              },
+              { passive: true, signal }
+            );
+          });
+        }
+
+        // 4. Lightweight 60fps cursor-reactive constellation mesh
+        const canvas = document.getElementById('ambient-canvas') as HTMLCanvasElement | null;
+        if (canvas && !prefersReduced) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+            let width = 0;
+            let height = 0;
+            const pointer = { x: -9999, y: -9999, active: false };
+
+            type Particle = { x: number; y: number; vx: number; vy: number; r: number };
+            let particles: Particle[] = [];
+
+            const resizeCanvas = () => {
+              width = window.innerWidth;
+              height = window.innerHeight;
+              canvas.width = Math.floor(width * dpr);
+              canvas.height = Math.floor(height * dpr);
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+              const targetCount = width < 720 ? 18 : 34;
+              if (particles.length !== targetCount) {
+                particles = Array.from({ length: targetCount }, () => ({
+                  x: Math.random() * width,
+                  y: Math.random() * height,
+                  vx: (Math.random() - 0.5) * 0.28,
+                  vy: (Math.random() - 0.5) * 0.28,
+                  r: 1.1 + Math.random() * 1.1,
+                }));
+              }
+            };
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas, { passive: true, signal });
+
+            if (isFinePointer) {
+              window.addEventListener(
+                'pointermove',
+                (e) => {
+                  pointer.x = e.clientX;
+                  pointer.y = e.clientY;
+                  pointer.active = true;
+                },
+                { passive: true, signal }
+              );
+              window.addEventListener(
+                'pointerleave',
+                () => {
+                  pointer.active = false;
+                },
+                { passive: true, signal }
+              );
+            }
+
+            const linkDist = 148;
+            const pointerDist = 185;
+
+            const drawFrame = () => {
+              if (!document.hidden) {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                  const p = particles[i];
+                  p.x += p.vx;
+                  p.y += p.vy;
+
+                  if (p.x < -10) p.x = width + 10;
+                  if (p.x > width + 10) p.x = -10;
+                  if (p.y < -10) p.y = height + 10;
+                  if (p.y > height + 10) p.y = -10;
+
+                  // Subtle cursor attraction / glow
+                  let boost = 0;
+                  if (pointer.active) {
+                    const dx = pointer.x - p.x;
+                    const dy = pointer.y - p.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < pointerDist && dist > 1) {
+                      boost = 1 - dist / pointerDist;
+                      ctx.beginPath();
+                      ctx.moveTo(p.x, p.y);
+                      ctx.lineTo(pointer.x, pointer.y);
+                      ctx.strokeStyle = `rgba(96, 165, 250, ${(boost * 0.22).toFixed(3)})`;
+                      ctx.lineWidth = 0.85;
+                      ctx.stroke();
+                    }
+                  }
+
+                  // Connect nearby nodes
+                  for (let j = i + 1; j < particles.length; j++) {
+                    const q = particles[j];
+                    const dist = Math.hypot(p.x - q.x, p.y - q.y);
+                    if (dist < linkDist) {
+                      const alpha = (1 - dist / linkDist) * 0.11;
+                      ctx.beginPath();
+                      ctx.moveTo(p.x, p.y);
+                      ctx.lineTo(q.x, q.y);
+                      ctx.strokeStyle = `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
+                      ctx.lineWidth = 0.7;
+                      ctx.stroke();
+                    }
+                  }
+
+                  ctx.beginPath();
+                  ctx.arc(p.x, p.y, p.r + boost * 1.1, 0, Math.PI * 2);
+                  ctx.fillStyle =
+                    boost > 0.05
+                      ? `rgba(147, 197, 253, ${(0.28 + boost * 0.55).toFixed(3)})`
+                      : 'rgba(148, 163, 184, 0.22)';
+                  ctx.fill();
+                }
+              }
+
+              canvasRafId = window.requestAnimationFrame(drawFrame);
+            };
+
+            canvasRafId = window.requestAnimationFrame(drawFrame);
+          }
+        }
+      };
+
+      document.addEventListener('astro:before-swap', stopCanvas);
+      document.addEventListener('astro:page-load', initGlobalMotion);
+    </script>
   </body>
 </html>

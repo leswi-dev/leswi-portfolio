@@ -9,13 +9,13 @@ import { profile } from '../data/profile';
   description="Contacta a Leswi Aponte para proyectos de desarrollo frontend, WordPress o colaboraciones profesionales."
 >
   <section class="container page-hero">
-    <h1>Hablemos.</h1>
-    <p>
+    <h1 data-reveal>Hablemos.</h1>
+    <p data-reveal data-delay="80">
       ¿Buscas un desarrollador para tu proyecto o quieres conversar sobre una oportunidad profesional?
     </p>
   </section>
 
-  <section class="container prose-section">
+  <section class="container prose-section" data-reveal data-delay="140">
     <h2>Contacto profesional</h2>
     {profile.email ? (
       <>
@@ -62,11 +62,14 @@ import { profile } from '../data/profile';
   </section>
 
   <script>
-    const copyBtn = document.getElementById('copy-email-btn');
-    const copyLabel = document.getElementById('copy-email-label');
-    const feedback = document.getElementById('copy-feedback');
+    const initCopyEmail = () => {
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-email-label');
+      const feedback = document.getElementById('copy-feedback');
 
-    if (copyBtn && copyLabel && feedback) {
+      if (!copyBtn || !copyLabel || !feedback || copyBtn.dataset.bound === 'true') return;
+      copyBtn.dataset.bound = 'true';
+
       let resetTimer: number | undefined;
       copyBtn.addEventListener('click', async () => {
         const email = copyBtn.getAttribute('data-email');
@@ -86,6 +89,8 @@ import { profile } from '../data/profile';
           feedback.textContent = '';
         }, 2800);
       });
-    }
+    };
+
+    document.addEventListener('astro:page-load', initCopyEmail);
   </script>
 </SiteLayout>

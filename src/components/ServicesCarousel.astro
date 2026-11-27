@@ -1,0 +1,487 @@
+---
+interface Props {
+  headingLevel?: 'h2' | 'h3';
+  idPrefix?: string;
+  mode?: 'carousel' | 'grid';
+  limit?: number;
+}
+
+const { headingLevel = 'h2', idPrefix = 'svc', mode = 'carousel', limit } = Astro.props;
+const Heading = headingLevel;
+
+const allServices = [
+  {
+    id: 'web',
+    num: '01',
+    pill: 'Web & Tiendas',
+    title: 'Desarrollo Web & E-commerce',
+    desc: 'Landing pages, sitios corporativos, tiendas online y aplicaciones web modernas (Astro, JavaScript, WordPress) pensadas para convertir y cargar rápido.',
+  },
+  {
+    id: 'api',
+    num: '02',
+    pill: 'Conectividad',
+    title: 'Integraciones & APIs',
+    desc: 'Conexión bidireccional entre tu web, CRM, ERP, pasarelas de pago, formularios y webhooks para eliminar tareas manuales.',
+  },
+  {
+    id: 'auto',
+    num: '03',
+    pill: 'Flujos',
+    title: 'Automatización de Procesos',
+    desc: 'Diseño de flujos automatizados con n8n, Make y código a medida para seguimiento de leads, notificaciones, reportes y operaciones internas.',
+  },
+  {
+    id: 'ai',
+    num: '04',
+    pill: 'Agentes IA',
+    title: 'Soluciones con Inteligencia Artificial',
+    desc: 'Agentes conversacionales, asistentes entrenados con el conocimiento de tu negocio, clasificación inteligente de datos y flujos asistidos por IA.',
+  },
+  {
+    id: 'wp',
+    num: '05',
+    pill: 'WordPress',
+    title: 'Plugins & Arquitectura WordPress',
+    desc: 'Desarrollo de plugins propios, editores visuales interactivos, contenido dinámico y optimización técnica para entornos WordPress exigentes.',
+  },
+  {
+    id: 'perf',
+    num: '06',
+    pill: 'Rendimiento',
+    title: 'Optimización, UX & Soporte Técnico',
+    desc: 'Auditoría visual y responsive, mejora de rendimiento Core Web Vitals, corrección de fallas complejas y evolución continua.',
+  },
+];
+
+const services = typeof limit === 'number' ? allServices.slice(0, limit) : allServices;
+const isCarousel = mode === 'carousel';
+const renderItems = isCarousel
+  ? [
+      ...services.map((s, idx) => ({ service: s, idx, isClone: false })),
+      ...services.map((s, idx) => ({ service: s, idx, isClone: true })),
+    ]
+  : services.map((s, idx) => ({ service: s, idx, isClone: false }));
+---
+
+<div
+  class:list={['services-showcase', { 'services-carousel': isCarousel }]}
+  data-carousel={isCarousel ? idPrefix : undefined}
+  data-carousel-count={isCarousel ? services.length : undefined}
+>
+  {isCarousel && (
+    <div class="carousel-toolbar">
+      <div class="carousel-controls">
+        <span class="carousel-counter" data-carousel-counter>
+          01 / {String(services.length).padStart(2, '0')}
+        </span>
+        <button type="button" class="carousel-btn" data-carousel-prev aria-label="Servicio anterior">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+        </button>
+        <button type="button" class="carousel-btn" data-carousel-next aria-label="Siguiente servicio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  )}
+
+  <div
+    class={isCarousel ? 'carousel-track is-continuous' : 'services-featured-grid'}
+    data-carousel-track={isCarousel ? '' : undefined}
+    tabindex={isCarousel ? '0' : undefined}
+    aria-label={isCarousel ? 'Carrusel continuo de servicios' : undefined}
+  >
+    {renderItems.map(({ service, idx, isClone }) => (
+      <article
+        class="service-card"
+        data-carousel-item={isCarousel && !isClone ? idx : undefined}
+        data-carousel-clone={isClone ? 'true' : undefined}
+        aria-hidden={isClone ? 'true' : undefined}
+        data-reveal={!isCarousel ? '' : undefined}
+        data-delay={!isCarousel ? String(idx * 90) : undefined}
+      >
+        <div class="svc-stage" aria-hidden="true">
+          {service.id === 'web' && (
+            <div class="pv-web">
+              <div class="pv-web-bar">
+                <i></i><i></i><i></i>
+                <span>store.leswi.dev</span>
+              </div>
+              <div class="pv-web-grid">
+                <div class="pv-web-hero">
+                  <div>
+                    <div class="pv-web-line"></div>
+                    <div class="pv-web-line short" style="margin-top:5px"></div>
+                  </div>
+                  <span class="pv-web-cta">Comprar</span>
+                </div>
+                <div class="pv-web-side">
+                  <div class="pv-web-card"></div>
+                  <div class="pv-web-card"></div>
+                </div>
+              </div>
+              <svg class="pv-web-cursor" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 3l14 9-6.5 1.5L9 20 5 3z" />
+              </svg>
+            </div>
+          )}
+
+          {service.id === 'api' && (
+            <div class="pv-api">
+              <svg class="pv-api-svg" viewBox="0 0 280 120" preserveAspectRatio="none">
+                <line class="pv-api-track" x1="42" y1="60" x2="238" y2="60" />
+                <line class="pv-api-flow" x1="42" y1="60" x2="238" y2="60" />
+              </svg>
+              <div class="pv-node"><span>WEB</span></div>
+              <div class="pv-node center"><span>API</span></div>
+              <div class="pv-node"><span>CRM</span></div>
+            </div>
+          )}
+
+          {service.id === 'auto' && (
+            <div class="pv-auto">
+              <div class="pv-step pv-step-1">
+                <span class="pv-step-tag">01</span>
+                <span class="pv-step-name">Trigger</span>
+              </div>
+              <div class="pv-step-arrow pv-step-arrow-1"></div>
+              <div class="pv-step pv-step-2">
+                <span class="pv-step-tag">02</span>
+                <span class="pv-step-name">Filtro</span>
+              </div>
+              <div class="pv-step-arrow pv-step-arrow-2"></div>
+              <div class="pv-step pv-step-3">
+                <span class="pv-step-tag">03</span>
+                <span class="pv-step-name">Acción ✓</span>
+              </div>
+            </div>
+          )}
+
+          {service.id === 'ai' && (
+            <div class="pv-ai">
+              <div class="pv-ai-msg pv-ai-user">Calificar lead y agendar demo</div>
+              <div class="pv-ai-msg pv-ai-bot">
+                <div class="pv-ai-head">
+                  <span>Agente IA · Activo</span>
+                  <span>98%</span>
+                </div>
+                <div class="pv-ai-bars">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {service.id === 'wp' && (
+            <div class="pv-wp">
+              <span class="pv-wp-pin"></span>
+              <div class="pv-wp-tooltip">
+                <strong>LS. Interactive IMG</strong>
+                <span>Hotspot dinámico activo</span>
+              </div>
+            </div>
+          )}
+
+          {service.id === 'perf' && (
+            <div class="pv-perf">
+              <div class="pv-gauge">
+                <svg viewBox="0 0 82 82">
+                  <circle class="pv-gauge-bg" cx="41" cy="41" r="34" />
+                  <circle class="pv-gauge-arc" cx="41" cy="41" r="34" />
+                </svg>
+                <span class="pv-gauge-num">99</span>
+              </div>
+              <div class="pv-perf-metrics">
+                <span>LCP · 0.8s</span>
+                <span>CLS · 0.00</span>
+                <span>60 FPS</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div class="svc-body">
+          <div class="svc-header">
+            <span class="expertise-number">{service.num}</span>
+            <span class="svc-pill">{service.pill}</span>
+          </div>
+          <Heading>{service.title}</Heading>
+          <p>{service.desc}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  {isCarousel && (
+    <div class="carousel-dots" role="tablist" aria-label="Seleccionar servicio">
+      {services.map((service, index) => (
+        <button
+          type="button"
+          class:list={['carousel-dot', { 'is-active': index === 0 }]}
+          data-carousel-dot={index}
+          aria-label={`Ir al servicio ${service.num}: ${service.title}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+        ></button>
+      ))}
+    </div>
+  )}
+</div>
+
+<script>
+  const carouselCleanups: Array<() => void> = [];
+
+  const cleanupCarousels = () => {
+    while (carouselCleanups.length > 0) {
+      carouselCleanups.pop()?.();
+    }
+  };
+
+  const initCarousels = () => {
+    cleanupCarousels();
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+      const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+      const items = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel-item]'));
+      const prevBtn = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+      const nextBtn = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+      const counter = root.querySelector<HTMLElement>('[data-carousel-counter]');
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
+      const count = items.length;
+
+      if (!track || count === 0) return;
+
+      const controller = new AbortController();
+      const { signal } = controller;
+
+      const getStep = () => {
+        const first = items[0];
+        const styles = window.getComputedStyle(track);
+        const gap = parseFloat(styles.columnGap || styles.gap || '20') || 20;
+        return first.getBoundingClientRect().width + gap;
+      };
+
+      const getLoopWidth = () => getStep() * count;
+
+      let scrollPos = track.scrollLeft;
+      let isHovered = false;
+      let isFocused = false;
+      let isDragging = false;
+      let isTouchPaused = false;
+      let touchResumeTimer = 0;
+      let animTarget: number | null = null;
+      let animStart = 0;
+      let animFrom = 0;
+      const ANIM_DURATION = 420;
+      const SPEED_PX_PER_SEC = 44;
+
+      const normalizePos = (pos: number, loopW: number) => {
+        if (loopW <= 0) return 0;
+        let next = pos % loopW;
+        if (next < 0) next += loopW;
+        return next;
+      };
+
+      const syncUI = () => {
+        const step = Math.max(1, getStep());
+        const loopW = step * count;
+        const normalized = normalizePos(track.scrollLeft, loopW);
+        const activeIdx = Math.round(normalized / step) % count;
+
+        if (counter) {
+          counter.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+        }
+        dots.forEach((dot, idx) => {
+          const isActive = idx === activeIdx;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+      };
+
+      const animateTo = (deltaOrTarget: number, isAbsolute = false) => {
+        const loopW = getLoopWidth();
+        scrollPos = track.scrollLeft;
+        animFrom = scrollPos;
+        animStart = performance.now();
+        if (isAbsolute) {
+          let target = deltaOrTarget;
+          // Pick shortest path inside [0, loopW)
+          const diff = target - normalizePos(scrollPos, loopW);
+          animTarget = scrollPos + diff;
+        } else {
+          animTarget = scrollPos + deltaOrTarget;
+        }
+      };
+
+      prevBtn?.addEventListener(
+        'click',
+        () => {
+          animateTo(-getStep(), false);
+        },
+        { signal }
+      );
+
+      nextBtn?.addEventListener(
+        'click',
+        () => {
+          animateTo(getStep(), false);
+        },
+        { signal }
+      );
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener(
+          'click',
+          () => {
+            animateTo(idx * getStep(), true);
+          },
+          { signal }
+        );
+      });
+
+      // Pause cleanly on hover or keyboard focus
+      track.addEventListener(
+        'mouseenter',
+        () => {
+          isHovered = true;
+        },
+        { signal }
+      );
+      track.addEventListener(
+        'mouseleave',
+        () => {
+          isHovered = false;
+        },
+        { signal }
+      );
+      track.addEventListener(
+        'focusin',
+        () => {
+          isFocused = true;
+        },
+        { signal }
+      );
+      track.addEventListener(
+        'focusout',
+        () => {
+          isFocused = false;
+        },
+        { signal }
+      );
+
+      // Pause temporarily on touch interaction
+      track.addEventListener(
+        'touchstart',
+        () => {
+          isTouchPaused = true;
+          animTarget = null;
+          window.clearTimeout(touchResumeTimer);
+        },
+        { passive: true, signal }
+      );
+      track.addEventListener(
+        'touchend',
+        () => {
+          window.clearTimeout(touchResumeTimer);
+          touchResumeTimer = window.setTimeout(() => {
+            scrollPos = track.scrollLeft;
+            isTouchPaused = false;
+          }, 2200);
+        },
+        { passive: true, signal }
+      );
+
+      // Desktop drag-to-scroll
+      let startX = 0;
+      let startScroll = 0;
+
+      track.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (e.pointerType === 'touch') return;
+          isDragging = true;
+          animTarget = null;
+          startX = e.clientX;
+          startScroll = track.scrollLeft;
+          track.classList.add('is-dragging');
+          track.setPointerCapture(e.pointerId);
+        },
+        { signal }
+      );
+
+      track.addEventListener(
+        'pointermove',
+        (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const loopW = getLoopWidth();
+          scrollPos = normalizePos(startScroll - dx, loopW);
+          track.scrollLeft = scrollPos;
+          syncUI();
+        },
+        { signal }
+      );
+
+      const endDrag = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('is-dragging');
+        scrollPos = track.scrollLeft;
+      };
+
+      track.addEventListener('pointerup', endDrag, { signal });
+      track.addEventListener('pointercancel', endDrag, { signal });
+
+      let rafId = 0;
+      let lastTime = performance.now();
+
+      const tick = (now: number) => {
+        const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+        lastTime = now;
+        const loopW = getLoopWidth();
+
+        if (loopW > 0) {
+          if (animTarget !== null) {
+            const elapsed = now - animStart;
+            const t = Math.min(1, elapsed / ANIM_DURATION);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const current = animFrom + (animTarget - animFrom) * eased;
+            scrollPos = normalizePos(current, loopW);
+            track.scrollLeft = scrollPos;
+            syncUI();
+            if (t >= 1) {
+              animTarget = null;
+            }
+          } else if (!prefersReduced && !isHovered && !isFocused && !isDragging && !isTouchPaused && !document.hidden) {
+            scrollPos = normalizePos(scrollPos + SPEED_PX_PER_SEC * dt, loopW);
+            track.scrollLeft = scrollPos;
+            syncUI();
+          }
+        }
+
+        rafId = window.requestAnimationFrame(tick);
+      };
+
+      rafId = window.requestAnimationFrame(tick);
+      window.addEventListener('resize', syncUI, { passive: true, signal });
+      syncUI();
+
+      carouselCleanups.push(() => {
+        window.cancelAnimationFrame(rafId);
+        window.clearTimeout(touchResumeTimer);
+        controller.abort();
+      });
+    });
+  };
+
+  document.addEventListener('astro:before-swap', cleanupCarousels);
+  document.addEventListener('astro:page-load', initCarousels);
+</script>

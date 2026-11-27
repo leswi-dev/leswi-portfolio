@@ -14,7 +14,13 @@ const formattedIndex = String(index + 1).padStart(2, '0');
 const pt = project.previewTheme;
 ---
 
-<a class="project-card" href={`/proyectos/${project.slug}/`} data-group={project.group}>
+<a
+  class="project-card"
+  href={`/proyectos/${project.slug}/`}
+  data-group={project.group}
+  data-reveal
+  data-delay={String((index % 2) * 90)}
+>
   <div
     class:list={[
       'project-visual',
