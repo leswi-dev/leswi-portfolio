@@ -1,4 +1,20 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
 ---
-<SiteLayout title="Página no encontrada — Leswi Aponte"><section class="container page-hero"><p class="kicker">ERROR 404</p><h1>Esta página no existe.</h1><p>Prueba volver al inicio.</p><a href="/" class="button primary">Volver al inicio ↗</a></section></SiteLayout>
+
+<SiteLayout
+  title="Página no encontrada — Leswi Aponte"
+  description="La página solicitada no existe en el portafolio de Leswi Aponte."
+>
+  <section class="container page-hero">
+    <h1>Esta página no existe.</h1>
+    <p>La ruta que buscas no está disponible o cambió de dirección.</p>
+    <div class="actions">
+      <a href="/" class="button primary">
+        <Icon name="arrow-left" size={16} />
+        <span>Volver al inicio</span>
+      </a>
+    </div>
+  </section>
+</SiteLayout>

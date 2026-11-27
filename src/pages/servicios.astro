@@ -1,14 +1,56 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
+
 const services = [
-  {title:'Desarrollo frontend', desc:'Implementación de interfaces personalizadas y responsivas.'},
-  {title:'WordPress avanzado', desc:'Soluciones a medida, contenido dinámico y personalización de componentes.'},
-  {title:'Interfaces interactivas', desc:'Experiencias con JavaScript, SVG y microinteracciones.'},
-  {title:'Optimización y resolución de problemas', desc:'Diagnóstico de interfaces, rendimiento y compatibilidad.'},
+  {
+    title: 'Desarrollo frontend',
+    desc: 'Implementación de interfaces personalizadas, accesibles y responsivas con foco en detalle visual y mantenibilidad.',
+  },
+  {
+    title: 'WordPress avanzado',
+    desc: 'Soluciones a medida, arquitectura de contenido dinámico y personalización de componentes y plugins.',
+  },
+  {
+    title: 'Interfaces interactivas',
+    desc: 'Experiencias web con JavaScript, SVG y microinteracciones pensadas para aportar claridad.',
+  },
+  {
+    title: 'Optimización y resolución de problemas',
+    desc: 'Diagnóstico técnico de interfaces, mejora de rendimiento y compatibilidad entre dispositivos.',
+  },
 ];
 ---
-<SiteLayout title="Servicios — Leswi Aponte">
-  <section class="container page-hero"><p class="kicker">SERVICES</p><h1>Cómo puedo ayudarte</h1><p>Soluciones web enfocadas en claridad visual, funcionalidad y mantenimiento.</p></section>
-  <section class="container section expertise-grid">{services.map((service,i)=><article class="expertise"><span class="expertise-number">0{i+1}</span><h2>{service.title}</h2><p>{service.desc}</p></article>)}</section>
-  <section class="container section"><div class="cta"><h2>Conversemos sobre tu proyecto</h2><p>Cuéntame qué necesitas construir o mejorar.</p><a class="button primary" href="/contacto/">Contactar ↗</a></div></section>
+
+<SiteLayout
+  title="Servicios — Leswi Aponte"
+  description="Servicios de desarrollo frontend, WordPress avanzado, interfaces interactivas y optimización web por Leswi Aponte."
+>
+  <section class="container page-hero">
+    <h1>Cómo puedo ayudarte</h1>
+    <p>Soluciones web enfocadas en claridad visual, funcionalidad y mantenimiento a largo plazo.</p>
+  </section>
+
+  <section class="container section">
+    <div class="services-grid">
+      {services.map((service, index) => (
+        <article class="expertise">
+          <span class="expertise-number">{String(index + 1).padStart(2, '0')}</span>
+          <h2>{service.title}</h2>
+          <p>{service.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="cta">
+      <h2>Conversemos sobre tu proyecto</h2>
+      <p>Cuéntame qué necesitas construir, mejorar o resolver y definimos el mejor camino técnico.</p>
+      <a class="button primary" href="/contacto/">
+        <span>Contactar</span>
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+    </div>
+  </section>
 </SiteLayout>

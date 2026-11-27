@@ -7,6 +7,8 @@ export type Project = {
   challenge: string;
   contribution: string;
   outcome: string;
+  liveUrl?: string;
+  repoUrl?: string;
 };
 
 // Datos iniciales orientativos: revisa cada caso antes de publicarlo.
@@ -33,7 +35,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'web-imp',
-    title: 'implementacion',
+    title: 'Implementación Web',
     category: 'WordPress Development',
     summary: 'Arquitectura de contenido dinámico e implementación de soluciones WordPress.',
     stack: ['WordPress', 'JetEngine', 'Elementor'],

@@ -1,12 +1,18 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title?: string;
   description?: string;
 }
-const { title = `${profile.name} — ${profile.role}`, description = profile.description } = Astro.props;
+
+const {
+  title = `${profile.name} — ${profile.role}`,
+  description = profile.description,
+} = Astro.props;
+
 const nav = [
   { label: 'Proyectos', href: '/proyectos/' },
   { label: 'Servicios', href: '/servicios/' },
@@ -14,6 +20,17 @@ const nav = [
   { label: 'Notas', href: '/notas/' },
   { label: 'Contacto', href: '/contacto/' },
 ];
+
+const normalizedPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+
+const isCurrent = (href: string) =>
+  normalizedPath === href || (href !== '/' && normalizedPath.startsWith(href));
+
+const brandBase = profile.signature.replace(/\.$/, '');
+const hasBrandDot = profile.signature.endsWith('.');
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 ---
 <!doctype html>
 <html lang="es">
@@ -22,18 +39,42 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0B1220" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="brand" aria-label="leswi, ir al inicio">leswi<span>.</span></a>
+        <a href="/" class="brand" aria-label={`${profile.name}, ir al inicio`}>
+          {brandBase}{hasBrandDot && <span>.</span>}
+        </a>
         <nav class="nav" aria-label="Navegación principal">
-          {nav.map((link) => <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>)}
+          {nav.map((link) => (
+            <a
+              href={link.href}
+              aria-current={isCurrent(link.href) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
       </div>
     </header>
@@ -42,9 +83,22 @@ const nav = [
       <div class="container footer-inner">
         <p>© {new Date().getFullYear()} {profile.name}. Portafolio profesional.</p>
         <div class="footer-links">
-          {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
-          {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
-          <a href="/contacto/">Contacto ↗</a>
+          {profile.github && (
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          )}
+          {profile.linkedin && (
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          )}
+          <a href="/contacto/">
+            <span>Contacto</span>
+            <Icon name="arrow-up-right" size={14} />
+          </a>
         </div>
       </div>
     </footer>

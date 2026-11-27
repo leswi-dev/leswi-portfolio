@@ -1,0 +1,32 @@
+---
+import type { Project } from '../data/projects';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: Project;
+  index: number;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, index, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const formattedIndex = String(index + 1).padStart(2, '0');
+---
+
+<a class="project-card" href={`/proyectos/${project.slug}/`}>
+  <div class="project-visual">
+    <span class="visual-index" aria-hidden="true">{formattedIndex}</span>
+    <span class="visual-label">{project.category}</span>
+  </div>
+  <div class="project-content">
+    <span class="project-category">{project.category}</span>
+    <Heading class="project-title">
+      <span>{project.title}</span>
+      <Icon name="arrow-up-right" size={18} class="card-arrow" />
+    </Heading>
+    <p>{project.summary}</p>
+    <div class="tags">
+      {project.stack.map((tech) => <span>{tech}</span>)}
+    </div>
+  </div>
+</a>
