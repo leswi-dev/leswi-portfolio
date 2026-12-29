@@ -68,35 +68,35 @@ export const projects: Project[] = [
     gallery: [
       {
         src: '/images/projects/kartopin/map-mode.png',
-        alt: 'Modo Mapa Interactivo de Kartopin mostrando la sede de Madrid seleccionada',
+        alt: 'Modo Mapa Interactivo de Kartopin mostrando la ubicación Harbor Tech Hub seleccionada',
         tag: 'Modo Mapa Interactivo',
-        title: 'Exploración de sedes con zoom y tarjeta flotante',
+        title: 'Exploración de ubicaciones con zoom y tarjeta flotante',
         caption:
-          'Barra superior de acceso rápido, controles de zoom, marcador activo con halo pulsante y tarjeta de sede con dirección, teléfono, CTA y redes sociales.',
+          'Barra superior traslúcida de acceso rápido, controles de zoom/reinicio, marcadores activos con halo pulsante y tarjeta con dirección, teléfono, CTA y redes sociales.',
       },
       {
-        src: '/images/projects/kartopin/diagram-lens.png',
-        alt: 'Modo Imagen Interactiva de Kartopin mostrando el despiece de una cámara con el lente seleccionado',
-        tag: 'Modo Imagen Interactiva · Punto 1',
-        title: 'Despiece de producto — Óptica Prime 35mm f/1.4',
+        src: '/images/projects/kartopin/hotspot-mode.jpg',
+        alt: 'Modo Imagen con Hotspots de Kartopin sobre un loft arquitectónico con la tarjeta Modular Linen Lounge Sofa abierta',
+        tag: 'Modo Imagen con Hotspots',
+        title: 'Interior interactivo con tarjetas ancladas inteligentes',
         caption:
-          'Cada punto abre una tarjeta anclada con fotografía macro de la pieza, descripción clara y enlace directo a sus especificaciones.',
+          'Hotspots concéntricos con colores personalizables que abren una tarjeta anti-recorte con fotografía de detalle, descripción y botón de acción.',
       },
       {
-        src: '/images/projects/kartopin/diagram-grip.png',
-        alt: 'Modo Imagen Interactiva de Kartopin mostrando la empuñadura y batería con acento verde',
-        tag: 'Modo Imagen Interactiva · Punto 2',
-        title: 'Personalización por pieza — Empuñadura & Batería Pro',
+        src: '/images/projects/kartopin/studio-map.png',
+        alt: 'Estudio visual de Kartopin en WordPress configurado en modo Mapa Interactivo',
+        tag: 'Estudio Visual · Modo Mapa',
+        title: 'Editor en pantalla dividida con shortcode listo para copiar',
         caption:
-          'Cada hotspot puede tener su propio color de acento, imagen de detalle y llamada a la acción sin saturar la fotografía principal.',
+          'Selector superior de modo, lienzo drag-and-drop para ubicar pines, control para mostrar u ocultar la barra superior y tamaño por dispositivo (escritorio, tablet y móvil).',
       },
       {
-        src: '/images/projects/kartopin/studio-editor.png',
-        alt: 'Estudio visual de Kartopin en WordPress con lienzo interactivo e inspector lateral',
-        tag: 'Estudio Visual en WordPress',
-        title: 'Gestión intuitiva en pantalla dividida',
+        src: '/images/projects/kartopin/studio-hotspot.jpg',
+        alt: 'Estudio visual de Kartopin en WordPress configurado en modo Imagen con Hotspots',
+        tag: 'Estudio Visual · Modo Hotspots',
+        title: 'Personalización de activación, colores y puntos por pantalla',
         caption:
-          'Selector de modo superior, lienzo interactivo para ubicar puntos con clic o arrastre e inspector lateral para personalizar colores, tamaños y contenido.',
+          'Alterna entre activación por Hover + Clic o Solo Clic, define paletas de acento y gestiona hotspots ilimitados sin perder las coordenadas al cambiar de modo.',
       },
     ],
     isDraft: false,
