@@ -1,23 +1,20 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import ServicesCarousel from '../components/ServicesCarousel.astro';
-import HeroArchitecture from '../components/HeroArchitecture.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
 import Icon from '../components/Icon.astro';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 
 const featuredProjects = projects.slice(0, 6);
 
-const tickerItems = [
-  'Web & E-commerce',
-  'Astro & TypeScript',
+const capabilities = [
+  'WordPress',
+  'Elementor',
+  'Plugins a medida',
+  'Mantención web',
   'Integraciones & APIs',
-  'Automatizaciones n8n',
-  'Agentes con IA',
-  'Plugins WordPress',
-  'Webhooks & CRMs',
-  'Core Web Vitals 99',
+  'Automatizaciones',
 ];
 ---
 
@@ -27,53 +24,56 @@ const tickerItems = [
       <div class="hero-copy-col">
         <div class="hero-role" data-reveal>
           <span class="status-dot" aria-hidden="true"></span>
-          <span>{profile.role}</span>
+          <span>Desarrollador WordPress</span>
         </div>
         <h1 data-reveal data-delay="80">
           Hola, soy <span>{profile.name}.</span><br />
-          Construyo webs, automatizaciones e IA que escalan negocios.
+          Desarrollo sitios WordPress, plugins y automatizaciones.
         </h1>
         <p class="hero-copy" data-reveal data-delay="150">
-          {profile.description} Combino precisión visual, ingeniería práctica y automatización inteligente para crear productos digitales listos para crecer.
+          {profile.description} Me encargo tanto de la construcción como de la mantención, para que tu web funcione sin sorpresas.
         </p>
         <div class="actions" data-reveal data-delay="210">
           <a class="button primary" href="/proyectos/">
-            <span>Explorar proyectos</span>
+            <span>Ver proyectos</span>
             <Icon name="arrow-up-right" size={16} />
           </a>
           <a class="button secondary" href="/contacto/">Hablemos de tu proyecto</a>
         </div>
       </div>
 
-      <div class="hero-visual-col" data-reveal data-delay="140">
-        <div data-parallax="-0.06">
-          <HeroArchitecture />
-        </div>
-      </div>
+      <figure class="hero-shot" data-reveal data-delay="140">
+        <img
+          src="/images/projects/kartopin/map-mode.png"
+          alt="Kartopin: mapa interactivo con tarjeta de ubicación, plugin de WordPress creado por Leswi Aponte"
+          width="1600"
+          height="900"
+          loading="eager"
+        />
+        <figcaption>
+          <span>
+            <strong>Kartopin</strong>
+            <small>Plugin propio publicado en WordPress.org</small>
+          </span>
+          <a class="text-link" href={profile.kartopinUrl} target="_blank" rel="noopener noreferrer">
+            <span>Ver plugin</span>
+            <Icon name="arrow-up-right" size={15} />
+          </a>
+        </figcaption>
+      </figure>
     </div>
 
-    <div class="capability-marquee" data-reveal data-delay="240" aria-label="Especialidades y tecnologías">
-      <div class="marquee-track">
-        {[0, 1].map((dup) => (
-          <div class="marquee-group" aria-hidden={dup === 1 ? 'true' : undefined}>
-            {tickerItems.map((item) => (
-              <span class="marquee-item">
-                <i class="marquee-dot" aria-hidden="true"></i>
-                <span>{item}</span>
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
+    <ul class="capability-list" data-reveal data-delay="200" aria-label="Especialidades">
+      {capabilities.map((item) => <li>{item}</li>)}
+    </ul>
   </section>
 
   <section class="section container" aria-labelledby="trabajos">
     <div class="section-heading" data-reveal>
       <div>
-        <h2 id="trabajos">Proyectos y demos destacadas</h2>
+        <h2 id="trabajos">Proyectos destacados</h2>
         <p class="section-subtitle">
-          Plugins propios y demostraciones interactivas en vivo: landings, sitios corporativos y tiendas e-commerce.
+          Kartopin es un producto real. Las demás piezas son demos conceptuales con marcas ficticias: landings, sitios corporativos y tiendas.
         </p>
       </div>
       <a class="text-link" href="/proyectos/">
@@ -91,21 +91,21 @@ const tickerItems = [
   <section class="section container" aria-labelledby="especialidades">
     <div class="section-heading" data-reveal>
       <div>
-        <h2 id="especialidades">En qué me especializo</h2>
+        <h2 id="especialidades">En qué puedo ayudarte</h2>
       </div>
       <a class="text-link" href="/servicios/">
         <span>Ver los 6 servicios</span>
         <Icon name="arrow-up-right" size={15} />
       </a>
     </div>
-    <ServicesCarousel headingLevel="h3" mode="grid" limit={3} />
+    <ServicesGrid headingLevel="h3" limit={3} />
   </section>
 
   <section class="section container" data-reveal>
-    <div class="cta cta-beam">
-      <h2>¿Listo para construir o automatizar tu próximo proyecto?</h2>
+    <div class="cta">
+      <h2>¿Necesitas crear, mantener o conectar tu sitio WordPress?</h2>
       <p>
-        Estoy disponible para desarrollo web a medida, integraciones entre herramientas, automatización de procesos y soluciones con IA.
+        Cuéntame qué necesitas: un sitio nuevo, un plugin a medida, mantención mensual o una integración con tus herramientas.
       </p>
       <a class="button primary" href="/contacto/">
         <span>Contactar a Leswi</span>

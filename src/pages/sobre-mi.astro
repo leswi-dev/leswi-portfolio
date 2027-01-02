@@ -1,42 +1,44 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
 import { profile } from '../data/profile';
 
 const skills = [
-  'Desarrollo Web Full-Stack',
-  'JavaScript / TypeScript',
-  'Astro & Frontend Moderno',
-  'Integraciones & APIs REST',
+  'WordPress',
+  'Elementor',
+  'Crocoblock / JetEngine',
+  'Desarrollo de plugins (PHP)',
+  'HTML, CSS y JavaScript',
+  'WooCommerce',
+  'Integraciones con APIs REST y webhooks',
   'Automatizaciones (n8n / Make)',
-  'Soluciones & Agentes con IA',
-  'WordPress & Plugins a Medida',
-  'E-commerce & Conversión',
-  'UI/UX & Diseño Responsivo',
-  'Webhooks & CRMs',
+  'Mantención y seguridad web',
+  'Optimización de rendimiento',
 ];
 
 const highlights = [
   {
-    value: '10+',
-    label: 'Demos interactivas en vivo',
-    detail: 'Landings 3D, corporativas multipágina y tiendas e-commerce funcionales.',
+    value: 'WordPress.org',
+    label: 'Plugin propio publicado',
+    detail: 'Kartopin está disponible en el directorio oficial de plugins de WordPress.',
+    href: profile.kartopinUrl,
   },
   {
-    value: 'WP.org',
-    label: 'Plugin propio desarrollado',
-    detail: 'Kartopin (antes LS. Interactive IMG) auditado con Plugin Check (0 errores, 0 advertencias).',
+    value: '10',
+    label: 'Demos conceptuales',
+    detail: 'Landings, sitios corporativos y tiendas con marcas ficticias para mostrar estilo y funcionalidad.',
   },
   {
-    value: 'End-to-End',
-    label: 'Web + APIs + IA',
-    detail: 'Desde el diseño visual hasta automatizaciones que ahorran horas cada semana.',
+    value: 'Continuo',
+    label: 'Mantención web',
+    detail: 'Actualizaciones, copias de seguridad, seguridad y soporte para sitios WordPress en producción.',
   },
 ];
 ---
 
 <SiteLayout
   title="Sobre mí — Leswi Aponte"
-  description="Conoce el enfoque de trabajo, experiencia y habilidades de Leswi Aponte en desarrollo web, integraciones, automatizaciones e inteligencia artificial."
+  description="Desarrollador WordPress: sitios a medida, plugins propios como Kartopin, mantención web, integraciones y automatizaciones."
 >
   <section class="container page-hero">
     <h1 data-reveal>Hola, soy {profile.name}.</h1>
@@ -50,6 +52,12 @@ const highlights = [
           <span class="about-stat-value">{item.value}</span>
           <h2>{item.label}</h2>
           <p>{item.detail}</p>
+          {item.href && (
+            <a class="text-link" href={item.href} target="_blank" rel="noopener noreferrer">
+              <span>Ver en WordPress.org</span>
+              <Icon name="arrow-up-right" size={15} />
+            </a>
+          )}
         </article>
       ))}
     </div>
@@ -59,18 +67,25 @@ const highlights = [
     <div data-reveal data-delay="100">
       <h2>Mi enfoque</h2>
       <p>
-        Construyo productos y sitios web que combinan una presentación visual impecable con tecnología útil detrás: integraciones limpias, procesos automatizados y herramientas con IA que reducen fricción y generan resultados medibles.
+        Trabajo con WordPress y Elementor para construir sitios que tu equipo pueda administrar sin depender de nadie, y desarrollo plugins cuando una necesidad no está cubierta por lo que ya existe. Me importa que el sitio cargue bien, se vea bien en cualquier pantalla y siga funcionando después del lanzamiento.
       </p>
     </div>
 
     <div data-reveal data-delay="160">
-      <h2>Qué construyo</h2>
+      <h2>Qué hago</h2>
       <p>
-        Trabajo en todo el ciclo digital: desde landing pages, webs corporativas y tiendas e-commerce hasta plugins WordPress propios, conexiones API con CRMs/pasarelas y flujos inteligentes que automatizan la operación diaria.
+        Creo sitios y tiendas a medida, desarrollo plugins, mantengo sitios en producción y conecto WordPress con otras herramientas (CRM, formularios, pasarelas de pago) mediante APIs y automatizaciones.
       </p>
       <div class="tags skills-list">
         {skills.map((skill) => <span>{skill}</span>)}
       </div>
+    </div>
+
+    <div data-reveal data-delay="200">
+      <h2>Sobre las demos</h2>
+      <p>
+        Los sitios de la sección de proyectos son demos conceptuales: las marcas, textos, personas y datos son ficticios y sirven para mostrar estilo, estructura y funcionalidad. Kartopin es el único producto real.
+      </p>
     </div>
   </section>
 </SiteLayout>

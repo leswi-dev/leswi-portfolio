@@ -25,6 +25,7 @@ const { project } = Astro.props;
     </a>
     <h1 data-reveal data-delay="60">{project.title}</h1>
     <p data-reveal data-delay="110">{project.summary}</p>
+    {project.group !== 'Plugins' && (<p class="demo-note" data-reveal data-delay="130">Demo conceptual: la marca, los textos, los datos y las personas que aparecen son ficticios.</p>)}
     <div class="tags" data-reveal data-delay="150">
       {project.stack.map((tech) => <span>{tech}</span>)}
     </div>
@@ -32,7 +33,7 @@ const { project } = Astro.props;
       <div class="actions case-links">
         {project.liveUrl && (
           <a class="button primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-            <span>Ver demo en vivo</span>
+            <span>{project.liveLabel ?? 'Ver demo en vivo'}</span>
             <Icon name="arrow-up-right" size={16} />
           </a>
         )}

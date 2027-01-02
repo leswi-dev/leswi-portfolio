@@ -1,45 +1,45 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import ServicesCarousel from '../components/ServicesCarousel.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
 import Icon from '../components/Icon.astro';
 
 const processSteps = [
   {
     num: '01',
     title: 'Diagnóstico',
-    desc: 'Entendemos objetivos, cuellos de botella y qué herramientas ya usas para definir una solución concreta.',
+    desc: 'Entendemos qué necesitas, qué tienes hoy y qué herramientas usas, para definir una solución concreta.',
   },
   {
     num: '02',
-    title: 'Arquitectura & UI',
-    desc: 'Diseñamos la estructura visual, el flujo de datos y las integraciones antes de escribir la primera línea.',
+    title: 'Estructura & diseño',
+    desc: 'Definimos la estructura del sitio, el diseño y las integraciones antes de empezar a construir.',
   },
   {
     num: '03',
-    title: 'Desarrollo & IA',
-    desc: 'Construimos la web, conectamos APIs/webhooks y probamos automatizaciones o agentes con casos reales.',
+    title: 'Desarrollo & pruebas',
+    desc: 'Construimos el sitio o plugin, conectamos APIs y webhooks, y probamos todo con casos reales.',
   },
   {
     num: '04',
-    title: 'Lanzamiento & Escala',
-    desc: 'Publicamos optimizado en rendimiento, dejamos todo documentado y acompañamos la evolución continua.',
+    title: 'Lanzamiento & mantención',
+    desc: 'Publicamos, dejamos todo documentado y seguimos con mantención y soporte continuo.',
   },
 ];
 ---
 
 <SiteLayout
   title="Servicios — Leswi Aponte"
-  description="Servicios de desarrollo web, integraciones API, automatizaciones, soluciones con IA y WordPress avanzado por Leswi Aponte."
+  description="Desarrollo de sitios WordPress y Elementor, plugins a medida, mantención web, integraciones con APIs y automatizaciones por Leswi Aponte."
 >
   <section class="container page-hero">
     <h1 data-reveal>Cómo puedo ayudarte</h1>
     <p data-reveal data-delay="90">
-      Desde el diseño y desarrollo de tu plataforma web hasta integraciones, automatizaciones y flujos con inteligencia artificial que ahorran horas cada semana.
+      Desde el desarrollo de tu sitio WordPress hasta su mantención, integraciones con otras herramientas y automatizaciones que ahorran trabajo manual.
     </p>
   </section>
 
-  <section class="container section" data-reveal data-delay="140">
-    <ServicesCarousel headingLevel="h2" idPrefix="servicios-page" />
+  <section class="container section">
+    <ServicesGrid headingLevel="h2" />
   </section>
 
   <section class="container section" aria-labelledby="proceso">
@@ -47,7 +47,7 @@ const processSteps = [
       <div>
         <h2 id="proceso">Cómo trabajo</h2>
         <p class="section-subtitle">
-          Un proceso claro y iterativo para pasar de la idea a producción sin fricción técnica.
+          Un proceso claro para pasar de la idea a un sitio publicado y bien mantenido.
         </p>
       </div>
     </div>
@@ -69,9 +69,9 @@ const processSteps = [
   </section>
 
   <section class="container section" data-reveal>
-    <div class="cta cta-beam">
+    <div class="cta">
       <h2>Conversemos sobre tu proyecto</h2>
-      <p>Cuéntame qué necesitas construir, conectar o automatizar y definimos la solución más directa y escalable.</p>
+      <p>Cuéntame qué necesitas construir, mantener o conectar y definimos la solución más directa.</p>
       <a class="button primary" href="/contacto/">
         <span>Contactar</span>
         <Icon name="arrow-up-right" size={16} />

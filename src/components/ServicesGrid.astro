@@ -1,0 +1,54 @@
+---
+interface Props {
+  headingLevel?: 'h2' | 'h3';
+  limit?: number;
+}
+
+const { headingLevel = 'h2', limit } = Astro.props;
+const Heading = headingLevel;
+
+const allServices = [
+  {
+    num: '01',
+    title: 'Sitios WordPress & Elementor',
+    desc: 'Sitios corporativos, landings y tiendas online a medida, con Elementor y Crocoblock (JetEngine), responsivos y fáciles de administrar por tu equipo.',
+  },
+  {
+    num: '02',
+    title: 'Plugins a medida',
+    desc: 'Desarrollo de plugins y funcionalidades propias siguiendo los estándares de WordPress.org, como Kartopin, mi plugin publicado en el directorio oficial.',
+  },
+  {
+    num: '03',
+    title: 'Mantención web',
+    desc: 'Actualizaciones de núcleo, temas y plugins, copias de seguridad, seguridad, corrección de errores y soporte continuo para que tu sitio no se detenga.',
+  },
+  {
+    num: '04',
+    title: 'Integraciones & APIs',
+    desc: 'Conexión entre tu sitio y CRM, pasarelas de pago, formularios y otras herramientas mediante APIs REST y webhooks.',
+  },
+  {
+    num: '05',
+    title: 'Automatizaciones',
+    desc: 'Flujos con n8n, Make y código a medida para seguimiento de contactos, notificaciones, reportes y tareas repetitivas.',
+  },
+  {
+    num: '06',
+    title: 'Rendimiento & UX',
+    desc: 'Auditoría de velocidad, compatibilidad entre dispositivos y navegadores, y mejoras concretas sobre sitios WordPress ya existentes.',
+  },
+];
+
+const services = typeof limit === 'number' ? allServices.slice(0, limit) : allServices;
+---
+
+<div class="svc-grid">
+  {services.map((service, idx) => (
+    <article class="svc-item" data-reveal data-delay={String((idx % 3) * 80)}>
+      <span class="svc-num">{service.num}</span>
+      <Heading class="svc-title">{service.title}</Heading>
+      <p>{service.desc}</p>
+    </article>
+  ))}
+</div>

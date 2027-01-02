@@ -1,11 +1,12 @@
 export const profile = {
   name: 'Leswi Aponte',
   signature: 'leswi.',
-  role: 'Web Developer · Integraciones, Automatizaciones & IA',
-  tagline: 'Desarrollo web moderno, integraciones API, automatizaciones y soluciones con IA.',
+  role: 'Desarrollador WordPress · Plugins, Mantención Web & Automatizaciones',
+  tagline: 'Sitios WordPress a medida, plugins propios, mantención web, integraciones y automatizaciones.',
   description:
-    'Diseño y desarrollo sitios web a medida, tiendas online, integraciones de sistemas, flujos automatizados y soluciones potenciadas con inteligencia artificial.',
+    'Desarrollo sitios WordPress a medida, plugins propios, mantención web, integraciones entre sistemas y automatizaciones que ahorran trabajo manual.',
   email: 'lewisaponte336@gmail.com',
   github: 'https://github.com/leswi-dev',
   linkedin: 'https://www.linkedin.com/in/lewisdev/',
+  kartopinUrl: 'https://wordpress.org/plugins/kartopin/',
 };

@@ -32,6 +32,7 @@ export type Project = {
   gallery?: ProjectMedia[];
   isDraft?: boolean;
   liveUrl?: string;
+  liveLabel?: string;
   repoUrl?: string;
 };
 
@@ -50,15 +51,17 @@ export const projects: Project[] = [
     group: 'Plugins',
     category: 'WordPress Product & UI',
     summary:
-      'Plugin dual para WordPress (antes LS. Interactive IMG) que unifica Imágenes con Hotspots y Mapas Interactivos con zoom en un solo estudio visual bilingüe (ES/EN), ligero y adaptable a cualquier dispositivo.',
+      'Plugin de WordPress publicado en el directorio oficial (antes LS. Interactive IMG) que unifica Imágenes con Hotspots y Mapas Interactivos con zoom en un solo estudio visual bilingüe (ES/EN), ligero y adaptable a cualquier dispositivo.',
     stack: ['WordPress', 'JavaScript', 'UI/UX', 'Elementor', 'i18n'],
     coverImage: '/images/projects/kartopin/map-mode.png',
+    liveUrl: 'https://wordpress.org/plugins/kartopin/',
+    liveLabel: 'Ver en WordPress.org',
     challenge:
       'Muchos sitios web necesitan mostrar ubicaciones en un mapa o explicar las piezas de un producto mediante puntos interactivos, pero suelen depender de herramientas separadas, pesadas o con paneles difíciles de mantener para el cliente.',
     contribution:
-      'Diseñé y desarrollé Kartopin (adaptación de LS. Interactive IMG para su publicación en WordPress.org) con dos modos desde el mismo editor visual: Modo Mapa Interactivo (barra superior opcional, zoom/pan fluido y tarjetas de sede) y Modo Imagen con Hotspots (puntos luminosos, fotos de detalle y botones de acción), con soporte bilingüe español/inglés y cero dependencias externas.',
+      'Diseñé, desarrollé y publiqué Kartopin en WordPress.org (evolución de LS. Interactive IMG) con dos modos desde el mismo editor visual: Modo Mapa Interactivo (barra superior opcional, zoom/pan fluido y tarjetas de sede) y Modo Imagen con Hotspots (puntos luminosos, fotos de detalle y botones de acción), con soporte bilingüe español/inglés y cero dependencias externas.',
     outcome:
-      'Un plugin limpio, rápido y listo para WordPress.org que permite alternar entre mapas y despieces de producto en minutos sin perder las coordenadas de los marcadores, compatible con cualquier pantalla.',
+      'Un plugin limpio y ligero, disponible en el directorio oficial de WordPress, que permite alternar entre mapas y despieces de producto en minutos sin perder las coordenadas de los marcadores, compatible con cualquier pantalla.',
     highlights: [
       'Dos experiencias en un solo editor: Mapa Interactivo con zoom/pan e Imagen / Diagrama con Hotspots.',
       'Controles flotantes traslúcidos, barra superior opcional en modo mapa, colores de acento personalizables y panel inferior en móvil.',
