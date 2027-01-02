@@ -28,7 +28,7 @@
   --accent-ok: #266b56;
   --accent-ok-bg: #e9f5f0;
 
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Poppins', 'Inter', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --radius-sm: 6px;
@@ -1827,3 +1827,15 @@ h1, h2, h3, h4 {
     display: none !important;
   }
 }
+
+/* Estilo WordPress / Elementor + fotos reales de equipo y mapa real */
+.hero__title, .section-title, .stat-value { font-weight: 600 !important; letter-spacing: -0.02em; }
+.doctor-avatar-img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; border: 2px solid #d5e4e7; display: block; }
+.clinic-photo-strip { margin: 0 0 28px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.clinic-photo-strip img { width: 100%; max-height: 300px; object-fit: cover; display: block; }
+.map-card__iframe { width: 100%; height: 290px; border: 0; display: block; }
+@media (max-width: 560px) {
+  .specialty-card__footer, .unit-card__footer { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+}
+
+.model-card__num, .step-card__num, .pillar-card__num, .process-step__num { display: none !important; }

@@ -7,7 +7,7 @@
   <meta name="description" content="Vortex AI responde tus conversaciones de WhatsApp en segundos, agenda citas en tu calendario y actualiza tu CRM automáticamente." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #06080d;
@@ -1211,6 +1211,136 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+    /* Estilo WordPress / Elementor B2B limpio (tema claro + marco oscuro autocontenido) */
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #334155;
+      --text-bright: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-border: rgba(37, 99, 235, 0.35);
+    }
+    body { background: #ffffff !important; color: #334155 !important; }
+    .site-header { background: rgba(255,255,255,0.96) !important; border-bottom: 1px solid #e2e8f0 !important; }
+    .brand { color: #0f172a !important; }
+    .nav-links a, .btn-ghost { color: #334155 !important; }
+    .nav-links a:hover, .btn-ghost:hover { color: #2563eb !important; }
+    .hero { background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%) !important; padding-top: 116px !important; }
+    .hero h1, .section-heading, .value-col h3, .plan-name, .plan-price, .cta-section h2 { color: #0f172a !important; }
+    .hero-lead, .value-col p, .plan-desc, .cta-section p { color: #475569 !important; }
+    .status-line { background: #eff6ff !important; border: 1px solid #bfdbfe !important; color: #1d4ed8 !important; }
+    .btn-primary { background: #2563eb !important; color: #ffffff !important; border-color: #2563eb !important; border-radius: 8px !important; }
+    .btn-primary:hover { background: #1d4ed8 !important; }
+    .btn-outline { background: #ffffff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important; }
+    .btn-outline:hover { background: #f8fafc !important; border-color: #94a3b8 !important; }
+    .scenario-btn { background: #ffffff !important; color: #334155 !important; border: 1px solid #cbd5e1 !important; }
+    .scenario-btn.is-active { background: #2563eb !important; color: #ffffff !important; border-color: #2563eb !important; }
+    .replay-btn { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
+
+    /* Marco del simulador WhatsApp + CRM: variables oscuras autocontenidas con contraste AAA */
+    .app-frame {
+      --bg: #0b1120;
+      --bg-surface: #0f172a;
+      --bg-elevated: #111827;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(148, 163, 184, 0.36);
+      --text: #e2e8f0;
+      --text-bright: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-border: rgba(56, 189, 248, 0.45);
+      --green-soft: rgba(16, 185, 129, 0.16);
+      background: #0b1120 !important;
+      color: #e2e8f0 !important;
+      border: 1px solid #1e293b !important;
+      box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.28) !important;
+    }
+    .app-frame .app-topbar { background: #090e1a !important; border-bottom: 1px solid rgba(148,163,184,0.18) !important; color: #94a3b8 !important; }
+    .app-frame .wa-pane { background: #0b1120 !important; border-right: 1px solid rgba(148,163,184,0.18) !important; }
+    .app-frame .wa-header, .app-frame .wa-footer, .app-frame .crm-header { background: #0f172a !important; border-color: rgba(148,163,184,0.18) !important; }
+    .app-frame .wa-avatar { background: #1e293b !important; color: #f8fafc !important; border-color: rgba(148,163,184,0.3) !important; }
+    .app-frame .wa-badge { background: rgba(148,163,184,0.1) !important; color: #cbd5e1 !important; border-color: rgba(148,163,184,0.28) !important; }
+    .app-frame .msg.client { background: #1e293b !important; border: 1px solid rgba(148,163,184,0.28) !important; color: #f1f5f9 !important; }
+    .app-frame .msg.ai { background: #0c2d48 !important; border: 1px solid rgba(56,189,248,0.42) !important; color: #f8fafc !important; }
+    .app-frame .msg-meta { color: #94a3b8 !important; }
+    .app-frame .msg.ai .msg-meta { color: #7dd3fc !important; }
+    .app-frame .typing-pill { background: #0c2d48 !important; border-color: rgba(56,189,248,0.4) !important; color: #7dd3fc !important; }
+    .app-frame .crm-pane { background: #0f172a !important; }
+    .app-frame .crm-card { background: rgba(30,41,59,0.55) !important; border: 1px solid rgba(148,163,184,0.2) !important; }
+    .app-frame .crm-card-label { color: #94a3b8 !important; }
+    .app-frame .crm-field span { color: #94a3b8 !important; }
+    .app-frame .crm-field strong, .app-frame .crm-title, .app-frame .wa-contact strong, .app-frame .slot-box strong { color: #f8fafc !important; }
+    .app-frame .stage-pill { background: rgba(15,23,42,0.75) !important; border: 1px solid rgba(148,163,184,0.24) !important; color: #cbd5e1 !important; }
+    .app-frame .stage-pill.is-done { background: rgba(16,185,129,0.18) !important; border-color: rgba(52,211,153,0.45) !important; color: #a7f3d0 !important; }
+    .app-frame .stage-pill.is-current { background: rgba(37,99,235,0.28) !important; border-color: rgba(96,165,250,0.65) !important; color: #ffffff !important; }
+    .app-frame .slot-box { background: rgba(15,23,42,0.8) !important; border: 1px solid rgba(148,163,184,0.22) !important; }
+    .app-frame .slot-tag { background: rgba(56,189,248,0.15) !important; color: #e0f2fe !important; border-color: rgba(56,189,248,0.35) !important; }
+    .app-frame .log-list li { color: #cbd5e1 !important; border-color: rgba(148,163,184,0.14) !important; }
+
+    /* Secciones claras, tarjetas de valor y planes (.plan) */
+    .architecture-section, .pricing-section { background: #ffffff !important; }
+    .value-col { background: #f8fafc !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; }
+    .value-num { color: #2563eb !important; }
+    .value-meta { color: #64748b !important; border-top-color: #e2e8f0 !important; }
+    .plan { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 14px !important; box-shadow: 0 4px 16px -8px rgba(15,23,42,0.08); }
+    .plan.featured { background: #ffffff !important; border: 2px solid #2563eb !important; box-shadow: 0 20px 40px -20px rgba(37,99,235,0.24) !important; }
+    .plan-tag { background: #eff6ff !important; color: #1d4ed8 !important; border-color: #bfdbfe !important; }
+    .plan-period, .plan-note { color: #64748b !important; }
+    .plan-features { border-top-color: #e2e8f0 !important; color: #334155 !important; }
+    .plan-features li::before { color: #2563eb !important; }
+    .billing-toggle { background: #f1f5f9 !important; border-color: #cbd5e1 !important; }
+    .billing-btn { color: #475569 !important; }
+    .billing-btn.is-active { background: #2563eb !important; color: #ffffff !important; }
+    .cta-section { background: #f8fafc !important; border-top: 1px solid #e2e8f0 !important; }
+
+    /* Footer de ancho completo limpio (sin caja oscura flotante) */
+    .site-footer {
+      max-width: none !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 28px clamp(20px, 6vw, 96px) !important;
+      background: #0f172a !important;
+      color: #cbd5e1 !important;
+      border-top: 1px solid #1e293b !important;
+    }
+    .site-footer a { color: #94a3b8 !important; }
+
+    /* Modal limpio en tema claro */
+    .modal { background: #ffffff !important; border: 1px solid #e2e8f0 !important; color: #0f172a !important; }
+    .modal h3, .modal label { color: #0f172a !important; }
+    .modal input, .modal select { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; }
+    .modal-close { color: #475569 !important; border-color: #cbd5e1 !important; }
+
+    .wp-team-section { padding: 72px clamp(20px, 4vw, 48px); background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+    .wp-team-inner { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
+    .wp-team-copy h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: #0f172a; margin: 0 0 14px; line-height: 1.2; }
+    .wp-team-copy p { color: #475569; line-height: 1.7; margin: 0 0 20px; }
+    .wp-check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; color: #1e293b; font-weight: 500; font-size: 0.95rem; }
+    .wp-check-list li::before { content: "✓"; color: #2563eb; font-weight: 700; margin-right: 10px; }
+    .wp-team-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .wp-team-photos img { width: 100%; height: 260px; object-fit: cover; object-position: center top; border-radius: 12px; border: 1px solid #e2e8f0; display: block; }
+    @media (max-width: 860px) { .wp-team-inner, .wp-team-photos { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      html, body { overflow-x: hidden; }
+      .site-header { padding-inline: 16px !important; }
+      .header-actions .btn-ghost { display: none !important; }
+      .status-line { max-width: 100%; font-size: 0.72rem; text-align: center; }
+      .scenario-tabs { width: 100%; flex-wrap: wrap; }
+      .scenario-btn { flex: 1 1 100%; text-align: left; }
+      .app-topbar { font-size: 0.65rem; flex-wrap: wrap; gap: 6px; }
+      .pipeline-stages { grid-template-columns: 1fr !important; }
+    }
+
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="/demos/_shared/demo-bar.css" />
@@ -1243,8 +1373,8 @@
   <main>
     <!-- Hero + Three.js Particle Lattice + Live WhatsApp/CRM App Frame -->
     <section class="hero" aria-label="Vortex AI plataforma">
-      <div class="hero-fallback-grid" aria-hidden="true"></div>
-      <canvas id="hero-webgl" aria-hidden="true"></canvas>
+      
+      
 
       <div class="hero-inner">
         <div class="hero-copy">
@@ -1373,13 +1503,12 @@
 
     <!-- 3-Column Editorial Value Architecture -->
     <section class="architecture-section" id="arquitectura" aria-labelledby="arch-heading">
-      <div class="section-eyebrow">Arquitectura operativa</div>
       <h2 class="section-heading" id="arch-heading">Diseñado para cerrar conversaciones, no para dejar mensajes en visto.</h2>
 
       <div class="value-grid">
         <article class="value-col">
           <div>
-            <span class="value-num">01 / CONVERSACIÓN</span>
+            <span class="value-num">Atención por WhatsApp</span>
             <h3>Respuestas humanas con contexto de tu negocio</h3>
             <p>
               Entrena al asistente con tu catálogo, tarifas, políticas y tono de marca en minutos. Entiende notas de voz, preguntas compuestas y objeciones reales sin sonar a menú numérico.
@@ -1390,7 +1519,7 @@
 
         <article class="value-col">
           <div>
-            <span class="value-num">02 / AGENDA</span>
+            <span class="value-num">Agenda conectada</span>
             <h3>Disponibilidad real y recordatorios automáticos</h3>
             <p>
               Consulta huecos libres en Google Calendar, Calendly o tu sistema clínico, reserva la cita en la misma conversación y envía recordatorios 24 horas antes para reducir inasistencias.
@@ -1401,7 +1530,7 @@
 
         <article class="value-col">
           <div>
-            <span class="value-num">03 / CRM</span>
+            <span class="value-num">Sincronización CRM</span>
             <h3>Pipeline actualizado sin copiar y pegar</h3>
             <p>
               Cada contacto se clasifica por intención, presupuesto y etapa comercial. Sincroniza con HubSpot, Pipedrive o tu CRM interno y escala a un asesor humano cuando detecta cierre de alto valor.
@@ -1413,23 +1542,22 @@
     </section>
 
     <!-- Metrics Strip -->
-    <section class="metrics-strip" aria-label="Métricas operativas">
-      <div class="metrics-inner">
-        <div class="metric-cell">
-          <div class="metric-val">1.8 s</div>
-          <div class="metric-label">Tiempo medio de primera respuesta</div>
+    <section class="wp-team-section" aria-label="Equipos que trabajan con Vortex">
+      <div class="wp-team-inner">
+        <div class="wp-team-copy">
+          <h2>Pensado para equipos que atienden clientes cada día</h2>
+          <p>
+            Conecta tu número oficial de WhatsApp Business con Google Calendar, HubSpot o el CRM de tu empresa. Tu equipo mantiene el control total de cada conversación y puede intervenir en cualquier momento.
+          </p>
+          <ul class="wp-check-list">
+            <li>Integración con WhatsApp Cloud API y webhooks REST</li>
+            <li>Sincronización de agenda en tiempo real</li>
+            <li>Historial completo y derivación rápida a un asesor humano</li>
+          </ul>
         </div>
-        <div class="metric-cell">
-          <div class="metric-val">24 / 7</div>
-          <div class="metric-label">Cobertura continua sin turnos extra</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-val">-42%</div>
-          <div class="metric-label">Reducción de citas perdidas por no-show</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-val">99.95%</div>
-          <div class="metric-label">Disponibilidad sobre WhatsApp Cloud API</div>
+        <div class="wp-team-photos">
+          <img src="./images/hero-team.jpg" alt="Equipo revisando atención al cliente y métricas en oficina" width="1200" height="760" loading="lazy" />
+          <img src="./images/support-desk.jpg" alt="Asesora coordinando citas con clientes desde su escritorio" width="1000" height="680" loading="lazy" />
         </div>
       </div>
     </section>
@@ -1438,7 +1566,6 @@
     <section class="pricing-section" id="precios" aria-labelledby="pricing-heading">
       <div class="pricing-head">
         <div>
-          <div class="section-eyebrow">Precios transparentes</div>
           <h2 class="section-heading" id="pricing-heading" style="margin-bottom: 0;">Escala según tus conversaciones reales.</h2>
         </div>
 
@@ -1574,142 +1701,7 @@
   <script type="module">
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Real Three.js WebGL Interactive Particle / Wave Lattice Hero
-    async function initWebGLHero() {
-      const canvas = document.getElementById('hero-webgl');
-      const hero = canvas.parentElement;
-      try {
-        const THREE = await import('https://unpkg.com/three@0.169.0/build/three.module.js');
-
-        const renderer = new THREE.WebGLRenderer({
-          canvas,
-          antialias: true,
-          alpha: true,
-          powerPreference: 'high-performance'
-        });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
-        camera.position.set(0, 3.2, 9.5);
-        camera.lookAt(0, -0.4, 0);
-
-        const cols = 46;
-        const rows = 28;
-        const count = cols * rows;
-        const positions = new Float32Array(count * 3);
-        const baseY = new Float32Array(count);
-        const colors = new Float32Array(count * 3);
-
-        const colorLow = new THREE.Color(0x1e293b);
-        const colorHigh = new THREE.Color(0x38bdf8);
-
-        let idx = 0;
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const x = (c - cols / 2) * 0.44;
-            const z = (r - rows / 2) * 0.44;
-            positions[idx * 3] = x;
-            positions[idx * 3 + 1] = 0;
-            positions[idx * 3 + 2] = z;
-            baseY[idx] = 0;
-
-            const mix = Math.max(0, 1 - Math.hypot(x, z) / 10);
-            const col = colorLow.clone().lerp(colorHigh, mix * 0.85);
-            colors[idx * 3] = col.r;
-            colors[idx * 3 + 1] = col.g;
-            colors[idx * 3 + 2] = col.b;
-            idx++;
-          }
-        }
-
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-        const mat = new THREE.PointsMaterial({
-          size: 0.055,
-          vertexColors: true,
-          transparent: true,
-          opacity: 0.85,
-          depthWrite: false
-        });
-
-        const points = new THREE.Points(geo, mat);
-        points.position.y = -1.2;
-        scene.add(points);
-
-        // Subtle wireframe horizon mesh beneath points
-        const planeGeo = new THREE.PlaneGeometry(19.5, 11.8, 22, 14);
-        planeGeo.rotateX(-Math.PI / 2);
-        const wireMat = new THREE.MeshBasicMaterial({
-          color: 0x38bdf8,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.045
-        });
-        const wireMesh = new THREE.Mesh(planeGeo, wireMat);
-        wireMesh.position.y = -1.25;
-        scene.add(wireMesh);
-
-        let mouseX = 0;
-        let mouseY = 0;
-        let smoothX = 0;
-        let smoothY = 0;
-
-        window.addEventListener('pointermove', (e) => {
-          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-        }, { passive: true });
-
-        function resize() {
-          const rect = hero.getBoundingClientRect();
-          const w = Math.max(1, rect.width);
-          const h = Math.max(1, rect.height);
-          renderer.setSize(w, h, false);
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-        }
-        resize();
-        window.addEventListener('resize', resize);
-
-        const clock = new THREE.Clock();
-        const posAttr = geo.attributes.position;
-
-        function renderFrame() {
-          const t = prefersReducedMotion ? 0.6 : clock.getElapsedTime() * 0.65;
-          smoothX += (mouseX - smoothX) * 0.04;
-          smoothY += (mouseY - smoothY) * 0.04;
-
-          for (let i = 0; i < count; i++) {
-            const x = posAttr.getX(i);
-            const z = posAttr.getZ(i);
-            const wave =
-              Math.sin(x * 0.45 + t) * 0.34 +
-              Math.cos(z * 0.5 + t * 0.8) * 0.28 +
-              Math.sin((x + z) * 0.25 - t * 0.5) * 0.18;
-            posAttr.setY(i, wave);
-          }
-          posAttr.needsUpdate = true;
-
-          points.rotation.y = smoothX * 0.12;
-          points.rotation.x = smoothY * 0.05;
-          wireMesh.rotation.y = smoothX * 0.12;
-          wireMesh.rotation.x = smoothY * 0.05;
-
-          renderer.render(scene, camera);
-
-          if (!prefersReducedMotion) {
-            requestAnimationFrame(renderFrame);
-          }
-        }
-        renderFrame();
-      } catch (err) {
-        canvas.style.display = 'none';
-      }
-    }
-
-    initWebGLHero();
+    // Fondo limpio sin canvas WebGL decorativo.
 
     // 2. Live Split WhatsApp + CRM Interactive Scenario Engine
     const SCENARIOS = {

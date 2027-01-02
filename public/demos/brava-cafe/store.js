@@ -204,19 +204,7 @@
         { k: 'Puntuación', v: '87.5 SCA' }
       ],
       recipe: 'Ratio recomendado 1:16 · 15g de café por 240ml de agua a 93°C · Extracción en 2:45 min.',
-      svg: coffeeBagSVG({
-        id: 'huila',
-        aria: 'Bolsa de café Colombia Huila',
-        bgA: '#f5ede2',
-        bgB: '#eadccb',
-        bagColor: '#e9dfd1',
-        bagTop: '#ddd0be',
-        accent: '#b84a22',
-        line1: 'Colombia',
-        line2: 'Huila · Lavado',
-        notesLine: 'PANELA · MANDARINA · CACAO',
-        metaLine: '1.850m · Pink Bourbon'
-      })
+      svg: '<img class="brava-photo" src="./images/colombia-huila.jpg" alt="Bolsa de café de especialidad Colombia Huila" loading="lazy" />'
     },
     {
       id: 'etiopia-yirgacheffe',
@@ -238,19 +226,7 @@
         { k: 'Puntuación', v: '89.0 SCA' }
       ],
       recipe: 'Ratio recomendado 1:17 · 15g de café por 255ml de agua a 94°C · Vertido en 3 pulsos.',
-      svg: coffeeBagSVG({
-        id: 'etiopia',
-        aria: 'Bolsa de café Etiopía Yirgacheffe',
-        bgA: '#eef2ec',
-        bgB: '#e1e8de',
-        bagColor: '#e7e4dc',
-        bagTop: '#d8d4ca',
-        accent: '#3f5d42',
-        line1: 'Etiopía',
-        line2: 'Yirgacheffe',
-        notesLine: 'JAZMÍN · BERGAMOTA · MELOCOTÓN',
-        metaLine: '2.100m · Heirloom Natural'
-      })
+      svg: '<img class="brava-photo" src="./images/etiopia-yirgacheffe.jpg" alt="Granos de café de especialidad Etiopía Yirgacheffe" loading="lazy" />'
     },
     {
       id: 'espresso-casa',
@@ -272,19 +248,7 @@
         { k: 'Puntuación', v: '85.5 SCA' }
       ],
       recipe: 'Dosis 18g in → 36g out · 27–30 segundos a 92°C y 9 bares de presión.',
-      svg: coffeeBagSVG({
-        id: 'espresso',
-        aria: 'Bolsa de café Espresso Casa',
-        bgA: '#f2eae3',
-        bgB: '#e4d6c8',
-        bagColor: '#2d221c',
-        bagTop: '#211610',
-        accent: '#b84a22',
-        line1: 'Espresso',
-        line2: 'Mezcla Casa',
-        notesLine: 'AVELLANA · CHOCOLATE · CARAMELO',
-        metaLine: 'Colombia & Brasil · Crema Densa'
-      })
+      svg: '<img class="brava-photo" src="./images/espresso-casa.jpg" alt="Café recién tostado Espresso Casa" loading="lazy" />'
     },
     {
       id: 'cafetera-v60',
@@ -310,7 +274,7 @@
         ['Compatibilidad', 'Filtros cónicos V60 talla 02'],
         ['Garantía', '2 años Brava Equipamiento']
       ],
-      svg: v60SVG()
+      svg: '<img class="brava-photo" src="./images/v60-ceramica.jpg" alt="Cafetera de filtro V60 en preparación" loading="lazy" />'
     },
     {
       id: 'molino-manual',
@@ -336,7 +300,7 @@
         ['Peso', '465 g con pomo de madera de nogal'],
         ['Garantía', '3 años en fresas y mecanismo']
       ],
-      svg: grinderSVG()
+      svg: '<img class="brava-photo" src="./images/molino-acero.jpg" alt="Molino de café de especialidad en barra" loading="lazy" />'
     },
     {
       id: 'hervidor-cisne',
@@ -362,7 +326,7 @@
         ['Acabado', 'Negro espresso mate con detalles en nogal'],
         ['Garantía', '2 años de cobertura directa']
       ],
-      svg: kettleSVG()
+      svg: '<img class="brava-photo" src="./images/hervidor-cisne.jpg" alt="Hervidor cuello de cisne para café de filtro" loading="lazy" />'
     }
   ];
 

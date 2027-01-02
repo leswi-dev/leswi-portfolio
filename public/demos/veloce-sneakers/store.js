@@ -566,213 +566,22 @@
      Dynamically recolors every colorway & adapts silhouette geometry
      ========================================================================== */
   function renderSneakerSVG(silhouette, cw, view) {
+    const PHOTO_MAP = {
+      runner: './images/strider-01.jpg',
+      urban: './images/metro-low.jpg',
+      trail: './images/trail-terra.jpg',
+      racer: './images/carbon-race.jpg',
+      classic: './images/tempo-pro.jpg',
+      chunky: './images/cloud-glide.jpg'
+    };
+    const src = PHOTO_MAP[silhouette] || './images/strider-01.jpg';
     const c = cw || VELOCE_PRODUCTS[0].colorways[0];
     const mode = view || 'side';
-    const uid = 's' + Math.random().toString(36).slice(2, 8);
-
-    // Subtle transform per gallery view (side / profile-tilt / detail-zoom)
-    let groupTransform = '';
-    if (mode === 'tilt') {
-      groupTransform = 'transform="translate(10, 8) rotate(-4 220 130) scale(0.96)"';
-    } else if (mode === 'detail') {
-      groupTransform = 'transform="translate(-45, -24) scale(1.22)"';
-    }
-
-    // Silhouette-specific midsole & outsole paths
-    let outsolePath = '';
-    let midsolePath = '';
-    let midsoleDetail = '';
-    let upperPath = '';
-    let heelOverlay = '';
-    let toeOverlay = '';
-    let logoMark = '';
-
-    if (silhouette === 'trail') {
-      // Aggressive lugged trail outsole
-      outsolePath = `
-        <path d="M58 196 L388 196 L396 184 L378 190 L368 201 L354 201 L346 193 L332 193 L324 202 L308 202 L300 193 L284 193 L276 202 L260 202 L252 193 L236 193 L228 202 L210 202 L202 193 L186 193 L178 202 L160 202 L152 193 L136 193 L128 202 L110 202 L102 193 L86 193 L78 201 L62 201 Z" fill="${c.outsole}"/>
-      `;
-      midsolePath = `
-        <path d="M54 176 C68 164 130 162 220 164 C300 166 362 162 394 170 C402 174 402 186 392 194 L60 194 C48 192 46 182 54 176 Z" fill="${c.sole}" stroke="${c.outsole}" stroke-opacity="0.18" stroke-width="1.5"/>
-      `;
-      midsoleDetail = `
-        <path d="M88 179 L160 179 L152 187 L82 187 Z" fill="${c.accent}" opacity="0.9"/>
-        <path d="M180 182 L352 182" stroke="${c.secondary}" stroke-width="2" stroke-dasharray="10 6" opacity="0.45"/>
-      `;
-      upperPath = `
-        <path d="M62 174 C54 150 62 110 78 86 C86 76 100 84 114 96 C132 112 152 116 172 104 C188 94 202 74 218 68 C230 64 242 74 256 92 C282 118 326 130 374 142 C394 148 400 162 392 172 Z" fill="${c.primary}" stroke="#0e0f11" stroke-opacity="0.12" stroke-width="1.5"/>
-      `;
-      heelOverlay = `
-        <path d="M62 174 C54 150 60 116 74 96 L112 112 C122 132 118 158 108 174 Z" fill="${c.secondary}"/>
-      `;
-      toeOverlay = `
-        <path d="M324 172 C338 150 364 140 388 152 C398 158 398 168 392 173 Z" fill="${c.secondary}"/>
-        <path d="M58 168 L392 168 L392 175 L58 175 Z" fill="${c.secondary}" opacity="0.85"/>
-      `;
-      logoMark = `
-        <path d="M168 150 L248 118 L264 118 L208 152 L256 152 L248 160 L158 160 Z" fill="${c.accent}"/>
-      `;
-    } else if (silhouette === 'racer') {
-      // Aggressive carbon-plate rocker midsole
-      outsolePath = `
-        <path d="M46 186 C110 198 240 202 396 178 L392 188 C242 208 112 204 52 194 Z" fill="${c.outsole}"/>
-      `;
-      midsolePath = `
-        <path d="M42 166 C98 158 210 154 316 156 C362 156 392 158 404 168 C408 174 402 182 394 185 C258 202 122 198 48 187 C36 183 34 172 42 166 Z" fill="${c.sole}" stroke="#0e0f11" stroke-opacity="0.14" stroke-width="1.5"/>
-      `;
-      midsoleDetail = `
-        <path d="M74 176 C168 172 266 172 374 166" stroke="${c.accent}" stroke-width="4" stroke-linecap="round"/>
-        <path d="M62 182 L134 184 L126 190 L58 188 Z" fill="#0e0f11" opacity="0.8"/>
-      `;
-      upperPath = `
-        <path d="M58 166 C56 140 66 106 80 86 C90 78 106 88 122 100 C142 114 162 112 180 98 C196 86 208 68 222 64 C236 62 248 76 266 96 C296 122 342 132 386 144 C402 150 404 162 394 168 Z" fill="${c.primary}" stroke="#0e0f11" stroke-opacity="0.12" stroke-width="1.5"/>
-      `;
-      heelOverlay = `
-        <path d="M58 166 C56 144 64 114 78 96 L104 114 C108 136 100 156 88 166 Z" fill="${c.secondary}"/>
-      `;
-      toeOverlay = `
-        <path d="M338 166 C352 148 372 142 392 150 C402 156 402 164 394 168 Z" fill="${c.secondary}" opacity="0.22"/>
-      `;
-      logoMark = `
-        <path d="M148 148 L266 106 L284 106 L202 146 L276 146 L264 156 L136 156 Z" fill="${c.accent}"/>
-      `;
-    } else if (silhouette === 'urban' || silhouette === 'classic') {
-      // Clean flat cupsole / vulcanized court profile
-      outsolePath = `
-        <path d="M58 188 L392 188 L390 197 L60 197 Z" fill="${c.outsole}"/>
-      `;
-      midsolePath = `
-        <path d="M56 168 L392 168 C397 168 398 188 392 189 L58 189 C52 189 52 168 56 168 Z" fill="${c.sole}" stroke="#0e0f11" stroke-opacity="0.16" stroke-width="1.5"/>
-      `;
-      midsoleDetail = `
-        <line x1="62" y1="176" x2="386" y2="176" stroke="#0e0f11" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <rect x="74" y="179" width="38" height="5" rx="2.5" fill="${c.accent}"/>
-      `;
-      upperPath = `
-        <path d="M62 168 C58 142 64 108 78 92 C88 84 104 94 120 104 C140 116 162 116 178 104 C194 92 206 76 220 72 C234 70 246 84 264 104 C292 128 338 134 378 144 C394 149 396 160 390 168 Z" fill="${c.primary}" stroke="#0e0f11" stroke-opacity="0.15" stroke-width="1.5"/>
-      `;
-      heelOverlay = `
-        <path d="M62 168 C58 144 64 114 78 96 L108 106 C116 128 112 152 104 168 Z" fill="${c.secondary}"/>
-        <path d="M74 96 L94 94 L100 108 L70 110 Z" fill="${c.accent}"/>
-      `;
-      toeOverlay = `
-        <path d="M316 168 C326 146 352 138 380 145 C394 150 396 160 390 168 Z" fill="${c.secondary}" opacity="0.85"/>
-        ${silhouette === 'classic' ? `
-          <circle cx="338" cy="144" r="1.6" fill="#0e0f11" opacity="0.35"/>
-          <circle cx="348" cy="146" r="1.6" fill="#0e0f11" opacity="0.35"/>
-          <circle cx="358" cy="148" r="1.6" fill="#0e0f11" opacity="0.35"/>
-          <circle cx="344" cy="153" r="1.6" fill="#0e0f11" opacity="0.35"/>
-          <circle cx="354" cy="155" r="1.6" fill="#0e0f11" opacity="0.35"/>
-        ` : ''}
-      `;
-      logoMark = `
-        <path d="M166 150 L248 118 L262 118 L214 148 L252 148 L244 156 L158 156 Z" fill="${c.accent}"/>
-      `;
-    } else if (silhouette === 'chunky') {
-      // Sculpted organic wave chunky sole
-      outsolePath = `
-        <path d="M50 190 C108 202 184 194 246 198 C306 202 362 198 396 184 L394 196 C356 206 300 208 240 204 C178 200 106 206 54 198 Z" fill="${c.outsole}"/>
-      `;
-      midsolePath = `
-        <path d="M48 164 C96 156 158 166 218 160 C278 154 342 156 396 164 C406 168 406 184 394 190 C346 200 288 198 232 194 C168 190 102 198 52 190 C40 186 40 170 48 164 Z" fill="${c.sole}" stroke="#0e0f11" stroke-opacity="0.16" stroke-width="1.5"/>
-      `;
-      midsoleDetail = `
-        <ellipse cx="122" cy="180" rx="34" ry="8" fill="${c.secondary}" opacity="0.35"/>
-        <ellipse cx="242" cy="179" rx="46" ry="7" fill="${c.accent}" opacity="0.88"/>
-        <ellipse cx="342" cy="176" rx="28" ry="6" fill="${c.secondary}" opacity="0.35"/>
-      `;
-      upperPath = `
-        <path d="M58 164 C54 136 66 102 82 84 C94 76 110 88 128 100 C148 114 168 110 184 96 C200 82 212 64 226 62 C240 62 252 78 270 98 C298 124 342 130 384 142 C400 148 402 158 394 166 Z" fill="${c.primary}" stroke="#0e0f11" stroke-opacity="0.14" stroke-width="1.5"/>
-      `;
-      heelOverlay = `
-        <path d="M58 164 C54 140 64 110 80 94 C98 104 124 126 122 164 Z" fill="${c.secondary}"/>
-      `;
-      toeOverlay = `
-        <path d="M312 164 C328 142 356 136 384 144 C400 150 402 158 394 166 Z" fill="${c.secondary}"/>
-      `;
-      logoMark = `
-        <path d="M162 146 C192 126 232 114 274 118 C242 130 218 140 196 150 Z" fill="${c.accent}"/>
-      `;
-    } else {
-      // Default: 'runner' (Veloce Strider 01)
-      outsolePath = `
-        <path d="M52 188 C120 198 258 200 392 184 L390 194 C258 206 120 204 56 196 Z" fill="${c.outsole}"/>
-      `;
-      midsolePath = `
-        <path d="M48 168 C108 160 220 158 320 160 C362 160 390 162 400 172 C404 178 398 186 390 188 C262 200 124 198 54 189 C42 186 40 174 48 168 Z" fill="${c.sole}" stroke="#0e0f11" stroke-opacity="0.14" stroke-width="1.5"/>
-      `;
-      midsoleDetail = `
-        <path d="M76 178 C154 176 236 178 322 174" stroke="${c.accent}" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M84 184 L156 185" stroke="#0e0f11" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
-      `;
-      upperPath = `
-        <path d="M58 168 C54 142 64 106 78 86 C88 76 104 86 120 98 C140 112 160 112 178 98 C194 86 206 68 220 64 C234 62 246 76 264 96 C294 122 338 132 384 144 C400 150 402 162 392 168 Z" fill="${c.primary}" stroke="#0e0f11" stroke-opacity="0.13" stroke-width="1.5"/>
-      `;
-      heelOverlay = `
-        <path d="M58 168 C54 144 62 114 76 96 L108 112 C114 134 108 156 96 168 Z" fill="${c.secondary}"/>
-      `;
-      toeOverlay = `
-        <path d="M328 168 C340 148 364 140 388 148 C400 154 400 162 392 168 Z" fill="${c.secondary}" opacity="0.22"/>
-      `;
-      logoMark = `
-        <path d="M158 150 L254 112 L272 112 L206 148 L266 148 L256 157 L148 157 Z" fill="${c.accent}"/>
-      `;
-    }
-
-    return `
-      <svg viewBox="0 0 440 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración técnica de zapatilla Veloce en color ${c.name}">
-        <defs>
-          <radialGradient id="${uid}-shadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#0e0f11" stop-opacity="0.22"/>
-            <stop offset="70%" stop-color="#0e0f11" stop-opacity="0.06"/>
-            <stop offset="100%" stop-color="#0e0f11" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="${uid}-sheen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
-            <stop offset="50%" stop-color="#ffffff" stop-opacity="0"/>
-            <stop offset="100%" stop-color="#0e0f11" stop-opacity="0.08"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Studio Floor Shadow -->
-        <ellipse cx="222" cy="212" rx="172" ry="14" fill="url(#${uid}-shadow)"/>
-
-        <g ${groupTransform}>
-          <!-- Heel pull tab -->
-          <path d="M74 88 C68 78 72 70 80 72 L90 82 Z" fill="${c.accent}"/>
-
-          <!-- Collar inner lining -->
-          <path d="M84 86 C104 104 136 112 168 102 C154 118 122 120 96 102 Z" fill="${c.lining}"/>
-
-          <!-- Upper base -->
-          ${upperPath}
-
-          <!-- Upper subtle 3D studio sheen -->
-          <path d="M68 156 C86 114 148 118 220 84 C264 116 320 134 384 148 C340 156 180 162 68 156 Z" fill="url(#${uid}-sheen)"/>
-
-          <!-- Heel & Toe Overlays -->
-          ${heelOverlay}
-          ${toeOverlay}
-
-          <!-- Eyestay & Laces -->
-          <path d="M206 72 C222 68 242 84 268 108 L254 118 C230 96 212 84 198 84 Z" fill="${c.secondary}" opacity="0.9"/>
-          <g stroke="${c.lace}" stroke-width="3.6" stroke-linecap="round">
-            <line x1="216" y1="74" x2="230" y2="66"/>
-            <line x1="228" y1="84" x2="243" y2="76"/>
-            <line x1="240" y1="95" x2="256" y2="87"/>
-            <line x1="252" y1="106" x2="268" y2="99"/>
-          </g>
-
-          <!-- Veloce Velocity Mark -->
-          ${logoMark}
-
-          <!-- Midsole & Outsole -->
-          ${outsolePath}
-          ${midsolePath}
-          ${midsoleDetail}
-        </g>
-      </svg>
-    `;
+    let transform = 'scale(1)';
+    if (mode === 'tilt') transform = 'scale(1.06) rotate(-1.5deg)';
+    else if (mode === 'detail') transform = 'scale(1.22)';
+    const alt = 'Zapatilla Veloce en combinación ' + c.name;
+    return `<img class="sneaker-photo" src="${src}" alt="${alt}" loading="lazy" style="transform:${transform};" />`;
   }
 
   /* ==========================================================================

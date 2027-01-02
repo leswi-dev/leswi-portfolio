@@ -631,8 +631,11 @@ button:focus-visible {
 
 /* Prose & Notes */
 .prose-section {
-  max-width: 760px;
   padding-block: 1.5rem 5rem;
+}
+
+.prose-section > * {
+  max-width: 760px;
 }
 
 .prose-section h2,

@@ -26,8 +26,8 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-pill: 999px;
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-sans: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --container: 1200px;
   --header-h: 74px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1902,3 +1902,14 @@ button {
   .brand-sub { display: none; }
   .cart-trigger > span:not(.cart-badge) { display: none; }
 }
+
+/* Estilo WooCommerce / Elementor + fotografías reales de catálogo */
+.hero-title em, .section-title em { font-style: normal; color: var(--terracotta); }
+.brava-photo { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; transition: transform 0.35s ease; }
+.product-visual:hover .brava-photo { transform: scale(1.03); }
+.product-visual, .pdp-visual, .cart-item-visual, .summary-item-visual { padding: 0 !important; overflow: hidden; }
+.product-visual { aspect-ratio: 4 / 3; }
+.pdp-visual { aspect-ratio: 4 / 3; }
+
+.hero-title em, .section-title em, h1 em, h2 em { font-style: normal !important; }
+.hero-badge, .hero-pill { display: none !important; }

@@ -20,7 +20,7 @@
   --error: #a63a32;
   --success: #2f5d46;
 
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Montserrat', 'Inter', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --container: 1260px;
@@ -1672,3 +1672,15 @@ h1, h2, h3, h4 {
 
 /* Precios: el símbolo de moneda no se separa de la cifra */
 .prop-price { white-space: nowrap; }
+
+/* Estilo WordPress / Elementor + fotos reales y correcciones móviles */
+.display-xl, .display-lg, .prop-title, .advisor-name { font-weight: 600 !important; letter-spacing: -0.02em; }
+.prop-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.advisor-portrait { overflow: hidden; border-radius: 8px; aspect-ratio: 4 / 5; background: #e9e4da; }
+.advisor-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.prop-ref, .prop-price, .card-price { white-space: nowrap; }
+.wp-map-embed { margin-top: 1.5rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.wp-map-embed iframe { width: 100%; height: 240px; border: 0; display: block; }
+.btn { border-radius: 6px; }
+
+.eyebrow, .pillar-num, .process-num, .phase-num { display: none !important; }

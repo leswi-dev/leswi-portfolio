@@ -7,7 +7,7 @@
   <meta name="description" content="Comida real lista en 3 minutos. Cocinada cada domingo, entregada el lunes en Madrid y Ciudad de México." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #faf7f2;
@@ -26,8 +26,8 @@
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --font-serif: 'Fraunces', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Poppins', system-ui, sans-serif;
+      --font-sans: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --max-w: 1220px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1140,6 +1140,20 @@
     @media (max-width: 560px) {
       .header-actions .btn-sm { display: none; }
     }
+  
+    /* Estilo WordPress / Elementor + fotos reales de menú */
+    .hero-title, .section-title { font-weight: 600 !important; letter-spacing: -0.02em; }
+    .hero-title em, .manifesto-quote em { font-style: normal; color: var(--terracotta); }
+    .btn { border-radius: 8px; }
+    .dish-card { padding: 0 !important; overflow: hidden; display: flex; flex-direction: column; }
+    .dish-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #ede6da; }
+    .dish-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .dish-card:hover .dish-thumb img { transform: scale(1.03); }
+    .dish-thumb .dish-tag { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.94); color: var(--ink); font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .dish-body { padding: 18px 20px 0; flex: 1; }
+    .dish-card > div:last-child { padding: 0 20px 20px; }
+    .step-item { background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="/demos/_shared/demo-bar.css" />
@@ -1190,7 +1204,6 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Cocina de mercado · Sin suscripción forzada</span>
           <h1 class="hero-title">Comida real lista en <em>3 minutos.</em></h1>
           <p class="hero-lead">
             Cocinada cada domingo, entregada el lunes. Platos equilibrados de temporada preparados con aceite de oliva virgen extra, proteína limpia y vegetales frescos de proximidad.
@@ -1231,7 +1244,6 @@
       <div class="container">
         <div class="section-head-split">
           <div>
-            <span class="eyebrow">Menú de la semana · Entrega lunes</span>
             <h2 class="section-title">Diseña tu semana en segundos</h2>
           </div>
           <p class="section-subtitle">
@@ -1252,8 +1264,8 @@
           <div class="control-group">
             <span class="control-label">Platos por semana</span>
             <div class="segmented" role="group" aria-label="Seleccionar cantidad de platos">
-              <button type="button" class="seg-btn" data-qty="5" aria-pressed="true">5 platos</button>
-              <button type="button" class="seg-btn" data-qty="10" aria-pressed="false">10 platos (-12%)</button>
+              <button type="button" class="seg-btn" data-qty="6" aria-pressed="true">6 platos</button>
+              <button type="button" class="seg-btn" data-qty="12" aria-pressed="false">12 platos (-12%)</button>
             </div>
           </div>
 
@@ -1285,7 +1297,7 @@
           <div class="summary-metric">
             <span>Total semanal</span>
             <strong id="totalPrice">44,50 €</strong>
-            <small id="planLabel">5 platos · Equilibrio</small>
+            <small id="planLabel">6 platos · Equilibrio</small>
           </div>
           <div class="summary-action">
             <button type="button" class="btn btn-terracotta" id="openReserveBtn" style="width: 100%;">
@@ -1304,13 +1316,11 @@
     <section class="section" id="como-funciona">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">El ritual semanal</span>
-          <h2 class="section-title">De la cocina de mercado a tu mesa, sin pasar por el supermercado</h2>
+          <h2 class="section-title">Cómo funciona el pedido semanal</h2>
         </div>
 
         <div class="steps-grid">
           <article class="step-item">
-            <div class="step-num">01</div>
             <h3 class="step-title">Eliges tus platos antes del jueves a medianoche</h3>
             <p class="step-text">
               Cada martes publicamos 15 recetas nuevas de temporada. Puedes quedarte con nuestra curaduría equilibrada o ajustar tus preferencias según tus entrenamientos y agenda.
@@ -1318,7 +1328,6 @@
           </article>
 
           <article class="step-item">
-            <div class="step-num">02</div>
             <h3 class="step-title">Cocinamos en pequeños lotes el domingo</h3>
             <p class="step-text">
               Horneamos verduras de huerta local, sellamos proteínas a baja temperatura y abatimos el calor en minutos para conservar textura, sabor y nutrientes sin recurrir a conservantes.
@@ -1326,7 +1335,6 @@
           </article>
 
           <article class="step-item">
-            <div class="step-num">03</div>
             <h3 class="step-title">Recibes el lunes y disfrutas en 3 minutos</h3>
             <p class="step-text">
               Entregamos en transporte refrigerado en Madrid y Ciudad de México. Solo perforas el film compostable, calientas en microondas o sartén y comes como en casa.
@@ -1363,8 +1371,7 @@
     <section class="section" id="clientes">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Quienes ya comen con Bocado</span>
-          <h2 class="section-title">Semanas más ligeras para gente con agenda llena</h2>
+          <h2 class="section-title">Opiniones de clientes semanales</h2>
         </div>
 
         <div class="stories-grid">
@@ -1373,7 +1380,7 @@
               “Dejé de improvisar cenas a las diez de la noche. El salmón al miso y las lentejas con calabaza saben exactamente a comida hecha en casa, sin sensación pesada.”
             </p>
             <div class="story-author">
-              <strong>Sofía Morales</strong>
+              <strong>Beatriz Herrera</strong>
               <span>Arquitecta · Chamberí, Madrid · Plan Equilibrio (10 platos)</span>
             </div>
           </article>
@@ -1406,7 +1413,6 @@
       <div class="container">
         <div class="coverage-box">
           <div>
-            <span class="eyebrow">Entregas cada lunes</span>
             <h2 class="section-title" style="margin-bottom: 14px;">Comprueba si llegamos a tu puerta</h2>
             <p class="section-subtitle">
               Repartimos con flota refrigerada propia en Madrid capital, Pozuelo, Majadahonda, Alcobendas y en zonas centrales de Ciudad de México (Roma, Condesa, Polanco, Juárez, Del Valle y Santa Fe).
@@ -1464,7 +1470,6 @@
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <span class="eyebrow" style="margin-bottom: 8px;">Resumen de tu caja</span>
           <h3 id="modalTitle" class="section-title" style="font-size: 28px;">Reserva tu lunes</h3>
         </div>
         <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar ventana">×</button>
@@ -1551,6 +1556,16 @@
               carbs: 52,
               fat: 18,
               allergens: 'Soja'
+            },
+            {
+              name: 'Bowl de garbanzos tostados, boniato y arroz integral',
+              tag: 'Fibra · Cocina casera',
+              desc: 'Garbanzos al horno con comino suave, boniato asado, espinacas frescas, arroz integral y salsa de yogur y limón.',
+              kcal: 490,
+              protein: 24,
+              carbs: 58,
+              fat: 16,
+              allergens: 'Lácteos'
             }
           ]
         },
@@ -1608,6 +1623,16 @@
               carbs: 39,
               fat: 22,
               allergens: 'Pescado, sésamo'
+            },
+            {
+              name: 'Pollo teriyaki con edamame, brócoli y arroz integral',
+              tag: '50g proteína',
+              desc: 'Pechuga de pollo jugosa glaseada en salsa teriyaki baja en azúcar, edamame al vapor, brócoli y arroz integral.',
+              kcal: 585,
+              protein: 50,
+              carbs: 52,
+              fat: 16,
+              allergens: 'Soja, sésamo'
             }
           ]
         },
@@ -1665,6 +1690,16 @@
               carbs: 55,
               fat: 16,
               allergens: 'Soja'
+            },
+            {
+              name: 'Bowl tibio de quinoa, aguacate y garbanzos especiados',
+              tag: '100% vegetal',
+              desc: 'Quinoa tricolor, garbanzos crujientes al horno, aguacate fresco, boniato asado y aliño de lima y cilantro.',
+              kcal: 510,
+              protein: 22,
+              carbs: 56,
+              fat: 21,
+              allergens: 'Sin alérgenos mayores'
             }
           ]
         }
@@ -1672,7 +1707,7 @@
 
       const state = {
         plan: 'equilibrio',
-        qty: 5,
+        qty: 6,
         city: 'madrid'
       };
 
@@ -1698,7 +1733,7 @@
         const avgProtein = Math.round(dishes.reduce((sum, d) => sum + d.protein, 0) / dishes.length);
 
         const basePrice = state.city === 'madrid' ? planObj.priceEur : planObj.priceMxn;
-        const discount = state.qty === 10 ? 0.88 : 1;
+        const discount = state.qty === 12 ? 0.88 : 1;
         const unitPrice = basePrice * discount;
         const total = unitPrice * state.qty;
 
@@ -1706,19 +1741,19 @@
         avgProteinEl.textContent = avgProtein + ' g';
         perMealPriceEl.textContent = formatCurrency(unitPrice, state.city);
         totalPriceEl.textContent = formatCurrency(total, state.city);
-        savingsNoteEl.textContent = state.qty === 10 ? '12% de ahorro aplicado · Envío gratis' : 'Envío refrigerado incluido';
+        savingsNoteEl.textContent = state.qty === 12 ? '12% de ahorro aplicado · Envío gratis' : 'Envío refrigerado incluido';
         planLabelEl.textContent = `${state.qty} platos · ${planObj.label}`;
 
-        const portionNote = state.qty === 10 ? '× 2 raciones en tu caja' : '× 1 ración en tu caja';
+        const portionNote = state.qty === 12 ? '× 2 raciones en tu caja' : '× 1 ración en tu caja';
 
         dishesGridEl.innerHTML = dishes.map((dish, idx) => `
           <article class="dish-card">
-            <div>
-              <div class="dish-top">
-                <span class="dish-num">0${idx + 1}</span>
-                <span class="dish-tag">${dish.tag}</span>
-              </div>
-              <h3 class="dish-name" style="margin-top: 14px;">${dish.name}</h3>
+            <div class="dish-thumb">
+              <img src="./images/plato-${(idx % 6) + 1}.jpg" alt="${dish.name}" loading="lazy" />
+              <span class="dish-tag">${dish.tag}</span>
+            </div>
+            <div class="dish-body">
+              <h3 class="dish-name">${dish.name}</h3>
               <p class="dish-desc">${dish.desc}</p>
             </div>
             <div>
@@ -1868,7 +1903,7 @@
         const listEl = document.getElementById('modalSummaryList');
         const planObj = MENU_DATA[state.plan];
         const basePrice = state.city === 'madrid' ? planObj.priceEur : planObj.priceMxn;
-        const unitPrice = basePrice * (state.qty === 10 ? 0.88 : 1);
+        const unitPrice = basePrice * (state.qty === 12 ? 0.88 : 1);
         const total = unitPrice * state.qty;
 
         listEl.innerHTML = `

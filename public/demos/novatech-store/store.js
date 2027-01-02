@@ -106,11 +106,7 @@
       onSale: true,
       stock: 'En stock · Envío 24h',
       image: './images/camera.jpg',
-      gallery: [
-        { src: './images/camera.jpg', label: 'Vista Frontal' },
-        { src: './images/lens.jpg', label: 'Montura Óptica' },
-        { src: './images/dial.jpg', label: 'Flujo de Trabajo' }
-      ],
+      gallery: [{ src: './images/camera.jpg', label: 'Cámara NovaCam X1' }],
       variantTitle: 'Configuración',
       variants: [
         { label: 'Cuerpo Solo (Negro Carbón)', priceDelta: 0 },
@@ -142,11 +138,7 @@
       onSale: true,
       stock: 'En stock · Envío 24h',
       image: './images/lens.jpg',
-      gallery: [
-        { src: './images/lens.jpg', label: 'Óptica 35mm' },
-        { src: './images/camera.jpg', label: 'Montado en X1' },
-        { src: './images/dial.jpg', label: 'Control Preciso' }
-      ],
+      gallery: [{ src: './images/lens.jpg', label: 'Lente OptiPrime 35mm' }],
       variantTitle: 'Montura',
       variants: [
         { label: 'Montura E (Full-Frame)', priceDelta: 0 },
@@ -178,11 +170,7 @@
       onSale: true,
       stock: 'En stock · Envío 24h',
       image: './images/headphones.jpg',
-      gallery: [
-        { src: './images/headphones.jpg', label: 'Titanio Natural' },
-        { src: './images/dial.jpg', label: 'Setup Escritorio' },
-        { src: './images/camera.jpg', label: 'Monitoreo Rodaje' }
-      ],
+      gallery: [{ src: './images/headphones.jpg', label: 'Auriculares Auralis ANC' }],
       variantTitle: 'Acabado',
       variants: [
         { label: 'Titanio Natural', priceDelta: 0 },
@@ -214,11 +202,7 @@
       onSale: false,
       stock: 'En stock · Envío 24h',
       image: './images/dial.jpg',
-      gallery: [
-        { src: './images/dial.jpg', label: 'Aluminio CNC' },
-        { src: './images/headphones.jpg', label: 'Escritorio Pro' },
-        { src: './images/camera.jpg', label: 'Postproducción' }
-      ],
+      gallery: [{ src: './images/dial.jpg', label: 'Controlador CNC' }],
       variantTitle: 'Conectividad',
       variants: [
         { label: 'USB-C Cableado (Baja Latencia)', priceDelta: 0 },
@@ -248,12 +232,8 @@
       featured: false,
       onSale: true,
       stock: 'Últimas 4 unidades',
-      image: CINEMA_CAM_SVG,
-      gallery: [
-        { src: CINEMA_CAM_SVG, label: 'Cuerpo Cinema S2' },
-        { src: './images/lens.jpg', label: 'Óptica Compatible' },
-        { src: './images/camera.jpg', label: 'Ecosistema NovaCam' }
-      ],
+      image: './images/cinema-cam.jpg',
+      gallery: [{ src: './images/cinema-cam.jpg', label: 'Cuerpo Cinema S2 6K' }],
       variantTitle: 'Paquete',
       variants: [
         { label: 'Cuerpo Cine Base', priceDelta: 0 },
@@ -283,12 +263,8 @@
       featured: false,
       onSale: false,
       stock: 'En stock · Envío 24h',
-      image: STUDIO_MIC_SVG,
-      gallery: [
-        { src: STUDIO_MIC_SVG, label: 'VozCore Estudio' },
-        { src: './images/headphones.jpg', label: 'Combo Podcast' },
-        { src: './images/dial.jpg', label: 'Control de Ganancia' }
-      ],
+      image: './images/studio-mic.jpg',
+      gallery: [{ src: './images/studio-mic.jpg', label: 'Micrófono VozCore' }],
       variantTitle: 'Kit',
       variants: [
         { label: 'Solo Micrófono + Base de Escritorio', priceDelta: 0 },

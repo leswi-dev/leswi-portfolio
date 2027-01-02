@@ -1870,3 +1870,15 @@ button {
     transform: translateX(-50%) translateY(0);
   }
 }
+
+/* Estilo WooCommerce / Elementor + fotografía real de zapatillas */
+.sneaker-photo { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; border-radius: inherit; }
+.hero-stage, .product-stage, .card-visual, .pdp-stage, .cart-item-thumb, .summary-thumb { padding: 0 !important; overflow: hidden; }
+.hero-stage { aspect-ratio: 16 / 11; }
+.card-visual, .product-stage { aspect-ratio: 4 / 3; }
+.pdp-stage { aspect-ratio: 4 / 3; }
+.eyebrow-dot, .pill-dot { display: none; }
+
+.product-card-visual, .product-visual, .card-visual, .product-stage { position: relative !important; }
+.product-tag { position: absolute !important; top: 12px !important; left: 12px !important; z-index: 4 !important; margin: 0 !important; box-shadow: 0 2px 8px rgba(0,0,0,0.14); }
+.eyebrow, .section-eyebrow, .kicker { display: none !important; }

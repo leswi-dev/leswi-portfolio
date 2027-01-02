@@ -7,7 +7,7 @@
   <meta name="description" content="Aura One. Auriculares inalámbricos flagship con driver de berilio de 45mm, cancelación activa adaptativa de -46 dB y chasis de titanio grado 5." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #08090c;
@@ -20,9 +20,9 @@
       --text-muted: #8c8881;
       --accent: #d4a373;
       --accent-soft: rgba(212, 163, 115, 0.14);
-      --font-display: 'Syne', sans-serif;
+      --font-display: 'Montserrat', 'Inter', sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --font-mono: 'Inter', sans-serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -1122,6 +1122,26 @@
       .spectrum-labels span:nth-child(2),
       .spectrum-labels span:nth-child(4) { display: none; }
     }
+  
+    /* Estilo WordPress / Elementor + galería real */
+    .stage-photo-wrap { display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #14171f; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; min-height: auto !important; cursor: default !important; }
+    .stage-main-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; transition: filter 0.3s ease; }
+    .stage-thumbs { display: flex; gap: 10px; }
+    .stage-thumb { width: 84px; height: 56px; padding: 0; border-radius: 8px; overflow: hidden; border: 2px solid transparent; background: #0e1015; cursor: pointer; opacity: 0.72; transition: opacity 0.2s, border-color 0.2s; }
+    .stage-thumb.is-active, .stage-thumb:hover { opacity: 1; border-color: #d4a373; }
+    .stage-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stage-photo-wrap .stage-hud-bottom { position: static !important; padding: 4px 2px 0; display: flex; justify-content: space-between; font-size: 0.8rem; color: rgba(230,223,213,0.72); }
+    .mode-btn { white-space: nowrap; }
+    @media (max-width: 640px) {
+      .mode-switch { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .mode-btn { font-size: 0.76rem; padding: 10px 8px; text-align: center; }
+      .spec-val, .sound-stat strong { white-space: nowrap; font-size: 0.92rem; }
+    }
+
+  
+    .hero { min-height: auto !important; padding: 112px clamp(20px, 4vw, 48px) 76px !important; }
+    .site-footer { padding-bottom: 36px !important; }
+
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="/demos/_shared/demo-bar.css" />
@@ -1132,7 +1152,7 @@
   <header class="site-header">
     <a href="#" class="brand" aria-label="Aura One inicio">
       <span class="brand-mark">AURA</span>
-      <span class="brand-series">ONE · 01</span>
+      <span class="brand-series">ONE</span>
     </a>
     <nav class="nav-links" aria-label="Navegación principal">
       <a href="#acustica">Acústica</a>
@@ -1146,8 +1166,7 @@
     <!-- Hero + Real Three.js 3D Interactive Canvas -->
     <section class="hero" aria-label="Presentación Aura One">
       <div class="hero-copy">
-        <div class="eyebrow">Serie Flagship 2026</div>
-        <h1>Silencio esculpido en titanio.</h1>
+        <h1>Auriculares inalámbricos con cancelación de ruido.</h1>
         <p class="hero-lead">
           Drivers de berilio puro de 45 mm, cancelación adaptativa de -46 dB y audio espacial calibrado en cámara anecoica. Diseñados para desaparecer entre tú y la grabación original.
         </p>
@@ -1181,34 +1200,26 @@
         </div>
       </div>
 
-      <div class="stage-wrap" id="stage-wrap" aria-label="Vista 3D interactiva de Aura One">
-        <canvas id="hero-canvas"></canvas>
-
-        <!-- Graceful SVG fallback if WebGL is unavailable -->
-        <div class="fallback-svg-wrap" id="fallback-svg-wrap" aria-hidden="true">
-          <svg viewBox="0 0 420 420" width="340" height="340" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="fb-metal" x1="0" y1="0" x2="1" y2="1">
-                <stop id="fb-stop-1" offset="0%" stop-color="#646a75" />
-                <stop id="fb-stop-2" offset="100%" stop-color="#22252c" />
-              </linearGradient>
-            </defs>
-            <path d="M92 220 C92 104, 328 104, 328 220" stroke="url(#fb-metal)" stroke-width="24" stroke-linecap="round" />
-            <path d="M112 220 C112 126, 308 126, 308 220" stroke="#181a20" stroke-width="10" stroke-linecap="round" />
-            <rect x="66" y="210" width="54" height="126" rx="27" fill="url(#fb-metal)" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
-            <rect x="300" y="210" width="54" height="126" rx="27" fill="url(#fb-metal)" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
-            <rect x="114" y="220" width="22" height="106" rx="11" fill="#17181d" />
-            <rect x="284" y="220" width="22" height="106" rx="11" fill="#17181d" />
-          </svg>
-        </div>
-
-        <div class="stage-hud-top">
-          <span id="stage-finish-code">TI-G5 · ANODIZADO MATE</span>
-          <span>45MM BERILIO</span>
+      <div class="stage-wrap stage-photo-wrap" id="stage-wrap" aria-label="Galería de producto Aura One">
+        <img
+          id="hero-product-img"
+          src="./images/hero-headphones.jpg"
+          alt="Auriculares inalámbricos Aura One en acabado Titanio Oscuro"
+          class="stage-main-img"
+          width="1400"
+          height="900"
+        />
+        <div class="stage-thumbs">
+          <button type="button" class="stage-thumb is-active" data-img="./images/hero-headphones.jpg" data-finish="titanium" aria-label="Vista Titanio Oscuro">
+            <img src="./images/hero-headphones.jpg" alt="Acabado Titanio Oscuro" />
+          </button>
+          <button type="button" class="stage-thumb" data-img="./images/detail-headphones.jpg" data-finish="silver" aria-label="Vista Plata Cepillada">
+            <img src="./images/detail-headphones.jpg" alt="Acabado Plata Cepillada" />
+          </button>
         </div>
         <div class="stage-hud-bottom">
-          <span class="stage-hint">Arrastra para rotar 360°</span>
-          <span>284 G</span>
+          <span id="stage-finish-code">Acabado: Titanio Oscuro</span>
+          <span>284 g · USB-C</span>
         </div>
       </div>
     </section>
@@ -1216,12 +1227,11 @@
     <!-- Acoustic Craftsmanship Full-Bleed Split -->
     <section class="craft-section" id="acustica" aria-labelledby="craft-heading">
       <div class="craft-media">
-        <img src="./images/hero-headphones.jpg" alt="Detalle macro de los auriculares Aura One sobre superficie oscura de estudio" loading="eager" />
+        <img src="./images/detail-headphones.jpg" alt="Detalle lateral de los auriculares Aura One sobre superficie oscura" loading="lazy" />
       </div>
 
       <div class="craft-content">
-        <div class="eyebrow">Arquitectura Acústica</div>
-        <h2 class="section-title" id="craft-heading">Cada micra calibrada para la fidelidad.</h2>
+        <h2 class="section-title" id="craft-heading">Diseño acústico pensado para uso diario y estudio</h2>
         <p class="section-desc">
           Mecanizados a partir de un bloque sólido de titanio grado 5 con cámaras traseras ventiladas que eliminan resonancias estacionarias. Almohadillas magnéticas de cuero napa diseñadas para horas de escucha sin fatiga.
         </p>
@@ -1263,7 +1273,6 @@
     <section class="sound-section" id="cancelacion" aria-labelledby="sound-heading">
       <div class="sound-header">
         <div class="sound-header-copy">
-          <div class="eyebrow">Control Acústico Activo</div>
           <h2 class="section-title" id="sound-heading">Domina el entorno al instante.</h2>
           <p class="section-desc" style="margin-bottom: 0;">
             Alterna entre aislamiento absoluto y transparencia acústica natural. Selecciona un escenario real para observar la atenuación por banda de frecuencia.
@@ -1358,7 +1367,6 @@
     <section class="specs-section" id="especificaciones" aria-labelledby="specs-heading">
       <div class="specs-inner">
         <div>
-          <div class="eyebrow">Ficha Técnica</div>
           <h2 class="section-title" id="specs-heading">Especificaciones</h2>
           <p class="section-desc" style="margin-bottom: 0;">
             Diseñados para estudio, viaje intercontinental y escucha crítica inalámbrica o por cable USB-C sin pérdidas.
@@ -1397,7 +1405,7 @@
     <!-- Final CTA -->
     <section class="cta-band" aria-label="Reserva Aura One">
       <div class="eyebrow" style="justify-content: center;">Lote de lanzamiento · Unidades numeradas</div>
-      <h2>Escucha el silencio real.</h2>
+      <h2>Reserva tus Aura One</h2>
       <p>Envío prioritario asegurado, 30 días de prueba en estudio o en casa y garantía directa de 3 años.</p>
       <button type="button" class="btn-primary" data-open-drawer>Reservar Aura One — $549</button>
     </section>
@@ -1467,7 +1475,6 @@
     </div>
 
     <div class="drawer-confirm" id="drawer-confirm-view">
-      <div class="eyebrow">Reserva confirmada</div>
       <h3 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--text-bright); margin-bottom: 10px;">
         Tu Aura One está apartado.
       </h3>
@@ -1566,475 +1573,26 @@
       btn.addEventListener('click', () => applyFinish(btn.dataset.finish));
     });
 
-    // Three.js 3D Interactive Headphone Assembly
-    async function initThreeHero() {
-      const canvas = document.getElementById('hero-canvas');
-      const stage = document.getElementById('stage-wrap');
-      const fallback = document.getElementById('fallback-svg-wrap');
-
-      try {
-        const THREE = await import('https://unpkg.com/three@0.169.0/build/three.module.js');
-
-        const renderer = new THREE.WebGLRenderer({
-          canvas,
-          antialias: true,
-          alpha: true,
-          powerPreference: 'high-performance'
-        });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.18;
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-        camera.position.set(0, 0.15, 6.2);
-
-        // Procedural studio reflection environment for rich, solid brushed metal highlights
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        const envScene = new THREE.Scene();
-        envScene.background = new THREE.Color(0x282d38);
-
-        const stripMat1 = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const strip1 = new THREE.Mesh(new THREE.PlaneGeometry(16, 4), stripMat1);
-        strip1.position.set(0, 6, 4);
-        strip1.rotation.x = Math.PI / 3;
-        envScene.add(strip1);
-
-        const stripMat2 = new THREE.MeshBasicMaterial({ color: 0xffd7ad });
-        const strip2 = new THREE.Mesh(new THREE.PlaneGeometry(10, 5), stripMat2);
-        strip2.position.set(-7, 2, -1);
-        strip2.rotation.y = Math.PI / 2;
-        envScene.add(strip2);
-
-        const stripMat3 = new THREE.MeshBasicMaterial({ color: 0x9ec0f0 });
-        const strip3 = new THREE.Mesh(new THREE.PlaneGeometry(10, 5), stripMat3);
-        strip3.position.set(7, 0, -2);
-        strip3.rotation.y = -Math.PI / 2;
-        envScene.add(strip3);
-
-        scene.environment = pmrem.fromScene(envScene, 0.04).texture;
-        pmrem.dispose();
-
-        // Studio Lights
-        const hemiLight = new THREE.HemisphereLight(0xf6efe6, 0x161922, 0.85);
-        scene.add(hemiLight);
-
-        const keyLight = new THREE.DirectionalLight(0xfff5ea, 2.6);
-        keyLight.position.set(4.5, 5.5, 5);
-        scene.add(keyLight);
-
-        const fillLight = new THREE.DirectionalLight(0xb8c8e8, 1.1);
-        fillLight.position.set(-5, 1.5, 3);
-        scene.add(fillLight);
-
-        const rimLight = new THREE.PointLight(FINISHES.titanium.rimColor, 6.5, 16);
-        rimLight.position.set(-2.5, 2.6, -4.2);
-        scene.add(rimLight);
-
-        const underLight = new THREE.PointLight(0xffffff, 1.4, 10);
-        underLight.position.set(0, -3.5, 2.5);
-        scene.add(underLight);
-
-        // Procedural Canvas Textures (Brushed Metal + Micro-Perforated Acoustic Grille + Contact Shadow)
-        function createBrushedTexture() {
-          const c = document.createElement('canvas');
-          c.width = 512; c.height = 512;
-          const g = c.getContext('2d');
-          g.fillStyle = '#808080';
-          g.fillRect(0, 0, 512, 512);
-          for (let y = 0; y < 512; y++) {
-            const v = 112 + Math.floor(Math.random() * 34);
-            g.fillStyle = `rgb(${v},${v},${v})`;
-            g.fillRect(0, y, 512, 1);
-          }
-          const tex = new THREE.CanvasTexture(c);
-          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(2, 2);
-          return tex;
-        }
-
-        function createGrilleTexture() {
-          const c = document.createElement('canvas');
-          c.width = 512; c.height = 512;
-          const g = c.getContext('2d');
-          const cx = 256, cy = 256;
-          g.fillStyle = '#262b34';
-          g.fillRect(0, 0, 512, 512);
-          // Subtle radial brushed sheen
-          const rad = g.createRadialGradient(cx, cy, 18, cx, cy, 240);
-          rad.addColorStop(0, '#3a414e');
-          rad.addColorStop(0.7, '#242933');
-          rad.addColorStop(1, '#161920');
-          g.fillStyle = rad;
-          g.beginPath(); g.arc(cx, cy, 248, 0, Math.PI * 2); g.fill();
-          // Concentric micro-perforations (B&O acoustic grille style)
-          g.fillStyle = '#090b0f';
-          for (let ring = 2; ring <= 11; ring++) {
-            const r = ring * 19;
-            const dots = Math.floor((2 * Math.PI * r) / 14);
-            for (let i = 0; i < dots; i++) {
-              const a = (i / dots) * Math.PI * 2;
-              g.beginPath();
-              g.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3.1, 0, Math.PI * 2);
-              g.fill();
-            }
-          }
-          const tex = new THREE.CanvasTexture(c);
-          tex.colorSpace = THREE.SRGBColorSpace;
-          return tex;
-        }
-
-        function createShadowTexture() {
-          const c = document.createElement('canvas');
-          c.width = 256; c.height = 256;
-          const g = c.getContext('2d');
-          const grad = g.createRadialGradient(128, 128, 10, 128, 128, 120);
-          grad.addColorStop(0, 'rgba(0,0,0,0.68)');
-          grad.addColorStop(0.55, 'rgba(0,0,0,0.22)');
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          g.fillStyle = grad;
-          g.fillRect(0, 0, 256, 256);
-          return new THREE.CanvasTexture(c);
-        }
-
-        const brushedTex = createBrushedTexture();
-        const grilleTex = createGrilleTexture();
-
-        // Materials
-        const shellMat = new THREE.MeshPhysicalMaterial({
-          color: FINISHES.titanium.shell,
-          metalness: FINISHES.titanium.metalness,
-          roughness: FINISHES.titanium.roughness,
-          bumpMap: brushedTex,
-          bumpScale: 0.006,
-          clearcoat: 0.42,
-          clearcoatRoughness: 0.2,
-          envMapIntensity: 1.4,
-          side: THREE.DoubleSide
-        });
-
-        const grilleMedallionMat = new THREE.MeshStandardMaterial({
-          map: grilleTex,
-          bumpMap: grilleTex,
-          bumpScale: 0.015,
-          metalness: 0.72,
-          roughness: 0.36
-        });
-
-        const bandMat = new THREE.MeshStandardMaterial({
-          color: FINISHES.titanium.band,
-          metalness: 0.82,
-          roughness: 0.32
-        });
-
-        const accentMat = new THREE.MeshStandardMaterial({
-          color: FINISHES.titanium.accent,
-          metalness: 0.9,
-          roughness: 0.22
-        });
-
-        const cushionMat = new THREE.MeshStandardMaterial({
-          color: FINISHES.titanium.cushion,
-          metalness: 0.05,
-          roughness: 0.82
-        });
-
-        const meshGrillMat = new THREE.MeshStandardMaterial({
-          color: 0x2c323d,
-          metalness: 0.35,
-          roughness: 0.72
-        });
-
-        // Root headphone assembly
-        const assembly = new THREE.Group();
-        scene.add(assembly);
-
-        // 1. Parabolic Headband Arch
-        const archPts = [];
-        const steps = 40;
-        for (let i = 0; i <= steps; i++) {
-          const t = (i / steps) * Math.PI;
-          const x = -Math.cos(t) * 1.46;
-          const y = Math.sin(t) * 1.52 + 0.16;
-          archPts.push(new THREE.Vector3(x, y, 0));
-        }
-        const archCurve = new THREE.CatmullRomCurve3(archPts);
-        const outerBandGeo = new THREE.TubeGeometry(archCurve, 64, 0.145, 20, false);
-        outerBandGeo.scale(1, 1, 1.65);
-        const outerBand = new THREE.Mesh(outerBandGeo, bandMat);
-        assembly.add(outerBand);
-
-        // Inner soft headband cushion
-        const innerPts = [];
-        for (let i = 4; i <= steps - 4; i++) {
-          const t = (i / steps) * Math.PI;
-          const x = -Math.cos(t) * 1.33;
-          const y = Math.sin(t) * 1.38 + 0.16;
-          innerPts.push(new THREE.Vector3(x, y, 0));
-        }
-        const innerCurve = new THREE.CatmullRomCurve3(innerPts);
-        const innerCushionGeo = new THREE.TubeGeometry(innerCurve, 48, 0.11, 16, false);
-        innerCushionGeo.scale(1, 1, 1.45);
-        const innerCushion = new THREE.Mesh(innerCushionGeo, cushionMat);
-        assembly.add(innerCushion);
-
-        // 2. Sculpted Earcup Builder
-        function createEarcup(side) {
-          const group = new THREE.Group();
-
-          // Milled titanium outer cup using LatheGeometry (bottom-to-top order for outward normals)
-          const cupPoints = [
-            new THREE.Vector2(0.54, -0.20),
-            new THREE.Vector2(0.69, -0.18),
-            new THREE.Vector2(0.71, -0.05),
-            new THREE.Vector2(0.68, 0.14),
-            new THREE.Vector2(0.58, 0.28),
-            new THREE.Vector2(0.42, 0.34),
-            new THREE.Vector2(0.001, 0.34)
-          ];
-          const cupGeo = new THREE.LatheGeometry(cupPoints, 48);
-          cupGeo.rotateZ(side * -Math.PI / 2);
-          cupGeo.scale(1, 1.18, 0.94);
-          const cupMesh = new THREE.Mesh(cupGeo, shellMat);
-          group.add(cupMesh);
-
-          // Chamfered accent ring on outer face
-          const ringGeo = new THREE.TorusGeometry(0.46, 0.02, 18, 64);
-          ringGeo.rotateY(Math.PI / 2);
-          ringGeo.scale(1, 1.18, 0.94);
-          const ringMesh = new THREE.Mesh(ringGeo, accentMat);
-          ringMesh.position.x = side * 0.32;
-          group.add(ringMesh);
-
-          // Micro-perforated acoustic grille medallion on outer face
-          const grilleDiskGeo = new THREE.CylinderGeometry(0.44, 0.44, 0.025, 48);
-          grilleDiskGeo.rotateZ(side * -Math.PI / 2);
-          grilleDiskGeo.scale(1, 1.16, 0.92);
-          const grilleDisk = new THREE.Mesh(grilleDiskGeo, grilleMedallionMat);
-          grilleDisk.position.x = side * 0.335;
-          group.add(grilleDisk);
-
-          // Tactile machined ANC button + USB-C port detail on bottom rim
-          if (side === 1) {
-            const btnGeo = new THREE.CapsuleGeometry(0.028, 0.14, 8, 12);
-            btnGeo.rotateX(Math.PI / 2);
-            const ancBtn = new THREE.Mesh(btnGeo, accentMat);
-            ancBtn.position.set(0.18, -0.76, -0.18);
-            group.add(ancBtn);
-          }
-
-          // Inner driver baffle plate + subtle acoustic center ring
-          const baffleGeo = new THREE.CylinderGeometry(0.58, 0.58, 0.08, 40);
-          baffleGeo.rotateZ(Math.PI / 2);
-          baffleGeo.scale(1, 1.14, 0.9);
-          const baffle = new THREE.Mesh(baffleGeo, meshGrillMat);
-          baffle.position.x = side * -0.16;
-          group.add(baffle);
-
-          const innerRingGeo = new THREE.TorusGeometry(0.24, 0.012, 12, 48);
-          innerRingGeo.rotateY(Math.PI / 2);
-          const innerRing = new THREE.Mesh(innerRingGeo, accentMat);
-          innerRing.position.x = side * -0.205;
-          group.add(innerRing);
-
-          // Plush oval memory-foam cushion
-          const padGeo = new THREE.TorusGeometry(0.56, 0.18, 24, 56);
-          padGeo.rotateY(Math.PI / 2);
-          padGeo.scale(0.85, 1.18, 0.94);
-          const pad = new THREE.Mesh(padGeo, cushionMat);
-          pad.position.x = side * -0.22;
-          group.add(pad);
-
-          // Machined telescopic slider arm, collar ring & hinge barrel
-          const stemGeo = new THREE.CylinderGeometry(0.055, 0.068, 0.76, 24);
-          const stem = new THREE.Mesh(stemGeo, accentMat);
-          stem.position.set(side * 0.22, 0.80, 0);
-          stem.rotation.z = side * 0.12;
-          group.add(stem);
-
-          const collarGeo = new THREE.CylinderGeometry(0.095, 0.095, 0.12, 24);
-          const collar = new THREE.Mesh(collarGeo, shellMat);
-          collar.position.set(side * 0.18, 1.06, 0);
-          collar.rotation.z = side * 0.12;
-          group.add(collar);
-
-          const hingeGeo = new THREE.CylinderGeometry(0.115, 0.115, 0.30, 24);
-          hingeGeo.rotateX(Math.PI / 2);
-          const hinge = new THREE.Mesh(hingeGeo, shellMat);
-          hinge.position.set(side * 0.24, 0.44, 0);
-          group.add(hinge);
-
-          const hingeCapGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.33, 20);
-          hingeCapGeo.rotateX(Math.PI / 2);
-          const hingeCap = new THREE.Mesh(hingeCapGeo, accentMat);
-          hingeCap.position.set(side * 0.24, 0.44, 0);
-          group.add(hingeCap);
-
-          group.position.set(side * 1.24, -0.58, 0);
-          group.rotation.z = side * -0.11;
-          return group;
-        }
-
-        assembly.add(createEarcup(-1));
-        assembly.add(createEarcup(1));
-
-        // Soft studio contact shadow underneath the headphones
-        const shadowPlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(3.8, 1.6),
-          new THREE.MeshBasicMaterial({ map: createShadowTexture(), transparent: true, depthWrite: false })
-        );
-        shadowPlane.rotation.x = -Math.PI / 2;
-        shadowPlane.position.set(0, -1.78, 0);
-        scene.add(shadowPlane);
-
-        // Subtle acoustic halo ring floating behind
-        const haloGeo = new THREE.TorusGeometry(2.25, 0.006, 8, 96);
-        const haloMat = new THREE.MeshBasicMaterial({
-          color: 0xd4a373,
-          transparent: true,
-          opacity: 0.24
-        });
-        const halo = new THREE.Mesh(haloGeo, haloMat);
-        halo.position.set(0, -0.05, -0.9);
-        scene.add(halo);
-
-        assembly.position.y = 0.06;
-        assembly.rotation.set(0.08, -0.45, 0);
-
-        // Smooth finish transitions
-        const targetState = {
-          shell: new THREE.Color(FINISHES.titanium.shell),
-          band: new THREE.Color(FINISHES.titanium.band),
-          accent: new THREE.Color(FINISHES.titanium.accent),
-          cushion: new THREE.Color(FINISHES.titanium.cushion),
-          rim: new THREE.Color(FINISHES.titanium.rimColor),
-          metalness: FINISHES.titanium.metalness,
-          roughness: FINISHES.titanium.roughness
-        };
-
-        onFinishChange3D = (cfg) => {
-          targetState.shell.setHex(cfg.shell);
-          targetState.band.setHex(cfg.band);
-          targetState.accent.setHex(cfg.accent);
-          targetState.cushion.setHex(cfg.cushion);
-          targetState.rim.setHex(cfg.rimColor);
-          targetState.metalness = cfg.metalness;
-          targetState.roughness = cfg.roughness;
-        };
-
-        // Resize observer
-        function resize() {
-          const rect = stage.getBoundingClientRect();
-          const w = Math.max(1, rect.width);
-          const h = Math.max(1, rect.height);
-          renderer.setSize(w, h, false);
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-        }
-        resize();
-        window.addEventListener('resize', resize);
-
-        // Pointer drag + hover tilt
-        let isDragging = false;
-        let prevX = 0;
-        let prevY = 0;
-        let rotY = -0.45;
-        let rotX = 0.08;
-        let targetRotY = -0.45;
-        let targetRotX = 0.08;
-        let hoverX = 0;
-        let hoverY = 0;
-
-        stage.addEventListener('pointerdown', (e) => {
-          isDragging = true;
-          prevX = e.clientX;
-          prevY = e.clientY;
-          stage.setPointerCapture(e.pointerId);
-        });
-
-        stage.addEventListener('pointermove', (e) => {
-          const rect = stage.getBoundingClientRect();
-          hoverX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.28;
-          hoverY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.18;
-
-          if (!isDragging) return;
-          const dx = e.clientX - prevX;
-          const dy = e.clientY - prevY;
-          prevX = e.clientX;
-          prevY = e.clientY;
-          targetRotY += dx * 0.0085;
-          targetRotX = Math.max(-0.55, Math.min(0.55, targetRotX + dy * 0.006));
-        });
-
-        function endDrag() {
-          isDragging = false;
-        }
-        stage.addEventListener('pointerup', endDrag);
-        stage.addEventListener('pointercancel', endDrag);
-        stage.addEventListener('pointerleave', () => {
-          hoverX = 0;
-          hoverY = 0;
-        });
-
-        // Animation loop (paused automatically when off-screen or tab hidden for silky 60fps scroll)
-        const clock = new THREE.Clock();
-        let heroVisible = true;
-        let heroRafId = 0;
-
-        function animate() {
-          if (!heroVisible || document.hidden) {
-            heroRafId = 0;
-            return;
-          }
-          heroRafId = requestAnimationFrame(animate);
-          const t = clock.getElapsedTime();
-
-          // Smooth material interpolation
-          shellMat.color.lerp(targetState.shell, 0.08);
-          bandMat.color.lerp(targetState.band, 0.08);
-          accentMat.color.lerp(targetState.accent, 0.08);
-          cushionMat.color.lerp(targetState.cushion, 0.08);
-          rimLight.color.lerp(targetState.rim, 0.08);
-          haloMat.color.lerp(targetState.rim, 0.08);
-          shellMat.metalness += (targetState.metalness - shellMat.metalness) * 0.08;
-          shellMat.roughness += (targetState.roughness - shellMat.roughness) * 0.08;
-
-          if (!isDragging && !prefersReducedMotion) {
-            targetRotY += 0.0022;
-          }
-
-          rotY += (targetRotY + hoverX - rotY) * 0.07;
-          rotX += (targetRotX + hoverY - rotX) * 0.07;
-
-          assembly.rotation.y = rotY;
-          assembly.rotation.x = rotX;
-          assembly.position.y = prefersReducedMotion ? 0.06 : 0.06 + Math.sin(t * 1.4) * 0.075;
-          halo.rotation.z = prefersReducedMotion ? 0 : t * 0.08;
-
-          renderer.render(scene, camera);
-        }
-
-        function startHeroLoop() {
-          if (!heroRafId && heroVisible && !document.hidden) animate();
-        }
-
-        if (typeof IntersectionObserver === 'function') {
-          new IntersectionObserver((entries) => {
-            heroVisible = Boolean(entries[0] && entries[0].isIntersecting);
-            if (heroVisible) startHeroLoop();
-          }, { rootMargin: '120px 0px' }).observe(stage);
-        }
-        document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) startHeroLoop();
-        });
-        startHeroLoop();
-      } catch (err) {
-        canvas.style.display = 'none';
-        fallback.classList.add('is-visible');
+    // Sincroniza las vistas fotográficas con el selector de acabado
+    const heroImg = document.getElementById('hero-product-img');
+    const stageThumbs = document.querySelectorAll('.stage-thumb');
+    const FINISH_MEDIA = {
+      titanium: { src: './images/hero-headphones.jpg', filter: 'none' },
+      silver: { src: './images/detail-headphones.jpg', filter: 'brightness(1.06) contrast(1.02)' },
+      sand: { src: './images/detail-headphones.jpg', filter: 'sepia(0.24) saturate(1.1) brightness(1.04)' }
+    };
+    onFinishChange3D = (cfg) => {
+      const m = FINISH_MEDIA[activeFinishKey] || FINISH_MEDIA.titanium;
+      if (heroImg) {
+        heroImg.src = m.src;
+        heroImg.style.filter = m.filter;
+        heroImg.alt = 'Auriculares inalámbricos Aura One en acabado ' + cfg.name;
       }
-    }
-
-    initThreeHero();
+      stageThumbs.forEach((th) => th.classList.toggle('is-active', th.dataset.finish === activeFinishKey));
+    };
+    stageThumbs.forEach((th) => {
+      th.addEventListener('click', () => applyFinish(th.dataset.finish));
+    });
 
     // Interactive Sound Mode & Live Frequency Visualizer
     const ENVIRONMENTS = {

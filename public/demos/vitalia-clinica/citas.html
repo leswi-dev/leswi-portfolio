@@ -7,7 +7,7 @@
   <meta name="description" content="Agenda tu cita médica online en Centro Médico Vitalia. Elige especialidad, especialista, fecha y hora con confirmación inmediata.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="/demos/_shared/demo-bar.css" />
@@ -82,7 +82,6 @@
     <section class="page-hero">
       <div class="container page-hero__inner">
         <div class="page-hero__copy">
-          <span class="eyebrow">Cita Previa Online</span>
           <h1 class="page-title">Reserva tu consulta con confirmación inmediata</h1>
           <p class="lead">
             Selecciona tu especialidad, el profesional que prefieras y la franja horaria disponible. Al finalizar recibirás un código de confirmación único para recepción.
@@ -307,46 +306,19 @@
       <div class="container">
         <div class="section-header" style="margin-bottom: 32px;">
           <div class="section-header__copy">
-            <span class="eyebrow">Ubicación y Horarios</span>
             <h2 class="section-title">Cómo llegar a Centro Médico Vitalia</h2>
           </div>
         </div>
 
         <div class="location-grid">
           <div class="map-card">
-            <!-- Clean Architectural District SVG Map -->
-            <svg class="map-card__svg" viewBox="0 0 640 290" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano esquemático de ubicación de Centro Médico Vitalia en Av. del Parque 240">
-              <rect width="640" height="290" fill="#eef3f2"/>
-              <!-- Park area -->
-              <rect x="28" y="24" width="168" height="122" rx="14" fill="#dbe9e4"/>
-              <text x="112" y="90" text-anchor="middle" fill="#4f7472" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Parque del Norte</text>
-              <!-- City blocks -->
-              <rect x="228" y="24" width="150" height="72" rx="8" fill="#ffffff" stroke="#d5e0de"/>
-              <rect x="410" y="24" width="198" height="72" rx="8" fill="#ffffff" stroke="#d5e0de"/>
-              <rect x="228" y="168" width="150" height="94" rx="8" fill="#ffffff" stroke="#d5e0de"/>
-              <rect x="410" y="168" width="198" height="94" rx="8" fill="#ffffff" stroke="#d5e0de"/>
-              <rect x="28" y="168" width="168" height="94" rx="8" fill="#ffffff" stroke="#d5e0de"/>
-              <!-- Main Avenues -->
-              <path d="M0 132H640" stroke="#ffffff" stroke-width="24"/>
-              <path d="M0 132H640" stroke="#cbd8d6" stroke-width="1" stroke-dasharray="6 6"/>
-              <path d="M212 0V290" stroke="#ffffff" stroke-width="18"/>
-              <path d="M394 0V290" stroke="#ffffff" stroke-width="16"/>
-              <!-- Avenue Label -->
-              <text x="515" y="136" text-anchor="middle" fill="#43565d" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">AV. DEL PARQUE</text>
-              <!-- Metro station -->
-              <rect x="64" y="198" width="96" height="28" rx="14" fill="#e6f0f2" stroke="#0f4c5c" stroke-width="1.2"/>
-              <text x="112" y="216" text-anchor="middle" fill="#0f4c5c" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">M · Parque Norte</text>
-              <!-- Clinic Building Highlight -->
-              <rect x="242" y="182" width="122" height="66" rx="10" fill="#0f4c5c"/>
-              <text x="303" y="211" text-anchor="middle" fill="#ffffff" font-family="Instrument Serif, Georgia, serif" font-size="19">Vitalia</text>
-              <text x="303" y="229" text-anchor="middle" fill="#cfe2e5" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">Av. del Parque 240</text>
-              <!-- Pin -->
-              <circle cx="303" cy="148" r="14" fill="#0f4c5c" fill-opacity="0.18"/>
-              <circle cx="303" cy="148" r="6" fill="#0f4c5c"/>
-              <!-- Parking badge -->
-              <rect x="434" y="198" width="112" height="28" rx="14" fill="#ffffff" stroke="#c5d4d1"/>
-              <text x="490" y="216" text-anchor="middle" fill="#43565d" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">P · Acceso Pacientes</text>
-            </svg>
+            <iframe
+              class="map-card__iframe"
+              title="Ubicación de Centro Médico Vitalia en Madrid"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-3.692%2C40.452%2C-3.672%2C40.464&layer=mapnik&marker=40.4581%2C-3.6820"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
 
             <div class="map-card__info">
               <div>

@@ -7,7 +7,7 @@
   <meta name="description" content="Especificaciones técnicas, variantes y compra directa en NovaTech Store.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="/demos/_shared/demo-bar.css" />
@@ -139,7 +139,6 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Ficha Técnica</div>
             <h2 class="section-title">Especificaciones de laboratorio</h2>
           </div>
         </div>
@@ -155,33 +154,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Opiniones Verificadas</div>
             <h2 class="section-title">Lo que dicen los creadores</h2>
           </div>
         </div>
-        <div class="reviews-grid">
-          <article class="review-card">
-            <div class="rating-pill" style="margin-bottom:10px;"><span class="rating-star">★★★★★</span> 5.0</div>
-            <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-secondary);">
-              “Calidad de construcción sobresaliente y entrega en menos de 24 horas. Lo integré directo a mi flujo de producción comercial sin ningún ajuste extra.”
-            </p>
-            <div style="font-size:13px;font-weight:700;">Camila Herrera <span style="font-weight:500;color:var(--ink-muted);">· Directora de Fotografía</span></div>
-          </article>
-          <article class="review-card">
-            <div class="rating-pill" style="margin-bottom:10px;"><span class="rating-star">★★★★★</span> 5.0</div>
-            <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-secondary);">
-              “El empaque y el soporte técnico son impecables. Comparado con otras tiendas especializadas, la claridad en las especificaciones hace toda la diferencia.”
-            </p>
-            <div style="font-size:13px;font-weight:700;">Mateo Delgado <span style="font-weight:500;color:var(--ink-muted);">· Colorista Senior</span></div>
-          </article>
-          <article class="review-card">
-            <div class="rating-pill" style="margin-bottom:10px;"><span class="rating-star">★★★★★</span> 4.9</div>
-            <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-secondary);">
-              “Rendimiento silencioso y tacto sólido. Llevo tres meses usándolo a diario en estudio y en exteriores y responde exactamente como promete.”
-            </p>
-            <div style="font-size:13px;font-weight:700;">Sofía Mendoza <span style="font-weight:500;color:var(--ink-muted);">· Productora Audiovisual</span></div>
-          </article>
-        </div>
+        <div class="reviews-grid" id="pdp-reviews-grid"></div>
       </div>
     </section>
 
@@ -190,7 +166,6 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Completa tu Setup</div>
             <h2 class="section-title">Productos relacionados</h2>
           </div>
           <a href="tienda.html" class="btn btn-secondary">Ver catálogo completo →</a>
@@ -221,6 +196,51 @@
       let quantity = 1;
 
       document.title = product.name + ' — NovaTech Store';
+      // Reseñas diferenciadas por producto
+      const REVIEWS_BY_ID = {
+        'nt-cam-x1': [
+          { score: '5.0', text: 'El enfoque al ojo responde muy rápido en eventos con poca luz y la batería aguanta una jornada completa.', author: 'Raúl Cisneros', role: 'Fotógrafo de bodas' },
+          { score: '4.9', text: 'El agarre es cómodo incluso con lentes pesados y los archivos RAW tienen muy buen rango dinámico.', author: 'Elena Pardo', role: 'Fotógrafa editorial' },
+          { score: '5.0', text: 'La compré en kit y llegó bien embalada al día siguiente. Muy estable grabando en 4K a mano alzada.', author: 'Héctor Molina', role: 'Realizador freelance' }
+        ],
+        'nt-lens-35': [
+          { score: '5.0', text: 'Muy nítida ya a f/1.4 y el anillo de apertura sin clics ayuda bastante cuando grabo vídeo.', author: 'Patricia Vidal', role: 'Documentalista' },
+          { score: '4.9', text: 'Tamaño contenido para llevar todo el día en calle y prácticamente sin aberración cromática.', author: 'Luis Bermúdez', role: 'Fotógrafo urbano' },
+          { score: '4.8', text: 'El motor de enfoque es totalmente silencioso, no se cuela nada en el micrófono de cámara.', author: 'Marina Solís', role: 'Creadora de contenido' }
+        ],
+        'nt-aud-anc': [
+          { score: '4.9', text: 'La cancelación reduce muy bien el ruido del avión y las almohadillas no aprietan tras cuatro horas editando.', author: 'Daniela Ortiz', role: 'Editora de audio' },
+          { score: '4.8', text: 'El modo cableado por USB-C funciona directo en el portátil sin instalar drivers.', author: 'Jorge Santana', role: 'Productor musical' },
+          { score: '4.9', text: 'Buena separación de voces y graves equilibrados, sin exagerarlos como otros auriculares comerciales.', author: 'Clara Ibáñez', role: 'Podcaster' }
+        ],
+        'nt-dial-cnc': [
+          { score: '5.0', text: 'En DaVinci Resolve me ahorra muchísimo tiempo moviéndome por la línea de tiempo y ajustando exposición.', author: 'Óscar Méndez', role: 'Colorista' },
+          { score: '4.9', text: 'Tiene buen peso en el escritorio y no se mueve al girar rápido. El tacto del dial es muy firme.', author: 'Nuria Campos', role: 'Retocadora digital' },
+          { score: '4.8', text: 'Configurar perfiles separados para Lightroom y Premiere me llevó menos de cinco minutos.', author: 'Andrés Cuesta', role: 'Fotógrafo comercial' }
+        ],
+        'nt-cam-v2': [
+          { score: '5.0', text: 'Los filtros ND internos ahorran muchísimo tiempo en rodajes exteriores cuando cambia la luz.', author: 'Gabriel Ramos', role: 'Director de fotografía' },
+          { score: '5.0', text: 'Las entradas XLR integradas y el ventilador silencioso la hacen muy práctica para entrevistas.', author: 'Beatriz León', role: 'Productora de vídeo' },
+          { score: '4.9', text: 'Buen color directo de cámara y menú mucho más claro que otros cuerpos de cine.', author: 'Sergio Lozano', role: 'Operador de cámara' }
+        ],
+        'nt-mic-pro': [
+          { score: '4.9', text: 'Rechaza muy bien el eco de la habitación y el botón de silencio táctil evita ruidos en directo.', author: 'Lorena Gil', role: 'Locutora' },
+          { score: '4.8', text: 'Usarlo por USB en viajes y por XLR en el estudio es una gran ventaja.', author: 'Iván Fuentes', role: 'Técnico de sonido' },
+          { score: '4.9', text: 'El soporte metálico es sólido y la voz sale limpia sin apenas ecualización.', author: 'Marta Prieto', role: 'Host de podcast' }
+        ]
+      };
+      const reviewsGrid = document.getElementById('pdp-reviews-grid');
+      if (reviewsGrid) {
+        const list = REVIEWS_BY_ID[product.id] || REVIEWS_BY_ID['nt-cam-x1'];
+        reviewsGrid.innerHTML = list.map(function (r) {
+          return '<article class="review-card">' +
+            '<div class="rating-pill" style="margin-bottom:10px;"><span class="rating-star">★★★★★</span> ' + r.score + '</div>' +
+            '<p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-secondary);">“' + r.text + '”</p>' +
+            '<div style="font-size:13px;font-weight:700;">' + r.author + ' <span style="font-weight:500;color:var(--ink-muted);">· ' + r.role + '</span></div>' +
+          '</article>';
+        }).join('');
+      }
+
 
       // Breadcrumb
       document.getElementById('pdp-breadcrumb').innerHTML =
@@ -236,6 +256,7 @@
       mainImg.onerror = function () { mainImg.onerror = null; mainImg.src = store.FALLBACK_SVG; };
 
       const thumbsEl = document.getElementById('pdp-thumbs');
+      if (product.gallery.length <= 1) { thumbsEl.style.display = 'none'; }
       thumbsEl.innerHTML = product.gallery.map(function (g, idx) {
         return (
           '<button type="button" class="pdp-thumb' + (idx === 0 ? ' active' : '') + '" data-thumb-idx="' + idx + '">' +

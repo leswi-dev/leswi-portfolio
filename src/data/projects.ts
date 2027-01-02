@@ -105,55 +105,49 @@ export const projects: Project[] = [
     isDraft: false,
   },
 
-  // === 4 LANDING PAGES (2 CON THREE.JS / WEBGL) ===
+  // === 4 LANDING PAGES ===
   {
     slug: 'aura-audio',
-    title: 'Aura One — Audio 3D',
+    title: 'Aura One — Audio',
     group: 'Landing Pages',
-    category: 'Landing · Three.js 3D & Producto',
+    category: 'Landing · Producto & Hardware',
     summary:
-      'Lanzamiento interactivo de auriculares inalámbricos flagship con escena 3D en Three.js, acabados intercambiables en tiempo real y fotografía macro de estudio.',
-    stack: ['Three.js', 'WebGL', 'JavaScript', 'CSS3', 'Product UI'],
+      'Landing de lanzamiento para auriculares inalámbricos con galería fotográfica interactiva, selector de acabados, comparador de cancelación de ruido y panel de reserva.',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Product UI', 'Elementor Style'],
     coverImage: '/demos/aura-audio/images/hero-headphones.jpg',
     liveUrl: '/demos/aura-audio/',
     challenge:
-      'Lograr el nivel de impacto visual de un lanzamiento de hardware premium (estilo Apple / Bang & Olufsen) directamente en el navegador sin sacrificar rendimiento.',
+      'Presentar un lanzamiento de auriculares inalámbricos con estructura clara de landing comercial, galería de acabados y comparador técnico sin sobrecargar la página.',
     contribution:
-      'Integré una escena 3D interactiva en Three.js con iluminación PBR y selector de acabados en vivo (Titanio Oscuro, Plata Cepillada, Arena Cálida), combinada con comparador de cancelación de ruido y panel de reserva.',
+      'Diseñé una landing de producto con galería fotográfica real, selector de acabados (Titanio Oscuro, Plata Cepillada, Arena Cálida), comparador interactivo de cancelación de ruido vs transparencia y panel de reserva.',
     outcome:
-      'Experiencia de lanzamiento inmersiva y fluida que eleva la percepción de marca desde el primer segundo.',
+      'Página de lanzamiento rápida, limpia y adaptable pensada como demostración de sitio de producto.',
     highlights: [
-      'Escena 3D interactiva en Three.js con rotación táctil y materiales PBR.',
-      'Selector de 3 acabados que actualiza la iluminación y el modelo 3D al instante.',
-      'Comparador interactivo de Cancelación Activa (-46 dB) vs Modo Transparencia.',
+      'Galería fotográfica interactiva con selector de 3 acabados.',
+      'Comparador de Cancelación Activa vs Modo Transparencia por escenario.',
+      'Panel de reserva interactivo sin dependencias pesadas.',
     ],
     isDraft: false,
   },
   {
     slug: 'vortex-ai',
-    title: 'Vortex AI — WhatsApp & CRM',
+    title: 'Vortex — WhatsApp & CRM',
     group: 'Landing Pages',
-    category: 'Landing · WebGL & Automatización IA',
+    category: 'Landing · Automatización & CRM',
     summary:
-      'Landing SaaS con fondo WebGL en Three.js y simulador real de asistente con IA para WhatsApp, agenda de citas y sincronización CRM para negocios.',
-    stack: ['Three.js', 'WebGL', 'IA & CRM', 'JavaScript', 'SaaS UI'],
+      'Landing B2B de estética limpia con simulador interactivo de atención por WhatsApp, sincronización de agenda y pipeline CRM para equipos comerciales.',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Automatización', 'CRM'],
+    coverImage: '/demos/vortex-ai/images/hero-team.jpg',
     liveUrl: '/demos/vortex-ai/',
-    previewTheme: {
-      bg: '#06080d',
-      surface: '#0f1420',
-      accent: '#38bdf8',
-      ink: '#f8fafc',
-      label: 'vortexai.demo',
-    },
     challenge:
-      'Demostrar el valor real de automatizar atención por WhatsApp y CRM sin recurrir a promesas abstractas ni dashboards falsos.',
+      'Explicar de forma visual y directa cómo funciona una integración entre WhatsApp Business, agenda y CRM para negocios de servicios.',
     contribution:
-      'Construí un campo de partículas interactivo en Three.js/WebGL acompañado de un simulador vivo de WhatsApp + CRM con 3 escenarios cotidianos (Clínica, Inmobiliaria y E-commerce).',
+      'Construí una landing corporativa clara con fotografía real de equipo, simulador interactivo en 3 escenarios (Clínica, Inmobiliaria y E-commerce) y tabla de planes mensual/anual.',
     outcome:
-      'Landing de producto clara y moderna pensada para convertir negocios interesados en automatización e IA.',
+      'Landing B2B enfocada en claridad comercial y demostración práctica de flujos de automatización.',
     highlights: [
-      'Malla de partículas WebGL en Three.js reactiva al cursor y respetuosa con prefers-reduced-motion.',
-      'Simulador vivo de conversación en WhatsApp sincronizado con pipeline CRM.',
+      'Diseño B2B limpio con fotografía real de equipo de trabajo.',
+      'Simulador interactivo de conversación en WhatsApp sincronizado con agenda y CRM.',
       'Planes de precios con selector mensual y anual.',
     ],
     isDraft: false,
@@ -308,14 +302,8 @@ export const projects: Project[] = [
     summary:
       'Tienda urbana de zapatillas en 4 páginas (Inicio, Tienda, Producto y Checkout) con selector de tallas US, cambio de color en vivo, carrito y cupón VELOCE15.',
     stack: ['E-commerce', 'Multipágina', 'Checkout UI', 'LocalStorage', 'JavaScript'],
+    coverImage: '/demos/veloce-sneakers/images/strider-01.jpg',
     liveUrl: '/demos/veloce-sneakers/',
-    previewTheme: {
-      bg: '#f3f4f6',
-      surface: '#ffffff',
-      accent: '#16a34a',
-      ink: '#0e0f11',
-      label: 'velocesneakers.demo',
-    },
     challenge:
       'Crear una tienda de calzado urbano con filtros reales por categoría y talla, variantes visuales y un proceso de pago rápido.',
     contribution:
