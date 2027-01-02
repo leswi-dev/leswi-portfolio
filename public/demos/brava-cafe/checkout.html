@@ -4,12 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Checkout & Pago Seguro — Brava Café & Accesorios</title>
+  <meta name="description" content="Finaliza tu pedido en Brava Café: datos de envío, método de entrega y pago simulado de demostración." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="/demos/_shared/demo-bar.css" />
+  <script src="/demos/_shared/demo-bar.js" defer></script>
 </head>
 <body>
+<div class="demo-bar"><a href="/proyectos/" aria-label="Volver al portafolio de Leswi Aponte">&larr; Volver al portafolio</a><span>Demo conceptual &middot; marca y contenido ficticios</span></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -47,6 +52,7 @@
   </header>
 
   <main class="container">
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Finalizar pedido</h1>
     <!-- Empty Cart State (hidden when cart has items) -->
     <section id="empty-checkout" class="empty-state" style="display:none;margin:56px 0 96px;">
       <span class="eyebrow">Carrito vacío</span>
@@ -102,9 +108,9 @@
               <span>
                 <input type="radio" name="delivery" value="standard" checked>
                 <strong>Envío Estándar (24–48 h)</strong>
-                <span style="display:block;font-size:0.78rem;color:var(--espresso-muted);margin-left:24px;">Gratis en pedidos desde $45</span>
+                <span style="display:block;font-size:0.78rem;color:var(--espresso-muted);margin-left:24px;">Gratis en pedidos desde 45 €</span>
               </span>
-              <strong id="std-ship-price">$4.50</strong>
+              <strong id="std-ship-price">4,50 €</strong>
             </label>
 
             <label class="delivery-option" data-delivery="express">
@@ -113,7 +119,7 @@
                 <strong>Envío Exprés 24 h prioritario</strong>
                 <span style="display:block;font-size:0.78rem;color:var(--espresso-muted);margin-left:24px;">Entrega garantizada al día siguiente laborable</span>
               </span>
-              <strong>$7.90</strong>
+              <strong>7,90 €</strong>
             </label>
 
             <label class="delivery-option" data-delivery="pickup">
@@ -132,13 +138,13 @@
           <h2><span class="step-num">3</span> Pasarela de pago</h2>
           <div class="payment-tabs" role="tablist" aria-label="Métodos de pago">
             <button type="button" class="payment-tab active" role="tab" aria-selected="true" data-pay-tab="card">
-              💳 Tarjeta
+              Tarjeta
             </button>
             <button type="button" class="payment-tab" role="tab" aria-selected="false" data-pay-tab="paypal">
-              🅿️ PayPal
+              PayPal
             </button>
             <button type="button" class="payment-tab" role="tab" aria-selected="false" data-pay-tab="apple">
-               Apple Pay
+              Apple Pay
             </button>
           </div>
 
@@ -174,7 +180,7 @@
 
           <div class="payment-panel" id="panel-apple">
             <div class="alt-pay-box">
-              <strong style="display:block;font-size:1rem;margin-bottom:6px;"> Apple Pay · Touch ID / Face ID</strong>
+              <strong style="display:block;font-size:1rem;margin-bottom:6px;">Apple Pay · Touch ID / Face ID</strong>
               <p style="font-size:0.84rem;color:var(--espresso-soft);margin:0;">
                 Pago biométrico tokenizado sin compartir los datos de tu tarjeta con el comercio (simulación demo).
               </p>
@@ -217,9 +223,6 @@
     </div>
   </footer>
 
-  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
-    ← Volver al portafolio
-  </a>
 
   <script src="store.js"></script>
   <script>
@@ -264,7 +267,7 @@
         const totals = store.getTotals(shipCost);
 
         if (stdShipLabel) {
-          stdShipLabel.textContent = baseTotals.merchandiseTotal >= store.FREE_SHIPPING_THRESHOLD ? 'Gratis' : '$4.50';
+          stdShipLabel.textContent = baseTotals.merchandiseTotal >= store.FREE_SHIPPING_THRESHOLD ? 'Gratis' : '4,50 €';
           stdShipLabel.style.color = baseTotals.merchandiseTotal >= store.FREE_SHIPPING_THRESHOLD ? 'var(--olive)' : 'var(--espresso)';
         }
 

@@ -370,7 +370,7 @@
      Cart & Pricing Helpers
      ======================================================================== */
   function formatPrice(num) {
-    return '$' + Number(num || 0).toFixed(2);
+    return Number(num || 0).toFixed(2).replace('.', ',') + '\u00a0€';
   }
 
   function getProductById(id) {
@@ -427,7 +427,7 @@
       syncUI();
       return { ok: true, code: 'CAFE10', message: 'Código CAFE10 aplicado (-10%)' };
     }
-    return { ok: false, message: 'Código no válido. Prueba con CAFE10' };
+    return { ok: false, message: 'Código no válido. Revisa el código e inténtalo de nuevo.' };
   }
 
   function addItem(opts) {

@@ -1115,9 +1115,20 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+    /* Etiquetas del espectro en móvil: solo las extremas y la central */
+    @media (max-width: 640px) {
+      .spectrum-labels { font-size: 0.58rem; left: 14px; right: 14px; }
+      .spectrum-labels span:nth-child(2),
+      .spectrum-labels span:nth-child(4) { display: none; }
+    }
   </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="/demos/_shared/demo-bar.css" />
+  <script src="/demos/_shared/demo-bar.js" defer></script>
 </head>
 <body>
+<div class="demo-bar"><a href="/proyectos/" aria-label="Volver al portafolio de Leswi Aponte">&larr; Volver al portafolio</a><span>Demo conceptual &middot; marca y contenido ficticios</span></div>
   <header class="site-header">
     <a href="#" class="brand" aria-label="Aura One inicio">
       <span class="brand-mark">AURA</span>
@@ -1398,10 +1409,6 @@
   </footer>
 
   <!-- Discreet Floating Portfolio Pill -->
-  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
-    <span aria-hidden="true">←</span>
-    <span>Volver al portafolio</span>
-  </a>
 
   <!-- Pre-order Slide-Over Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>

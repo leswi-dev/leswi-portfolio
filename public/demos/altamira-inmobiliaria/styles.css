@@ -1669,3 +1669,6 @@ h1, h2, h3, h4 {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Precios: el símbolo de moneda no se separa de la cifra */
+.prop-price { white-space: nowrap; }

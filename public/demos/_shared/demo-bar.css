@@ -1,0 +1,54 @@
+/* Barra de contexto compartida de las demos (en flujo normal, no tapa contenido) */
+.demo-bar {
+  --demo-bar-h: 36px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--demo-bar-h);
+  padding: 0 20px;
+  background: #111827;
+  color: #e5e7eb;
+  font: 500 12px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 1;
+}
+
+.demo-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 6px 0;
+}
+
+.demo-bar a:hover,
+.demo-bar a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-bar a:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.demo-bar span {
+  color: #9ca3af;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .demo-bar {
+    padding: 0 14px;
+  }
+
+  .demo-bar span {
+    display: none;
+  }
+}

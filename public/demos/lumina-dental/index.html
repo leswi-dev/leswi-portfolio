@@ -946,13 +946,22 @@
         scroll-behavior: auto !important;
       }
     }
+  
+    /* Correcciones móviles */
+    .btn-sm { white-space: nowrap; }
+    @media (max-width: 819px) {
+      .tabs-bar { flex-wrap: wrap; overflow: visible; gap: 4px 20px; }
+    }
+    @media (max-width: 560px) {
+      .header-actions .btn-sm { display: none; }
+    }
   </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="/demos/_shared/demo-bar.css" />
+  <script src="/demos/_shared/demo-bar.js" defer></script>
 </head>
 <body>
-  <a href="/proyectos/" class="portfolio-pill" aria-label="Volver al portafolio de Leswi Aponte">
-    <span aria-hidden="true">←</span>
-    <span>Volver al portafolio</span>
-  </a>
+<div class="demo-bar"><a href="/proyectos/" aria-label="Volver al portafolio de Leswi Aponte">&larr; Volver al portafolio</a><span>Demo conceptual &middot; marca y contenido ficticios</span></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -1145,7 +1154,7 @@
             </div>
             <div class="clinic-detail">
               <span>Atención directa</span>
-              <p>+34 910 842 190 · hola@luminadental.es</p>
+              <p>+34 600 000 103 · hola@luminadental.es</p>
             </div>
           </div>
         </div>

@@ -1940,3 +1940,8 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Checkout: cabecera compacta en móvil */
+@media (max-width: 560px) {
+  .secure-pill { display: none !important; }
+}

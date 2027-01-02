@@ -1880,3 +1880,25 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Aviso de producto añadido: arriba en móvil para no tapar el carrito */
+@media (max-width: 720px) {
+  .toast {
+    top: 76px;
+    bottom: auto;
+    max-width: calc(100vw - 32px);
+    transform: translateX(-50%) translateY(-12px);
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Cabecera móvil: marca en una línea y carrito sin deformarse */
+.brand-name { white-space: nowrap; }
+.cart-trigger { flex-shrink: 0; }
+.cart-trigger svg { flex-shrink: 0; }
+@media (max-width: 520px) {
+  .brand-sub { display: none; }
+  .cart-trigger > span:not(.cart-badge) { display: none; }
+}

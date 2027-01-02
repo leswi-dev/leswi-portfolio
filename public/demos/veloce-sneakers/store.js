@@ -828,7 +828,7 @@
       setPromo(VALID_PROMO);
       return { ok: true, message: 'Código VELOCE15 aplicado (-15%).' };
     }
-    return { ok: false, message: 'Código no válido. Prueba con VELOCE15.' };
+    return { ok: false, message: 'Código no válido. Revisa el código e inténtalo de nuevo.' };
   }
 
   function getProductById(id) {
